@@ -7214,3 +7214,39 @@ Shortlist after dedup against `scripts/2026-11-*.txt`:
 - Dropped as out of window: Tempus–AstraZeneca extension (Nov 18), Bayer–Hansoh (11/26), Treasury outbound-investment rule (Nov 3–23 commentary cycle; Friday's WSJ op-ed is classifier-denied and adds no new fact).
 - Unverifiable, dropped: a BusinessWire item claiming a NiKang NKT2152 *Nature Cancer* first-in-human publication — no such paper found in Crossref/PubMed/search; the only traceable record is a 2024 Annals of Oncology abstract.
 === 2026-11-28T02:31:46-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-11-29T02:20:10-08:00 start calibr-briefing ===
+Both scripts and their SKIP_TTS stubs are written. No TTS, publish, feed edit, or commit — `SKIP_TTS=1` was set, so `publish_pending.py` picks these up after batch TTS.
+
+**Files written** (`podcasts/calibr-briefing/scripts/`):
+- `2026-11-29-pharma-headlines.txt` (1,036 words) + `.rss-item.xml` + `.commit-msg`
+- `2026-11-29-tencent-oridtp-dual-target-peptides-spotlight.txt` (1,361 words) + `.rss-item.xml` + `.commit-msg`
+
+Both RSS stubs parse as valid XML under the itunes namespace.
+
+**Candidate funnel**
+
+Sources scanned (Sunday 2am — US trade press dark since Wed/Fri):
+- Fierce Biotech / Fierce Pharma RSS — **HTTP 403 from this IP, skipped** (no retry value; same wall both feeds)
+- Endpoints RSS — 24 items, newest Wed 11-25, all already shipped
+- BioPharma Dive — 10 items, newest 11-25, all shipped
+- STAT — 20 items, newest 11-27 (Vertex — shipped 11-28)
+- GEN — 10 items, newest 11-25
+- GlobeNewswire RSS 403; BioSpace `/rss/news/` 404 → used BioSpace `/press-releases` HTML instead (30 fresh releases)
+- Google News RSS, 16 queries across 2–4 day windows
+
+Shortlist after discarding spurious/duplicate matches:
+- **Tencent ORIDTP, Nature 11-25** — https://www.nature.com/articles/s41586-026-11338-1 — **CHOSEN (spotlight + headline 1)**
+- **Cellular Intelligence, Nature Machine Intelligence measurement-noise scaling law** — BioSpace PR — **CHOSEN**
+- **Lilly ~$34B 2026 acquisitions (FT, 11-29)** — **CHOSEN** (FT original unreachable; number attributed to FT, cross-checked against Bloomberg $20B May / Yahoo $25B June trajectory)
+- **Samsung Bioepis → InnoTar (ATLATL program)** — koreabiomed.com/news/articleView.html?idxno=34012 — **CHOSEN**
+- **AbCellera ABCL635 SABCS poster P1-4-30, Dec 9** — BioSpace PR — **CHOSEN** (calendar item; ABCL635 itself spotlighted 08-11, this is new Ph1/2 data)
+- **ASH 68th, Dec 12–15 New Orleans; SABCS Dec 8–11** — **CHOSEN** (calendar)
+- **Sol-Gel SGT-610 Gorlin pivotal, Monday pre-open** — **CHOSEN** (flagged 11-28; added trial design + endpoint)
+- Dropped — MK-6240 / Tauklarify tau PET: Nov 28–29 coverage is practice follow-on, **approval was August 2026**, not news
+- Dropped — Novo NAION label warning + outlook raise: aggregator-only, could not confirm from Novo or FDA
+- Dropped — Lilly Inluriyo "final OS at SABCS": single low-quality aggregator (scanx.trade), unconfirmed
+- Dropped (dedup) — Arcus/quemliclustat PRISM-1 halt (shipped 11-24), Sogroya (11-22), Hetero lenacapavir (11-27), Roche Wilserdly/giredestrant (11-17, 11-24), LoQus23 (11-23, reused only as context), Sanofi/Insmed (11-24)
+- Dropped (thin) — Alligator/Biossil mitazalimab sale, Faron BEXERA first patient, Hanmi EPPE Korean launch, NiKang NKT2152 *Nature Cancer* (trial registry shows terminated; needs its own verification pass)
+
+**Full-text gate:** the Nature paper's main text is paywalled. Opened and read in full: the abstract, all ten Extended Data figure legends (which carry the dosing, comparators, knockout controls and the 8/15 checkpoint screen), and the free 11.6k-word Supplementary Information (Notes 1–7: PepDif, TPBinder, self-distillation/PeptiGen, the virtual-feedback benchmarks vs EVOLVEpro). Every number in the spotlight traces to one of those. Main-text Figs. 1–5 legends were title-only and are not relied on.
+=== 2026-11-29T02:29:07-08:00 done  calibr-briefing (exit 0) ===
