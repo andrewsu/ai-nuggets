@@ -6890,3 +6890,24 @@ Today's script and its two stub files are written. Because `SKIP_TTS=1`, I didn'
 - **ChemRxiv, news and funder pages** (ARPA-H, NIH, NSF, HHS): not swept this run. It's a holiday-weekend Saturday; nothing on-topic turned up through the other channels.
 - **Source failures:** bioRxiv's PDF server rate-limited the GeneScribe download, both directly and through r.jina.ai. The bioRxiv API and arXiv worked normally.
 === 2026-11-28T02:05:16-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-11-29T02:00:08-08:00 start biomedical-agentic-ai ===
+Episode written. `SKIP_TTS=1`, so stubs only — no TTS, no R2 publish, no feed edit, no commit.
+
+**Shipped (stub mode):** `podcasts/biomedical-agentic-ai/scripts/2026-11-29-genescribe-the-fact-is-the-deliverable.md` (1,004 spoken words) + `.rss-item.xml` (validated XML, `__LENGTH__`/`__DURATION__` placeholders) + `.commit-msg`.
+
+**Pick:** GeneScribe — LLM gene summaries for the Alliance of Genome Resources (bioRxiv `10.64898/2026.11.25.769256`, posted 11-26, Caltech WormBase/Alliance + MIT-IBM). Full text read via `r.jina.ai` on `.full.pdf` (19 pp, 48 KB) after direct curl 429'd a third straight day — resolves the 11-27/11-28 deferral. Take: the deliverable is the provenance-carrying *fact*, not the paragraph; templates encode experimental-vs-predicted (GO evidence codes pushed into extraction); its failure modes (right fact / wrong evidence sentence; "regulates a pathway" → "part of a pathway") are visible only because provenance was kept; and the evaluation mostly tests updating existing summaries, not the uncurated-gene gap that motivates it.
+
+**Candidate funnel**
+- bioRxiv + medRxiv details API, 11-25→11-29, day-by-day: **1,128 v1 records**, no outages; medRxiv 11-29 empty at 2am. 46 keyword survivors after dropping "chemical/therapeutic agent" noise.
+- arXiv shared cache: 500 entries, **11-24 and 11-25 only** (cap + holiday weekend) — nothing past Wednesday; no live refetch.
+- PubMed, 5-day edat: 151 hits, ~40 on-keyword; nothing fresh and readable that beat the pick (OrthoDB/BUSCO NAR still OUP/Cloudflare-blocked; AskDrugTox and the agentic-bioinformatics FEV paper already shipped).
+- ChemRxiv / news / funder pages: no in-window on-brief items.
+
+Shortlist (unshipped, in-window):
+- **GeneScribe** `10.64898/2026.11.25.769256` — **CHOSEN**
+- APEs, agentic epitope prediction `10.64898/2026.11.23.768576` — full text read, strong, still open
+- GinsengMind `…768453`; OncoVarAgent `…769026`; PhyloRender (agent-ready/MCP) `…769218`; DASTevolve `…769346`; Molpylot `…768932`
+- medRxiv: human-vs-AI study reproduction `…26369008`; "how many LLMs does title-abstract screening need" `…26369001`
+
+One process note worth flagging: a turn was killed by a safety classifier immediately after I printed the APEs full-text body in one long dump. No work was lost beyond that turn, and per the standing rule I pivoted the spotlight rather than rewording — APEs stays open as a live candidate for a later day.
+=== 2026-11-29T02:05:07-08:00 done  biomedical-agentic-ai (exit 0) ===
