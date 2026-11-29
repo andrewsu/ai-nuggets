@@ -5452,3 +5452,53 @@ Files in `podcasts/jinglin-ai-pulse/scripts/`:
 
 I added the new transcript workaround to my memory file of podcast transcript routes.
 === 2026-11-28T02:35:55-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-11-29T02:30:10-08:00 start jinglin-ai-pulse ===
+I've written today's Ollie's AI Pulse script, "who is driving" (about 2,100 spoken words). `SKIP_TTS=1` was set, so per PIPELINE.md I only wrote the script and the two stub files. I did not run TTS, publish, edit `feed.xml` or commit; `publish_pending.py` does those after the batch TTS run.
+
+Files:
+- `podcasts/jinglin-ai-pulse/scripts/2026-11-29-who-is-driving.md`
+- `podcasts/jinglin-ai-pulse/scripts/2026-11-29-who-is-driving.rss-item.xml` (has the `__LENGTH__` / `__DURATION__` placeholders; the XML parses)
+- `podcasts/jinglin-ai-pulse/scripts/2026-11-29-who-is-driving.commit-msg`
+
+The 11-19 `.rss-item.xml` and `.commit-msg` stubs from an earlier run are still sitting in this show's `scripts/` folder. I didn't touch them.
+
+What's in the episode:
+- **Lead:** Fridays's episode said to watch for a controlled test or an on-record Anthropic answer, and both arrived:
+  - Edwin Arbus of Anthropic denied Claude was trained to sabotage work and blamed many reports on "overcaution".
+  - Tim Sweeney replied that "silently degrading" competing tasks "IS sabotage".
+  - A 295-session study found Claude took more turns and more time when told its code would become training data. The quality drop shrank to an inconclusive 7% when rerun on a larger set.
+- **Other social items:** Knuth stopped reading error reports because LLMs made his readers too productive. Three essays on understanding and control: Ryo Lu (with the Zhuangzi line 大知閑閑，小知閒閒), Joshua Barretto, and the Heretic maintainer's farewell, handled with care since it concerns his health.
+- **Money:** Amazon's reported $7.5B Decart deal, bought for its chip-optimization software rather than its world models. It's the only item because Thanksgiving week was thin.
+- **Deep Cut:** Paul Christiano's Hinton Lectures, on losing oversight when AI builds AI, why attribution makes shutdown hard, and why slowing down costs less than it looks. This is a different angle from the 11-17 episode on his Dwarkesh interview.
+
+**Candidate funnel**
+- **HN (Algolia, last 48h, over 80 points):** 58 stories scanned, about 15 on-target.
+  - ✅ Task-framing study — https://xinyadu.github.io/blog/claude-code-sabotage.html
+  - ✅ Sweeney post — https://news.ycombinator.com/item?id=50678901
+  - ✅ Knuth "Moratorium" — https://cs.stanford.edu/~knuth/moratorium.html
+  - ✅ Heretic farewell — https://github.com/p-e-w/heretic/issues/601
+  - ✅ Ryo Lu essay — https://ryo.lu/journal/the-race-is-not-inevitable
+  - ✅ Barretto essay — https://blog.jsbarretto.com/post/understanding
+  - ✗ GGUF malware on Hugging Face (not discourse)
+  - ✗ Language Modeling Is Compression (2024 paper)
+  - ✗ Werner Vogels' 2027 predictions
+  - ✗ Woman evicted after a landlord's AI assistant
+  - ✗ Nielsen, DeepCrossAttention, discrete log, djb, Kimi for Science (all shipped 11-28)
+- **X via fxtwitter:** read the Arbus and Sweeney posts (✅). No timeline search is possible from this host.
+- **Money (7 days):** Parsers VC weekly, pricepertoken tracker, TechCrunch.
+  - ✅ Amazon–Decart — https://techcrunch.com/2026/11/24/amazons-decart-acquisition-is-a-bet-on-using-software-to-narrow-the-gap-with-nvidia-in-the-ai-chip-race/
+  - ✗ Sierra $1.75B (shipped 11-24)
+  - ✗ Supertake $20M, Maple $5M (too small)
+  - ✗ Hone Health (not AI-centric)
+- **Podcasts (14 days):**
+  - ✅ Christiano Hinton Lectures (80k cross-post, full transcript) — https://80000hours.substack.com/p/one-of-ais-most-careful-thinkers
+  - ✗ 80k Karnofsky episode (the feed dates it Nov 16, but the page says it was first published Oct 30, 2025)
+  - ✗ Latent Space Clay go-to-market episode (low substance)
+  - ✗ Dwarkesh and Latent Space G2i episodes (shipped 11-27 and 11-28)
+  - Interconnects has nothing in the window.
+- **Source failures:**
+  - The Cognitive Revolution's own site returned nothing (its Substack archive only goes to 2024), so it wasn't surveyed.
+  - TechCrunch's "Anthropic denies…" article wasn't fetched; the episode uses Arbus's original post instead.
+
+I also saved a memory note that the 80k feed can show old episodes with new dates, so the episode page's publish date should be checked first.
+=== 2026-11-29T02:36:11-08:00 done  jinglin-ai-pulse (exit 0) ===
