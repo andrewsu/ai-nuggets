@@ -4724,3 +4724,23 @@ Today's Portfolio Watch script is written. `SKIP_TTS=1` was set, so I wrote stub
   - ✗ BetterLife's non-hallucinogenic LSD analog and the Schrödinger–Enpicom deal: I couldn't read the Fierce article bodies.
   - ✗ Tiziana, Matisse, Alligator: no line to the portfolio, or not net-new.
 === 2026-11-28T02:20:21-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-11-29T02:10:09-08:00 start blackbird-brief ===
+Both episodes are written. `SKIP_TTS=1` was set, so per PIPELINE.md I stopped at stubs — no TTS, no R2 publish, no `feed.xml` edit, no commit.
+
+**Files written** (`podcasts/blackbird-brief/scripts/`):
+- `2026-11-29-radar-single-dose-fentanyl-vaccine.md` + `.rss-item.xml` + `.commit-msg` — 1,833 spoken words
+- `2026-11-29-portfolio-watch.md` + `.rss-item.xml` + `.commit-msg` — 2,046 spoken words
+
+Ledger appended (two calls, 147 episodes); `memory/blackbird-portfolio.md` updated in place with four new entries and a revised mitazalimab bullet.
+
+**Sourcing Radar** — both picks read in full, both from JHU:
+- **Lead:** Scott Wilson's self-adjuvanted polymeric hapten vaccine. Every prior anti-drug vaccine failed on titer magnitude and durability; this fixes it architecturally — a block copolymer carrying a TLR7/8 agonist and fentanyl haptens, clicked to CRM197 via a self-immolative linker. ~7,000-fold higher antibody, flat titers for 52 weeks, protection at one year from one dose, 4.5-fold dose sparing, and a hapten swap that reproduces it. **The preprint declares no competing interest — no patent disclosed on a composition-of-matter story**, which makes a JHTV call this week the action item.
+- **Pick 2:** Wirtz's "velocity receptor," a migration module bolted onto a clinical mesothelin CAR — with a patent application declared. The real finding is the cluster: three CAR-T filings out of JHU INBT in ten days.
+
+**Portfolio Watch:**
+- **Lead:** Ritzey Therapeutics' $112.5M Series A — **headquartered in Towson, Maryland**, a fact most coverage omits. Sharon Mates' ex-Intra-Cellular team, built by *buying* a French academic spinout that finished Phase 1 on ~€9M. That's a sixth and better shape for the divested-asset screen.
+- Alligator's mitazalimab closing: the new fact is *why* — RAS(ON) inhibitors are forecast to erase the chemo backbone, a diligence question Blackbird doesn't ask.
+- WHO's zoliflodacin text is narrower than the sponsor's release, and the structure is Blackbird's own, nine years on.
+
+Three things worth flagging: the mitazalimab item **passed the dedup filter under a new URL but was already covered 11-02** — I caught it by grepping the portfolio reference, and demoted it from lead accordingly; the **Fierce Biotech RSS returned an empty feed** (logged as a source failure, proceeded per PIPELINE.md); and the **bioRxiv details API dropped a confirmed in-window JHU preprint entirely**, so I've recommended Crossref `posted-content` as this show's primary discovery route going forward.
+=== 2026-11-29T02:34:42-08:00 done  blackbird-brief (exit 0) ===
