@@ -6824,3 +6824,21 @@ The run is complete. Final state:
 - `state/shipped.jsonl` appended (182 episodes)
 - No TTS, no R2 publish, no feed edit, no commit — `SKIP_TTS=1`
 === 2026-11-28T02:56:46-08:00 done  receptor-and-reason (exit 0) ===
+=== 2026-11-29T02:40:11-08:00 start receptor-and-reason ===
+Episode written. `SKIP_TTS=1`, so per PIPELINE.md I stopped at stubs — no TTS, no R2 publish, no feed edit, no commit.
+
+**Files written**
+- `podcasts/receptor-and-reason/scripts/2026-11-29-receptor-and-reason.md` (3,269 spoken words ≈ 18 min, 11 items)
+- `…/2026-11-29-receptor-and-reason.rss-item.xml` (placeholders for length/duration; XML parse-checked)
+- `…/2026-11-29-receptor-and-reason.commit-msg`
+- Ledger appended: 11 keys, now 183 episodes / 1,922 unique keys
+
+**Candidate funnel**
+- bioRxiv/medRxiv details API, per-day cursor loop 11-27→11-29: 507 records (biorxiv 341/165/1; medrxiv 0 on 11-29). v1 + DOI-date ≥ 11-22 + CNS/pharm/agentic title-abstract regex → 106. Dedup 107→100 fresh (control `768650` correctly dropped).
+- Crossref, 20 ISSNs, from-created-date 11-22: 145 items. *Neuropsychopharmacology* returned 0 for the 7th consecutive run. Dedup 145→139 (4 shipped, 2 title matches, incl. the eLife Yoda1 paper re-entering under a `.3` DOI).
+- arXiv shared cache (500-entry cap, covers 11-24→11-25 only): 25 bio+agentic hits, dedup 5→3; `2611.34247` correctly caught as shipped 11-26.
+- Retrieval: `fetch_preprint.py`'s `.full` route returned abstract-only stubs for 8 of 10 preprints; re-fetching the same IDs as `.full.pdf` through r.jina.ai recovered 6. Two stayed throttled after two retries and were deferred (`769115` microglia/PV gamma, `769436` ketamine spines). Wiley (CPT:PSP) returned 95 bytes — no route. npj Digital Medicine `03510-8` returned an acknowledgements-only stub, so it was dropped under the full-text gate.
+- FINAL ROSTER re-filter: 12→11 (control only). Sibling-show grep on every ID and asset name clean. I deliberately skipped the Psychopharmacology fentanyl-vaccine paper because blackbird-brief shipped a fentanyl-vaccine radar item today.
+
+**Selected (11):** SERT–Gβγ reverse transport (lead, Mol Psychiatry) · METH mitochondrial fragmentation in VTA dopamine neurons · Shaker/Shaw Kv channels restraining optogenetic serotonin in PFC · CrAT acetyl shuttle → H3K27ac, exercise+fluoxetine in Val66Met · microglial P1–P14 window for corticolimbic GABA and anxiety · neuronal heparan sulfate and α-synuclein glymphatic clearance · DASTevolve · MindGuard2 harm taxonomy · tFUS EEG mechanical artifact · tbTUS and finely tuned gamma in Parkinson's · BTSP instruction timing.
+=== 2026-11-29T02:52:06-08:00 done  receptor-and-reason (exit 0) ===
