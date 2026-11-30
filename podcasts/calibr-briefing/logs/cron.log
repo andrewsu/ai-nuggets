@@ -7250,3 +7250,37 @@ Shortlist after discarding spurious/duplicate matches:
 
 **Full-text gate:** the Nature paper's main text is paywalled. Opened and read in full: the abstract, all ten Extended Data figure legends (which carry the dosing, comparators, knockout controls and the 8/15 checkpoint screen), and the free 11.6k-word Supplementary Information (Notes 1–7: PepDif, TPBinder, self-distillation/PeptiGen, the virtual-feedback benchmarks vs EVOLVEpro). Every number in the spotlight traces to one of those. Main-text Figs. 1–5 legends were title-only and are not relied on.
 === 2026-11-29T02:29:07-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-11-30T02:20:12-08:00 start calibr-briefing ===
+Both scripts and their stubs are written. `SKIP_TTS=1`, so I ran no TTS, no R2 publish, no feed edit, and no commit — the orchestrator does those after batch TTS.
+
+**Files written** (`podcasts/calibr-briefing/scripts/`)
+- `2026-11-30-pharma-headlines.txt` (876 words, ~4.8 min) + `.rss-item.xml` + `.commit-msg`
+- `2026-11-30-novartis-recharge-hs-split-spotlight.txt` (1,211 words, ~6.7 min) + `.rss-item.xml` + `.commit-msg`
+
+Both RSS stubs parse as valid XML with `__LENGTH__` / `__DURATION__` placeholders.
+
+**Candidate funnel**
+
+Sources scanned:
+- STAT News RSS — 20 items, 2 fresh/on-target (both already shipped: Vertex PDUFA, Cogent approval)
+- BioPharma Dive, GEN RSS — 20 items, 0 net-new (all ≤ Nov 25, already shipped)
+- Fierce Biotech / Fierce Pharma RSS — **failed, Cloudflare interstitial (5.6 KB "Just a moment…")**; recovered partially via Google News mirrors
+- Endpoints RSS — **failed, 301 to a dead endpoint**; no usable replacement found
+- BioSpace RSS — **failed, 404**; `/press-releases` HTML fetched instead
+- Google News RSS — 100-item general sweep + 9 targeted queries, ~250 items scanned, 11 substantive
+
+Shortlist after discarding re-crawls and stale items:
+- ✅ **CHOSEN (lead + spotlight)** — Novartis RECHARGE-1/-2 topline in HS — https://www.novartis.com/news/media-releases/novartis-reports-topline-results-from-phase-iii-clinical-trials-rhapsido-remibrutinib-hidradenitis-suppurativa-hs
+- ✅ CHOSEN — FDA Priority Review, Orpathys + Tagrisso (SAFFRON) — https://www.miragenews.com/fda-grants-priority-review-to-orpathys-plus-1785517/
+- ✅ CHOSEN — Ascentage, GLORA-3 enrollment complete — https://www.ascentage.com/ascentage-pharma-completes-enrollment-of-all-planned-patients-in-global-registrational-phase-iii-study-of-lisaftoclax-for-aml/
+- ✅ CHOSEN — Oncocross / Anthropic LSVP, ADC + siRNA deals — https://www.mt.co.kr/thebio/2026/11/30/2026113009311780850
+- ✅ CHOSEN — Zydus acquires Sintetica, ~CHF 190M (multi-outlet; company release not reachable, TLS failure on zyduslife.com)
+- ✅ CHOSEN (watch item, no hit/miss) — Sol-Gel SGT-610 Gorlin topline, 7:00am ET — https://ir.sol-gel.com/news-releases/news-release-details/sol-gel-technologies-host-conference-call-discuss-top-line
+- ❌ Bayer–Hansoh oncology licensing — re-crawl of the Nov 25 deal, shipped Nov 26
+- ❌ Survodutide SYNCHRONIZE-CVOT — Crossref shows the Lancet paper published online **Nov 9**; the Nov 28 HCPLive item is a podcast write-up, not fresh news
+- ❌ WSJ "Biology Is Outsmarting Investors Betting Billions on AI Drugs" — wsj.com blocked to this host, headline only
+- ❌ The Scientist, "Competitions Give AI Drug Discovery a Reality Check" — readable, but an undated opinion column (CACHE/MCHR1), no news peg
+- ❌ Lundbeck / psychedelics (MedWatch) — unverifiable; medwatch.com and lundbeck.com/global/news both failed
+
+Two notes worth flagging: the spotlight's central effect-size estimate (~10–13 points) is labelled in the script as my inference, not a Novartis disclosure, since no percentages were released; and a Yahoo quote page showed an unexplained +54% SLGL pre-market print that I did **not** use, because the Sol-Gel release was still ~90 minutes away at cron time.
+=== 2026-11-30T02:31:30-08:00 done  calibr-briefing (exit 0) ===
