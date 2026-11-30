@@ -6911,3 +6911,37 @@ Shortlist (unshipped, in-window):
 
 One process note worth flagging: a turn was killed by a safety classifier immediately after I printed the APEs full-text body in one long dump. No work was lost beyond that turn, and per the standing rule I pivoted the spotlight rather than rewording — APEs stays open as a live candidate for a later day.
 === 2026-11-29T02:05:07-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-11-30T02:00:11-08:00 start biomedical-agentic-ai ===
+Today's episode is written: **Praxist-RA**, a month of human-steered autoresearch on the Virtual Cell Challenge. `SKIP_TTS=1` was set, so I wrote the script and its two stub files only. I did not run TTS, publish, edit `feed.xml` or commit; the batch orchestrator does those.
+
+**Files** in `podcasts/biomedical-agentic-ai/scripts/`:
+- `2026-11-30-praxist-ra-the-proxy-was-the-research.md`: the script, with 1,000 spoken words (the cap is 1,150).
+- `.rss-item.xml`: the feed entry, with `__LENGTH__` and `__DURATION__` left for the orchestrator. It parses as valid XML.
+- `.commit-msg`: the one-line commit message.
+
+The paper link (arXiv 2611.37759) returns HTTP 200. I read the full PDF, including the integrity and proxy appendices. It contains no unfilled "placeholder" results.
+
+**The take:** the team's agents mostly improved by repairing their own stand-in for the official grader, which only returned two scores a day. That repair work, not new models, drove the score from 0.104 to 0.234 (123rd of 1,458 teams). The script also covers three weaknesses:
+- The winning entry scored about twice as high.
+- One run trained on held-out labels, and 11 later variants inherited that leak before checks caught it.
+- After about 100 variants, small local wins stopped carrying over to the official score.
+
+**Candidate funnel**
+- **arXiv** (shared cache, 500 entries, dated 11-25 to 11-27): about 450 in the window; roughly 12 were biomedical agentic work after removing false keyword matches.
+- **bioRxiv** (details API, fetched day by day for 11-26 to 11-30): 607 first versions; about 45 matched keywords and 8 were on topic. Already covered: GeneScribe (this show, 11-29), EvoTrace/"Auditable AI agents" (this show, 11-27) and DASTevolve (Receptor & Reason, 11-29).
+- **PubMed** (entry date 11-25 to 11-30): 30 hits, about 6 on topic. AskDrugTox was already mentioned in the 11-28 episode.
+- **News, last 3 days:** nothing new on target; search only surfaced items from early to mid November.
+- **Funders:** ARPA-H and NIH pages fetched, no agentic or biomedical AI launches. I did not check NSF or HHS.
+- **ChemRxiv:** not searched.
+- **Shortlist:**
+  - ✅ **Chosen:** Human-Steered Recursive Improvement in a Month-Long Virtual Cell Research Campaign, https://arxiv.org/abs/2611.37759
+  - EvidenceAgentBench (clinical evidence synthesis against Cochrane reviews), https://arxiv.org/abs/2611.37125 (full text read; runner-up)
+  - CytoCoScientist, https://arxiv.org/abs/2611.37495
+  - ICUGuardian proactive ICU agent, https://arxiv.org/abs/2611.37906
+  - RELAY: a simple per-gene baseline beats LLM perturbation predictors, https://arxiv.org/abs/2611.37414
+  - DeltaScience, https://arxiv.org/abs/2611.35868
+  - OncoVarAgent, https://www.biorxiv.org/content/10.64898/2026.11.24.769026v1
+  - GinsengMind, https://www.biorxiv.org/content/10.64898/2026.11.22.768453v1
+  - LLM tool that captures expert reasoning for bile acid structure annotation (UCSD), https://www.biorxiv.org/content/10.64898/2026.11.25.769360v1
+  - AskDrugTox (Drug Safety) and EHRNavigator (npj Health Systems), both from PubMed
+=== 2026-11-30T02:03:52-08:00 done  biomedical-agentic-ai (exit 0) ===
