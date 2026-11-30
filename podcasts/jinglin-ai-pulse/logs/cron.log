@@ -5502,3 +5502,45 @@ What's in the episode:
 
 I also saved a memory note that the 80k feed can show old episodes with new dates, so the episode page's publish date should be checked first.
 === 2026-11-29T02:36:11-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-11-30T02:30:12-08:00 start jinglin-ai-pulse ===
+Today's episode script and its two stub files are written. `SKIP_TTS=1` is set, so I skipped text-to-speech, publishing, the feed edit and the commit; the batch orchestrator handles those.
+
+**Episode:** `podcasts/jinglin-ai-pulse/scripts/2026-11-30-forthcoming-statement.md` (2,043 spoken words), plus `.rss-item.xml` (checked that it parses as XML) and `.commit-msg`.
+
+- **Lead:** the weekend rumor that Anthropic made a cryptanalysis breakthrough, sorted into what can be checked and what is inference.
+  - **Checked:**
+    - MIT's invite-only Lattice Frontier workshop had a Day 2 panel titled "Understanding the Anthropic results." A commit by an organizer on Sunday renamed it "Discussion."
+    - A new 21-member Cryptography Incident Review Group has one entry under statements: "Forthcoming statement."
+    - Steve Weis, an Anthropic engineer, shared the group's site, then said it is "not an Anthropic group."
+  - **Inference:** Andrew Curran's post concluding there was a lattice advance.
+  - **Counterweight:** Vaikuntanathan's opening tweet, Aaronson's satirical post, and Weis's RSA-896 write-up (which says RSA-2048 is unaffected).
+- **Google:** the viral Gemini account-ban scare (the ban was reversed and blamed on fraud signals). Also the 4x quota charge for custom agents in the Antigravity CLI, which Google reverted at 06:00 UTC this morning.
+- **Short contrast item:** a dwarf-planet candidate found with Claude's help, with every step checkable.
+- **Money:** Rocket, an Indian vibe-coding startup, shuts down after reports that its revenue claims didn't hold up in due diligence (Rocket disputes this). Paired with Lovable's CTO claiming $600M ARR on a show Lovable sponsors, which the script discloses.
+- **Deep Cut:** a16z's "If AI Can Do the Math, What Do the Mathematicians Do?" with Boneh and Thaler, both members of the new review group.
+
+**Caveats:**
+- **Deep Cut:** the a16z episode has no published transcript. Its argument is paraphrased from the episode notes and a16z's companion essay; the only direct quotes are ones that essay prints. The Boneh/Thaler crypto quotes come from an October 10 post, outside the 14-day window, and the script labels them as October background.
+- **Vaikuntanathan thread:** only the opening tweet was read directly; the later line is quoted as Curran quoted it.
+- **Musk reply:** comes from CellCog's tally, not read directly, and the script attributes it to CellCog.
+- **Stale by publish time:** Curran predicted an announcement "as early as Monday." If Anthropic or the review group publishes before this episode goes out, the lead will be out of date.
+
+**Candidate funnel**
+- **Hacker News** (Algolia, last 48h, over 80 points): 78 stories scanned, about 20 on-target after dropping non-AI ones.
+- **X** (via fxtwitter, IDs taken from HN threads): 9 posts read. All primary.
+- **Business news:** TechCrunch AI feed (20 items) and Crunchbase feed (10). Rocket chosen; nothing else had real AI funding news in the last 7 days.
+- **Podcasts:** Latent Space, Cognitive Revolution, Dwarkesh, 80k, MLST, No Priors, Interconnects, TWIML, a16z checked. The Gradient feed returned nothing. Buchanan/Collins, McGrew, Christiano and Kokotajlo were all used in earlier episodes.
+- **Failed source:** agihunt.info returned a Cloudflare challenge page, both direct and through jina.
+- **Shortlist:**
+  - ✅ Anthropic cryptanalysis rumor: https://x.com/AndrewCurran_/status/2127127873802911864 and https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3 and https://cirg.org/
+  - ✅ Gemini ban / Antigravity 4x quota: https://x.com/itsnoahd/status/2127063986550034473 and https://github.com/google-antigravity/antigravity-cli/issues/1890
+  - ✅ Claude dwarf-planet candidate: https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate
+  - ✅ Rocket shutdown: https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/
+  - ✅ Lovable CTO interview: https://www.cognitiverevolution.ai/1m-projects-a-week-600m-arr-lovable-cto-fabian-hedin-on-empowering-everyone-to-shape-the-world/
+  - ✅ Deep Cut, a16z math episode: https://a16z.simplecast.com/episodes/if-ai-can-do-the-math-what-do-the-mathematicians-do-OoSy9OFi
+  - ✗ Sabotage, Heretic, Knuth, Barretto, Ryo Lu: already covered in the 11-29 episode
+  - ✗ Nvidia chips traced to China ($974M): https://ailately.com/articles/chip-smuggling-route-to-china (policy, not a money move)
+  - ✗ TrojanMaxxing VLM backdoors: https://arxiv.org/abs/2611.27425; Looped models: https://arxiv.org/abs/2611.33896 (papers belong to Ollie's other show)
+  - ✗ Nvidia pirated-books allegation: https://torrentfreak.com/ (no technical substance)
+  - ✗ Latent Space formal-verification piece: https://latent.space/p/formal-verification/ (an article, not a podcast)
+=== 2026-11-30T02:36:58-08:00 done  jinglin-ai-pulse (exit 0) ===
