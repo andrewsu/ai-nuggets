@@ -4744,3 +4744,41 @@ Ledger appended (two calls, 147 episodes); `memory/blackbird-portfolio.md` updat
 
 Three things worth flagging: the mitazalimab item **passed the dedup filter under a new URL but was already covered 11-02** — I caught it by grepping the portfolio reference, and demoted it from lead accordingly; the **Fierce Biotech RSS returned an empty feed** (logged as a source failure, proceeded per PIPELINE.md); and the **bioRxiv details API dropped a confirmed in-window JHU preprint entirely**, so I've recommended Crossref `posted-content` as this show's primary discovery route going forward.
 === 2026-11-29T02:34:42-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-11-30T02:10:11-08:00 start blackbird-brief ===
+I wrote today's Portfolio Watch script for Monday, November 30, but haven't produced audio or committed anything. SKIP_TTS was set, so the batch orchestrator generates the audio, publishes it and commits afterward. The script runs about 1,660 spoken words, roughly 7–9 minutes.
+
+Files written:
+- `podcasts/blackbird-brief/scripts/2026-11-30-portfolio-watch.md`
+- `2026-11-30-portfolio-watch.rss-item.xml`, with `__LENGTH__` and `__DURATION__` left as placeholders. A test parse of the XML passed.
+- `2026-11-30-portfolio-watch.commit-msg`
+- `state/shipped.jsonl` now has 3 new keys (148 episodes).
+- `memory/blackbird-portfolio.md`: I edited the Neuropsych NewCo and DELFI entries in place and updated their last-update dates.
+
+**Today's items**
+1. **Lead, for the Neuropsych NewCo (GPR52).** At a BIO-Europe panel on brain-drug dealmaking, Otsuka's venture lead said psychiatry has "no such thing as a genetically validated target" and buyers mainly need clinical data. Otsuka tops our bidder list, so this cuts against the genetics-based pitch. The script recommends building the Phase 1 around a receptor-occupancy readout, sizing the Series A to reach clinical data, and approaching Otsuka's venture team as an early investor.
+2. **For DELFI and Artemyx.** NHS England rolled out a circulating-tumour-DNA (ctDNA) blood test for cancer of unknown primary, for about 4,000 patients a year. The script's read is that payers let blood tests in as narrow triage tools before screening. It also points out that the NHS answers the "where did it start" question with a mutation panel, which leaves an opening for fragmentation- and methylation-based tests.
+3. **For Adventris.** BioSpace's pancreatic-cancer roundup: new first-line drug combinations are reshaping standard care, and Elicio's KRAS vaccine missed its Phase 2 partly because the vaccine arm started with more ctDNA. The script recommends keeping Adventris in interception, before cancer develops, and stratifying any randomized trial on baseline ctDNA.
+
+Item 3 is a roundup of October–November data rather than new results, and the script says so on air. Thanksgiving week left very little fresh news.
+
+**Candidate funnel**
+- **BioSpace** press releases and daily archive, Nov 27–30: about 45 items. Nov 28 was empty and Nov 29 was mostly radiology-conference releases; two BioSpace editorial pieces were dated Nov 30 (item 3 came from here).
+- **Endpoints:** newest item was 4 days old.
+- **Feeds:** STAT 20 items, BioPharma Dive 10 (newest Nov 25), GEN 10 (newest Nov 25).
+- **Fierce Biotech failed:** both the RSS feed and the front page returned a Cloudflare block. I logged it and went on with the other sources.
+- **JHU sources:** the JHU Hub's in-window item (LSRI awards) already ran on 11-28. JHTV's newest post was Nov 17, and its private-sector partnerships article was blocked both directly and through the proxy, so I couldn't check it.
+- **BioBuzz:** nothing in the window.
+- **Google News sweep** across 10 portfolio topics produced items 1 and 2.
+- **Dedup:** 9 candidates → 8 fresh. The final 3 picks were all fresh, and the known-shipped Alligator item was dropped both times as a control.
+- **Shortlist:**
+  - ✅ BIO-Europe psychiatry panel — https://www.bioxconomy.com/partnering/early-stage-psychiatry-assets-still-hard-sell-despite-pickup-in-cns-deals
+  - ✅ NHS ctDNA test for cancer of unknown primary — https://www.england.nhs.uk/2026/11/nhs-rolls-out-world-first-blood-testing-mystery-cancers/
+  - ✅ BioSpace pancreatic-cancer landscape — https://www.biospace.com/drug-development/incyte-and-revmed-go-head-to-head-in-pancreatic-cancer-as-others-close-in
+- **Dropped:**
+  - T-Cypher Bio: dated Nov 5, outside the window.
+  - Fulcrum/Slate special dividend: housekeeping, and Slate was already covered.
+  - Agenus ESMO Asia preview, Ascentage enrollment, Annovis NYSE notice.
+  - Sol-Gel: only a call notice, results not out yet.
+  - BioSpace genomics/AI explainer.
+  - Pharma Letter pain/schizophrenia piece: paywalled, not read.
+=== 2026-11-30T02:19:15-08:00 done  blackbird-brief (exit 0) ===
