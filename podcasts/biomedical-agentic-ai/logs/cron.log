@@ -6945,3 +6945,40 @@ The paper link (arXiv 2611.37759) returns HTTP 200. I read the full PDF, includi
   - LLM tool that captures expert reasoning for bile acid structure annotation (UCSD), https://www.biorxiv.org/content/10.64898/2026.11.25.769360v1
   - AskDrugTox (Drug Safety) and EHRNavigator (npj Health Systems), both from PubMed
 === 2026-11-30T02:03:52-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-12-01T02:00:11-08:00 start biomedical-agentic-ai ===
+I'm waiting for the bioRxiv sweep to finish the 11-30 pages so I can do a final check that nothing beats EMULATE.
+
+Today's episode is written and staged. `SKIP_TTS=1` was set, so per the pipeline I didn't generate audio, publish, edit `feed.xml` or commit; the orchestrator does all of that after batch TTS.
+
+**Pick: EMULATE** (medRxiv, posted 11-30, Jiang Bian's group at Indiana University and Regenstrief), 972 spoken words against the 1,150 cap. I read all 28 pages before writing. It's a tool where language model agents propose design options for an observational drug study. The options come from a citation-linked knowledge graph of about 100 published GLP-1 studies, and the investigator makes every decision. An automated check then reviews the finished study plan for bias.
+- **The take:** that check caught 8 of 9 flaws visible in the plan itself, with no false alarms. It caught 0 of 6 flaws that need outside clinical knowledge, such as a comparison drug that some admitted patients shouldn't get. A rule-reading checker can only test a plan against itself, so a clean result means "internally consistent", not "fair comparison".
+- **Caveats in the script:** tiny counts (three seeded flaws per category, one run), labels written by the tool's own team, GLP-1 drugs only, and the main replication was the team re-running its own published study.
+
+Files are in `podcasts/biomedical-agentic-ai/scripts/`:
+- `2026-12-01-emulate-the-audit-sees-the-protocol-not-the-patient.md`
+- `2026-12-01-emulate-the-audit-sees-the-protocol-not-the-patient.rss-item.xml` (XML checked)
+- `2026-12-01-emulate-the-audit-sees-the-protocol-not-the-patient.commit-msg`
+
+There are also leftover 11-19 stub files (`.rss-item.xml` and `.commit-msg`) from five shows, untracked in the working tree; this show's SPIDER episode is one of them. They're the orchestrator's to clear, so I left them alone. Today's run notes and the deferral list are in the show's memory file.
+
+**Candidate funnel**
+- **bioRxiv + medRxiv** (details API, one day at a time, 11-27 to 12-01): 1,144 records, 941 first versions, about 60 keyword hits, roughly 15 on target. The API took about a minute per page, so I ran medRxiv as a second parallel worker. bioRxiv's 12-01 day file had under 30 records at 2am.
+- **arXiv** (shared cache, 500 entries covering 11-28 to 11-30 only): about 150 keyword hits, 6 biomedical and on target, 3 read in full.
+- **PubMed** (MCP, entry date 11-26 to 12-01): 25 hits, about 6 on target. Nothing fresh and readable beat EMULATE; AskDrugTox had already shipped.
+- **ChemRxiv:** not searched today.
+- **News / product launches:** web searches found nothing dated in the window that I could confirm. A Tencent "Nature paper" claim couldn't be verified, so I dropped it.
+- **Funder pages:** ARPA-H and the NIH news releases page parsed to navigation links only; no headlines extracted. NSF and HHS were not checked.
+
+**Shortlist**
+- ✅ **CHOSEN** EMULATE: https://www.medrxiv.org/content/10.64898/2026.11.28.26369192v1
+- Can the Audit Trail Be Trusted? (multi-agent clinical pipeline; forged actions logged as genuine), read in full: https://arxiv.org/abs/2611.40996
+- Biomedical Evidence Conflicts (benchmark; 69% of model failures are refusals to commit), read in full: https://arxiv.org/abs/2611.41125
+- ACORN, a reporting checklist for AI co-scientists, full text downloaded but not reviewed: https://arxiv.org/abs/2611.39484
+- BioMed Harness, abstract only: https://arxiv.org/abs/2611.41288
+- ConTexture + CoAxBench, deferred (posted 11-30, full text not yet tried; retest from 12-02): https://www.biorxiv.org/content/10.64898/2026.11.28.769826v1
+- Reproducible variability: human vs AI reproducing an observational study (Medeloop), untested: https://www.medrxiv.org/content/10.64898/2026.11.25.26369008v1
+- Retrieval-augmented agent on real general-practice questions (Synapse Medicine), untested: https://www.medrxiv.org/content/10.64898/2026.11.30.26369044v1
+- GinsengMind, PhyloRender and MuscleKG, untested and lower priority.
+
+Older deferrals: APEs is still unshipped. MicroBioAgent hit its two-week cap today, so I dropped it.
+=== 2026-12-01T02:05:31-08:00 done  biomedical-agentic-ai (exit 0) ===
