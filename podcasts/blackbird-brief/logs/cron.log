@@ -4782,3 +4782,24 @@ Item 3 is a roundup of October–November data rather than new results, and the 
   - BioSpace genomics/AI explainer.
   - Pharma Letter pain/schizophrenia piece: paywalled, not read.
 === 2026-11-30T02:19:15-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-12-01T02:10:11-08:00 start blackbird-brief ===
+Episode written. `SKIP_TTS=1`, so no TTS, no R2 publish, no `feed.xml` edit, and no commit — script plus the two stubs only.
+
+**Files written**
+- `podcasts/blackbird-brief/scripts/2026-12-01-portfolio-watch.md` (~2,085 spoken words, 4 items)
+- `podcasts/blackbird-brief/scripts/2026-12-01-portfolio-watch.rss-item.xml` (validates as XML; `__LENGTH__` / `__DURATION__` placeholders)
+- `podcasts/blackbird-brief/scripts/2026-12-01-portfolio-watch.commit-msg`
+- `state/shipped.jsonl` — appended 6 keys (149 episodes)
+- `memory/blackbird-portfolio.md` — 4 entries revised **in place** (FDA-leadership open item, zoliflodacin/GARDP, chronic-infections theme, Winnow), dates bumped
+
+**Episode: Portfolio Watch, Tuesday 2026-12-01. Window 11-28 → 12-01. Four items.**
+1. **LEAD (all pre-IND programs)** — RFK Jr. named Sara Brenner acting FDA commissioner (11-30 evening); Diamantas out (STAT: effective 12-04); Jeff Vacirca, a community oncologist, becomes deputy commissioner for drugs. ~210-day clock + Senate flips in January ⇒ the 11-18 forecast is now an assumption. Division-level is stable (Mikhail/Davis permanent; Jefferies, Truist); reviewer bandwidth (CDER +10, CBER −36) is the real timeline risk.
+2. **Winnow / autoimmune** — Zenas SunStone missed BICLA 42.0% vs 41.3%; clean safety; nominal-only SRI-4 separations incl. a pre-specified gene signature covering half the trial. Endpoint and placebo response, not mechanism.
+3. **Chronic infections / Aletira** — Shionogi to buy F2G, $800M cash upfront, up to $1.55B, for a merely non-inferior oral antifungal; the buyer was its 2022 regional licensee. Shionogi lists hearing loss as an R&D priority.
+4. **Labs→BioVentures handoff** — EMA accepted zoliflodacin; GARDP (nonprofit) filed in a territory Innoviva sells in.
+
+**Candidate funnel**
+- Sources: Endpoints index (via jina, healthy) ✅ · BioSpace `/latest-news-press-releases` (curl + Safari UA, 219 KB) ✅ · GEN `/news` ✅ · **BioPharma Dive — served a 286 KB block/refresh page to curl AND a 424-byte jina reply; skipped** · **Fierce Biotech — 5,614-byte Cloudflare block to curl, 383 bytes via jina; skipped** · WebSearch (lagging 1–2 days as usual; used only to locate mirrors).
+- 15 candidates → dedup via `shipped_keys.py`: **13 fresh, 1 shipped, 1 title match (the deliberate control term)**. Dropped line printed: `Incyte and RevMed Go Head to Head in Pancreatic Cancer` (shipped 11-30). Control `CONTROL-SHIPPED` correctly caught ⇒ grep was live.
+- Shortlist (✅ = chosen, full text read): Brenner/FDA leadership ✅ · CBER/CDER "right the ship" ✅ · Zenas SunStone SLE ✅ · F2G/Shionogi ✅ · zoliflodacin EMA ✅ · Biogen–METiS LNP deal (Endpoints body paywalled, no primary release findable — **dropped on the full-text gate**) · Vertex povetacicept 3-month extension · Candel FDA "incomplete data" · Zenas ZB021 IL-17 Ph1 · Pharming leniolisib CVID Ph2 · Summit ivonescimab vs Keytruda · BridgeBio RAS combos · Gossamer seralutinib NDA acceptance.
+=== 2026-12-01T02:21:49-08:00 done  blackbird-brief (exit 0) ===
