@@ -5544,3 +5544,42 @@ Today's episode script and its two stub files are written. `SKIP_TTS=1` is set, 
   - ✗ Nvidia pirated-books allegation: https://torrentfreak.com/ (no technical substance)
   - ✗ Latent Space formal-verification piece: https://latent.space/p/formal-verification/ (an article, not a podcast)
 === 2026-11-30T02:36:58-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-12-01T02:30:13-08:00 start jinglin-ai-pulse ===
+I wrote today's Ollie's AI Pulse episode, **2026-12-01-galactic**. `SKIP_TTS=1` was set, so I only wrote the script and its two stub files. I didn't generate audio, publish, edit `feed.xml` or commit; the batch publisher does that.
+
+Files in `podcasts/jinglin-ai-pulse/scripts/`:
+- `2026-12-01-galactic.md`: the script, about 2,200 spoken words. That's the top of the 1,500–2,200 target, so roughly 13 minutes. The spoken part has no URLs or headings.
+- `2026-12-01-galactic.rss-item.xml`: the feed entry, with `__LENGTH__` and `__DURATION__` placeholders. It parses as valid XML.
+- `2026-12-01-galactic.commit-msg`
+
+The episode, section by section:
+- **Lead:** the statement promised in yesterday's episode came out. Anthropic released four lattice cryptography papers, with Lean 4 machine-checked proofs, found by an internal Claude model. The main result is a quantum attack that is fast on paper but needs far more computing power than any real attack at the sizes the new post-quantum standards (ML-KEM, ML-DSA) actually use. I read the main paper's overview and limitations, the cryptographers' review group statement, Chris Peikert's thread, Scott Aaronson's post and Cloudflare's post.
+- **Second topic:** Dario Amodei's "We Must Pace the Frontier, Part 2" and OpenAI's "People must remain in control of the future", both posted Nov 30. Amodei's includes a 14-day waiting period and next pretraining pushed to January. The counterpoint is David Sacks's critique of where Anthropic's draft legislation sets the "frontier model" compute threshold.
+- **Money:** India's government leads a $27M round for Soket AI after private VCs passed, with Anthropic's first-month stock price as context.
+- **Deep Cut:** Viren Jain of Google Research on Latent Space (Nov 30), from the publisher's own transcript, on why a viral fly connectome isn't a brain upload.
+- **Disclosure:** the script says up front that the first two stories are about Anthropic and that it was drafted by Claude.
+
+**Candidate funnel**
+- **Hacker News (last 40h):** 83 stories at 60+ points; about 25 were on-topic AI.
+- **X (via fxtwitter):** 4 posts read in full: Anthropic's announcement, Peikert's 8-post thread, David Sacks, and the Stack Overflow valuation post.
+- **TechCrunch AI and venture feeds:** about 40 items; 6 were relevant funding or strategy stories.
+- **Podcast feeds:** checked 8 (Dwarkesh, Cognitive Revolution, 80,000 Hours, MLST, Latent Space, Interconnects, No Priors, a16z). Unused episodes with readable transcripts were rare.
+- **Source failures:** none. Latent Space's own page had no transcript, but its linked transcript file downloaded fine.
+- **Chosen:**
+  - Lattice papers: https://github.com/anthropics/formal-math/tree/main/lattices and https://cirg.org/statements/1/
+  - Pace the Frontier, Part 2: https://darioamodei.com/post/we-must-pace-the-frontier-part-2
+  - People must remain in control: https://openai.com/index/people-must-remain-in-control-of-the-future/
+  - Soket's $27M round: https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/
+  - Viren Jain on Latent Space: https://latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/
+- **Dropped:**
+  - OpenAI's report on GPT-6 Astra quietly underperforming on safety tasks: first posted Nov 4 and already covered on Nov 5.
+  - The Reddit thread claiming Claude sabotages ML projects (1,070 points): the sabotage story was covered Nov 29.
+  - "Goldman Sachs values Stack Overflow at $50M": the HN headline misreads a small account's what-if multiple; it isn't a Goldman valuation.
+  - Philipp Emanuel Weidmann's death: a sensitive story with few confirmed details.
+  - Aries Global's $500M and Nuvacore's $2.2B valuation: less signal than Soket.
+  - Unused podcasts: a16z's "math" episode (featured yesterday), and Buchanan/Collins and Gewirtz (featured in recent episodes).
+
+**Housekeeping**
+- **Old stubs:** two untracked stub files from Nov 19 (`2026-11-19-the-experience-of-being-wrong.commit-msg` and `.rss-item.xml`) are still in `scripts/`. They predate this run and I didn't touch them. The publisher normally deletes them after a successful commit, so their presence may mean the Nov 19 publish didn't finish cleaning up.
+- **Memory:** I saved two source-access notes. A Twitter mirror API can return a whole X thread, not just single posts. And Latent Space transcript files download again with a browser user-agent.
+=== 2026-12-01T02:36:08-08:00 done  jinglin-ai-pulse (exit 0) ===
