@@ -7284,3 +7284,36 @@ Shortlist after discarding re-crawls and stale items:
 
 Two notes worth flagging: the spotlight's central effect-size estimate (~10–13 points) is labelled in the script as my inference, not a Novartis disclosure, since no percentages were released; and a Yahoo quote page showed an unexplained +54% SLGL pre-market print that I did **not** use, because the Sol-Gel release was still ~90 minutes away at cron time.
 === 2026-11-30T02:31:30-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-12-01T02:20:12-08:00 start calibr-briefing ===
+Both scripts and their SKIP_TTS stubs are written. No TTS, no publish, no feed edit, no commit (`SKIP_TTS=1`, checked first).
+
+**Files written** (`podcasts/calibr-briefing/scripts/`):
+- `2026-12-01-pharma-headlines.txt` (1,077 words) + `.rss-item.xml` + `.commit-msg`
+- `2026-12-01-summit-harmoni3-squamous-spotlight.txt` (1,238 words) + `.rss-item.xml` + `.commit-msg`
+
+Both RSS stubs parse as XML (validated inside a namespace wrapper) and carry `__LENGTH__` / `__DURATION__` placeholders for `publish_pending.py`.
+
+**Candidate funnel**
+
+Sources scanned (RSS + Google News RSS, Safari-UA curl):
+- BioPharma Dive — 10 items, 3 in window
+- Endpoints News — 24 items, 7 in window (headline-level only; article bodies paywalled)
+- STAT News — 20 items, 6 in window (STAT+ paywalled)
+- GEN — 10 items, 3 in window
+- Google News (biotech/pharma + 5 targeted queries) — ~150 items, ~20 in window
+- Fierce Biotech / Fierce Pharma RSS — **FAILED**: 403 to urllib, Cloudflare interstitial to curl; headlines recovered via Google News mirrors, bodies unreadable (jina returned an ad-tracker redirect)
+- BioSpace RSS — **FAILED**: 404 on both RSS paths
+- Two `web-fetch` subagents returned nothing usable (Business Wire, Benzinga, BigGo all 403/404 to WebFetch); recovered both stories myself via the company primary sources
+
+Shortlist after dedup against `scripts/2026-11-2*` and `2026-11-3*` (all clean except Anthropic, which recurs as a thread, framed as such):
+- **CHOSEN — spotlight + lead:** Summit, HARMONi-3 squamous cohort beats Keytruda — smmttx.com PR, read in full; cross-checked against OncLive and CancerNetwork write-ups and the mid-November CRL coverage
+- **CHOSEN:** Shionogi to acquire F2G, $800M up front + up to $750M — Shionogi's own release (2026/12/202612011.html), read in full
+- **CHOSEN:** Sara Brenner named acting FDA commissioner; Jeff Vacirca deputy commissioner for drugs
+- **CHOSEN:** The Information — biotechs (incl. DCVC portfolio) declining Anthropic's data requests
+- **CHOSEN:** Biogen–METiS TechBio muscle-targeted LNP deal, ~$515M
+- **CHOSEN:** Sol-Gel patidegib Phase 3 — read the actual 6-K exhibit on EDGAR; yesterday's framing needed correcting (primary was *new facial* BCCs and hit at 53%, p=0.0135; the *surgically eligible* secondary missed at p=0.1542)
+- **CHOSEN (brief):** Candel FDA minutes; Zenas Phase 2 lupus miss
+- Not used: Lilly–Stipple Bio $5.9B (deal announced earlier in November, GEN feature only); China clinical-trial-leadership feature; Structure Therapeutics obesity-pill profile; Cinclus linaprazan glurate Phase 3; EQT/Kelso Pharma; WuXi Delaware facility
+
+One sourcing note worth flagging: a secondary outlet reported HARMONi-3 medians of 10.4 vs 6.4 months. Summit's release discloses only the 4.0-month delta and HR 0.70, so I left the medians out and said so explicitly in the script.
+=== 2026-12-01T02:32:04-08:00 done  calibr-briefing (exit 0) ===
