@@ -6862,3 +6862,22 @@ Episode written. `SKIP_TTS=1`, so I wrote the script plus the two stubs and stop
 
 One thing worth flagging: the lead had been deferred twice (11-28, 11-29) as "per-document throttle." It wasn't — `r.jina.ai` was serving a cached empty snapshot, and a plain curl of the same PDF returned 15 MB immediately. I've saved that as a memory, since two other preprints are probably sitting in the same false-deferral state.
 === 2026-11-30T02:56:21-08:00 done  receptor-and-reason (exit 0) ===
+=== 2026-12-01T02:40:13-08:00 start receptor-and-reason ===
+Episode written. `SKIP_TTS=1`, so stubs only — no TTS, no R2 publish, no feed edit, no commit.
+
+**Files written**
+- `podcasts/receptor-and-reason/scripts/2026-12-01-receptor-and-reason.md` (2,927 words ≈ 16 min, 12 items)
+- `…2026-12-01-receptor-and-reason.rss-item.xml` (with `__LENGTH__` / `__DURATION__`)
+- `…2026-12-01-receptor-and-reason.commit-msg`
+- Ledger appended: 13 keys, 185 episodes.
+
+**Candidate funnel**
+- bioRxiv + medRxiv details API, per-day cursor loop 11-24 → 12-01: **2,237 records** (biorxiv peak 11-30 = 393; 12-01 = 47). Category + keyword filter over v1 records with DOI date ≥ 11-24 → **115**. Dedup 115 → 89 fresh (24 already shipped; control `769115` correctly dropped).
+- Crossref, 24 journal ISSNs from-created-date 11-24: **181 items** (JMedChem 32, MolPsych 20, npjDM 19, TranslPsych 13, PNPBP 12, BJP 12, eLife 12, NatMed 10 — **Neuropsychopharmacology 0 for the 9th consecutive run**). Dedup 182 → 171 fresh (8 shipped, 2 title matches).
+- arXiv: shared daily cache present but 500-capped, covering only 11-28 → 11-30; 186 bio+agentic hits, **none made the roster** (6th run running — the crop is clinical-NLP benchmarks).
+- Full text: 14/14 preprints retrieved by direct curl + Safari UA on `.full.pdf` + mutool (two 17-byte 429s cleared on retry); Nature-family via jina 5 of 9 usable — MolPsych `03977-7` and `03957-x` paywalled, TranslPsych `04549-7` a stub. Neuron's cold-circuit depression paper dropped: Cell Press blocked and no EPMC record.
+
+**Chosen (in running order):** convergent astrocytic glucocorticoid deficit across four schizophrenia risk genes (lead) · clozapine vs risperidone cell-type transcriptomics · astrocyte→microglia BAFF in AQP4 autoimmunity · anakinra + fluoxetine in postpartum CORT · HDAC PET in autistic adults · duloxetine/venlafaxine CYP2D6 phenoconversion with tramadol · GABRG2 Q390X proteostasis + 4-PBA · Kcnq2 DEE carbamazepine vs GS967 · genetic target support reliable-but-not-predictive · ConTexture spatial multi-omics agent · LLM vs single-cell-LM annotation · clinical-LLM safety/accuracy decoupling (with the npjDM oversight Comment as its companion).
+
+**Deferred with full text already on disk** (noted in memory for the next run): qEEG-guided tDCS/tRNS autism RCT — finally readable after two days of 429s — plus pulvinar-cortical seizure coupling, aging-PFC astrocyte subtypes, and the ketones/AD dissociation. The BA + IV-ketamine item turned out to be a protocol paper with no results and is marked do-not-pick.
+=== 2026-12-01T02:53:07-08:00 done  receptor-and-reason (exit 0) ===
