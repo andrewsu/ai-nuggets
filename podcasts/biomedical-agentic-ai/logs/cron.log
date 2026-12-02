@@ -6982,3 +6982,35 @@ There are also leftover 11-19 stub files (`.rss-item.xml` and `.commit-msg`) fro
 
 Older deferrals: APEs is still unshipped. MicroBioAgent hit its two-week cap today, so I dropped it.
 === 2026-12-01T02:05:31-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-12-02T02:03:07-08:00 start biomedical-agentic-ai ===
+I wrote today's episode and left the stub files for the nightly batch. `SKIP_TTS=1` was set, so I didn't run TTS, publish anything, edit `feed.xml` or commit. `publish_pending.py` will handle those.
+
+**Episode:** `podcasts/biomedical-agentic-ai/scripts/2026-12-02-hpa-skill-the-caveats-are-the-interface.md`, 1,055 spoken words (the cap is 1,150). The `.rss-item.xml` (checked as valid XML) and `.commit-msg` stubs sit next to it.
+
+**Pick:** "Public biological resources as local columnar databases for AI agents" from Matthias Mann's lab at the Max Planck Institute of Biochemistry, posted to bioRxiv on 12-01. I read the full 31-page PDF. It pairs a local DuckDB copy of the Human Protein Atlas, which answers all-gene queries in milliseconds, with a short "skill file" listing what the data's producers know about its pitfalls. The episode's take is that these caveats are the interface. The paper's one-skill-per-resource design quietly rejects integrated knowledge graphs and API gateways. It also has no accuracy evaluation yet, and the authors say so themselves.
+
+**Candidate funnel**
+- **bioRxiv + medRxiv** (11-28 to 12-02, fetched day by day): 885 new first-version records, 77 keyword hits, about 12 on target.
+- **arXiv:** the official API returned HTTP 403 and the shared daily cache file didn't exist. I fell back to the `arxiv.org/list/<category>/recent` pages for cs.AI, cs.CL, q-bio and cs.MA. The cs.AI listing shows at most about 600 papers per day, so a few cs.AI papers may have been missed. That left 156 biomedical-plus-agent title hits, about 10 on target.
+- **PubMed** (5 days by entry date): 19 hits. The only close fits were BiomarkerKB and an infectious-disease knowledge graph, and neither beat the pick.
+- **News and launches** (web search): nothing in the 3-day window.
+- **ChemRxiv:** not searched this run.
+- **Funder press pages** (ARPA-H, NIH, NSF, HHS): not checked this run.
+
+**Shortlist**
+- ✅ **Chosen:** Protein Atlas local database + skill file — https://www.biorxiv.org/content/10.64898/2026.11.30.770119v1
+- TusoAI, an agent that develops computational biology methods (Carnegie Mellon, integrated with Biomni) — https://www.biorxiv.org/content/10.64898/2026.12.01.770660v1
+- Accelerating open-source biomolecular models with Claude (Anthropic) — https://www.biorxiv.org/content/10.64898/2026.11.29.770035v1
+- Skyline connector using the Model Context Protocol (MacCoss lab) — https://www.biorxiv.org/content/10.64898/2026.11.26.769389v1
+- AMORA, a traceable multi-omics agent — https://www.biorxiv.org/content/10.64898/2026.11.29.770075v1
+- Genomic hallucinations largely absent in frontier models — https://www.biorxiv.org/content/10.64898/2026.11.28.769894v1
+- PathGround — https://arxiv.org/abs/2611.35015
+- CytoCoScientist — https://arxiv.org/abs/2611.37495
+- MEDSWE-Bench — https://arxiv.org/abs/2612.01540
+- Olympia joint statement on ontologies and knowledge graphs for agents — https://arxiv.org/abs/2611.41223
+- ❌ ConTexture, the strongest item carried over from yesterday, was dropped because receptor-and-reason covered it on 12-01.
+
+**Worth a look**
+- Stub files for a 11-19 SPIDER episode are still sitting untracked in this show's `scripts/` folder. Several other shows have leftover 11-19 stubs too. Those episodes look like they never got published; I left them alone.
+- I added today's run notes and the unshipped runners-up to the show's rolling memory file.
+=== 2026-12-02T02:07:21-08:00 done  biomedical-agentic-ai (exit 0) ===
