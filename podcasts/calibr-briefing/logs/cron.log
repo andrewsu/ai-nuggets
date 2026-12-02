@@ -7317,3 +7317,45 @@ Shortlist after dedup against `scripts/2026-11-2*` and `2026-11-3*` (all clean e
 
 One sourcing note worth flagging: a secondary outlet reported HARMONi-3 medians of 10.4 vs 6.4 months. Summit's release discloses only the 4.0-month delta and HR 0.70, so I left the medians out and said so explicitly in the script.
 === 2026-12-01T02:32:04-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-12-02T02:23:08-08:00 start calibr-briefing ===
+I wrote both of today's scripts and their stub files. `SKIP_TTS=1` was set, so I didn't generate audio, publish to R2, edit `feed.xml` or commit; the batch job will do those. Both RSS stubs parse as valid XML.
+
+**Headlines** (`2026-12-02-pharma-headlines.txt`, 988 words): this may run about six minutes, a bit over the 3–5 minute target. Five items:
+1. Lundbeck's bexicaserin wins its Phase 3 (DEEp OCEAN): seizures fell 47% on the drug against 4% on placebo, in a trial that took every developmental and epileptic encephalopathy except Dravet. This is the teaser for the spotlight.
+2. J&J's Icotyde in Crohn's disease, Phase 2: about 70% responded on the top dose against 47% on placebo.
+3. Lilly signs a deal worth up to $1B with Biolojic Design for AI-designed multi-specific antibodies. It's Lilly's second deal with Biolojic; the first, in 2021, produced no assets.
+4. AbbVie takes bretisilocin, its short-acting psychedelic for depression, into Phase 3 even though the day-14 result wasn't significant.
+5. Pharming's leniolisib shows positive Phase 2 data in a common immunodeficiency (CVID), a far larger population than the rare genetic disease it's approved for.
+
+**Spotlight** (`2026-12-02-lundbeck-bexicaserin-deep-ocean-spotlight.txt`, 1,268 words): it covers:
+- what the 47% vs 4% medians can hide across more than 80 genetic causes;
+- the drug's history: it came from Arena in San Diego, which also made the withdrawn obesity drug lorcaserin, then went to Longboard and then Lundbeck;
+- why selectivity for one serotonin receptor is the whole case against UCB's Fintepla, which needs heart monitoring;
+- the Jefferies analyst's view;
+- the competing Praxis drug, relutrigine, which has an FDA decision due December 27.
+
+**Unverified claims:** two background facts in the spotlight come from memory, not from anything I fetched: lorcaserin's 2020 withdrawal and Takeda's soticlestat missing both Phase 3 trials in 2024. I'm fairly confident of both, but they're worth checking before the audio is generated.
+
+**Candidate funnel**
+- Endpoints index: 27 items scanned, 9 fresh and on-target. Article bodies are paywalled, so I used other sources for each story.
+- BioPharma Dive: 31 scanned, 3 new.
+- BioSpace latest: 10 scanned, 3 new.
+- Fierce: blocked (665-byte reply), skipped.
+- GlobeNewswire: blocked through the proxy and refused direct fetches, so I used BioSpace and the companies' own newsrooms.
+- Shortlist:
+  - **CHOSEN (spotlight and headline 1):** Lundbeck bexicaserin DEEp OCEAN — https://news.cision.com/h--lundbeck-a-s/r/bexicaserin-delivers-positive-phase-iii-headline-results-across-a-broad-range-of-developmental-and-e,c4431574 (with the BioPharma Dive write-up)
+  - **CHOSEN:** J&J Icotyde in Crohn's — https://www.biopharmadive.com/news/johnson-jnj-icotyde-crohns-disease-study-results/876034/
+  - **CHOSEN:** Lilly–Biolojic — https://www.biospace.com/business/lilly-strikes-up-to-1b-ai-partnership-with-biolojic-to-find-new-multi-specifics
+  - **CHOSEN:** AbbVie bretisilocin — https://www.biospace.com/drug-development/abbvies-gilgamesh-psychedelic-advances-in-depression-but-durability-questions-remain
+  - **CHOSEN:** Pharming leniolisib in CVID — https://www.pharming.com/our-news/pharming-reports-positive-topline-data-for-leniolisib-in-cvid
+  - Dropped, paywalled with no primary source found: Roche's Alzheimer's bet on an NLRP3 inflammasome inhibitor; Bravera Bio's China deal worth up to $1.2B.
+  - Dropped, not read: the DEA's permanent easing of telehealth prescribing; drug-pricing clauses showing up in licensing deals.
+  - Dropped, covered in yesterday's episode: Shionogi–F2G, Sara Brenner, Candel, Zenas.
+
+I added a note on which news sources are reachable to the existing memory file.
+
+Sources:
+- [Praxis relutrigine PDUFA extension (Barchart)](https://www.barchart.com/story/news/3040512/praxis-precision-medicines-announces-extension-period-for-relutrigine-for-treatment-of-scn2a-and-scn8a-developmental-and-epileptic-encephalopathies)
+- [NeurologyLive on relutrigine review](https://www.neurologylive.com/view/fda-extends-relutrigine-review-delays-pdufa-to-december)
+- [Pharming CVID trial listing](https://ctv.veeva.com/study/leniolisib-for-immune-dysregulation-in-cvid)
+=== 2026-12-02T02:29:01-08:00 done  calibr-briefing (exit 0) ===
