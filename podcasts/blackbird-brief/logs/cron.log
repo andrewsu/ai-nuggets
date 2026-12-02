@@ -4803,3 +4803,39 @@ Episode written. `SKIP_TTS=1`, so no TTS, no R2 publish, no `feed.xml` edit, and
 - 15 candidates → dedup via `shipped_keys.py`: **13 fresh, 1 shipped, 1 title match (the deliberate control term)**. Dropped line printed: `Incyte and RevMed Go Head to Head in Pancreatic Cancer` (shipped 11-30). Control `CONTROL-SHIPPED` correctly caught ⇒ grep was live.
 - Shortlist (✅ = chosen, full text read): Brenner/FDA leadership ✅ · CBER/CDER "right the ship" ✅ · Zenas SunStone SLE ✅ · F2G/Shionogi ✅ · zoliflodacin EMA ✅ · Biogen–METiS LNP deal (Endpoints body paywalled, no primary release findable — **dropped on the full-text gate**) · Vertex povetacicept 3-month extension · Candel FDA "incomplete data" · Zenas ZB021 IL-17 Ph1 · Pharming leniolisib CVID Ph2 · Summit ivonescimab vs Keytruda · BridgeBio RAS combos · Gossamer seralutinib NDA acceptance.
 === 2026-12-01T02:21:49-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-12-02T02:13:08-08:00 start blackbird-brief ===
+I wrote today's Portfolio Watch script plus its two stubs and nothing else. `SKIP_TTS=1` was set, so I didn't run TTS, publish, edit `feed.xml` or commit; the batch publisher handles those.
+
+**Files written:**
+- `podcasts/blackbird-brief/scripts/2026-12-02-portfolio-watch.md`: about 1,640 spoken words, four items, plus show notes.
+- `2026-12-02-portfolio-watch.rss-item.xml`: has the `__LENGTH__` and `__DURATION__` placeholders and parses as valid XML.
+- `2026-12-02-portfolio-watch.commit-msg`.
+- `state/shipped.jsonl`: added one line with the 4 keys, through `shipped_keys.py --append`. The ledger is now 150 episodes.
+- `memory/blackbird-portfolio.md`: edited in place. New bullets under Biolinco, Neuropsych NewCo, the September earnouts question, and the §4 open items. I updated the `_Last update:_` dates on the Biolinco and Neuropsych NewCo entries.
+
+**Today's four items:**
+1. **Lead:** the FDA says Candel can't file its BLA (biologics licence application) for aglatimagene in prostate cancer. The Phase 3 was positive, randomized and run under an SPA (a design agreement with the FDA), and a Johns Hopkins investigator is first author on the paper. The FDA's problem is that about 40% of the protocol biopsies in each arm were never collected, and the analysis plan set no minimum completion rate. The read for Clasp, NuGate and Aletira is to write a completion minimum and a missing-data plan into every protocol.
+2. **Biolinco / Winnow:** Lilly signed a multi-specific antibody design deal with Biolojic worth over $1B in milestones.
+3. **BioVentures exits:** earnouts in acquisitions are growing while buyers weaken their obligations to try to hit the milestones. Negotiate the effort required, not just the milestone amount. This partly answers the question left open on September 23.
+4. **Neuropsych NewCo:** AbbVie is taking bretisilocin to Phase 3 with a 24-hour endpoint, built on the one effect that held up in a second Phase 2 group.
+
+**Candidate funnel:**
+- **Endpoints index** (read with jina, no-cache): about 27 headlines. Six were relevant: Candel, Roche's NLRP3 drug, the AbbVie psychedelic, pricing protections in licensing deals, Acadia's new R&D head, and the Lilly AI deal. Endpoints article bodies are paywalled, so the pricing-protections piece was dropped as unreadable.
+- **BioPharma Dive** (jina): about 30 headlines. The ones on topic (Brenner at the FDA, Shionogi/F2G) were already covered yesterday.
+- **BioSpace** `/latest-news-press-releases`: 10 stories. Four were relevant: Biolojic, earnouts, the AbbVie psychedelic, and Incyte vs RevMed (pancreatic cancer was covered on 11-30).
+- **Fierce:** blocked by jina (665-byte reply). **GlobeNewswire:** jina refused the domain this run with a time-limited block, so I read Biolojic from the BioSpace article instead.
+- **Google News RSS:** 26 portfolio and theme queries over the last 4 days. Three extra candidates came up:
+  - Commit Biologics' $60M seed round. Covered on 11-16, and the round was announced around 11-17, so it's outside the window.
+  - PMV at the Evercore conference. Nothing new: the NDA is still guided for Q1 2027.
+  - Atom Therapeutics' gout drug lingdolinurad. I couldn't confirm the Fast Track claim, so it's out.
+- **Dedup:** 9 candidates went in and all 9 came back fresh. I also grepped the scripts and the reference file by topic, which is how Commit Biologics was caught as already covered.
+- **Shortlist** (★ = chosen):
+  - ★ Candel regulatory update — https://ir.candeltx.com/news-releases/news-release-details/candel-therapeutics-provides-regulatory-update-aglatimagene (release read in full, plus the PubMed abstract. The biopsy completion figures come from Pharmacally and Mugglehead write-ups of what the company disclosed, not from the release itself.)
+  - ★ Lilly × Biolojic — https://www.biospace.com/business/lilly-strikes-up-to-1b-ai-partnership-with-biolojic-to-find-new-multi-specifics
+  - ★ CVR efforts standards — https://www.biospace.com/business/biopharma-earnouts-land-on-larger-deals-as-buyers-tamp-down-milestone-efforts
+  - ★ AbbVie bretisilocin — https://www.biospace.com/drug-development/abbvies-gilgamesh-psychedelic-advances-in-depression-but-durability-questions-remain
+  - Drug-pricing protections in licensing deals — https://endpoints.news/drug-pricing-protections-are-starting-to-show-up-in-pharma-licensing-deals/ (paywalled, so not eligible)
+  - Roche NLRP3 drug for Alzheimer's — https://endpoints.news/roche-bets-big-on-nlrp3-inflammasome-inhibitor-for-alzheimers/ (weak link to the gout theme)
+  - Acadia's fourth R&D head in four years — https://endpoints.news/biontech-takeda-find-rd-heads-as-acadia-names-its-fourth-in-four-years/ (weak)
+  - PMV at Evercore — nothing new on rezatapopt
+=== 2026-12-02T02:21:42-08:00 done  blackbird-brief (exit 0) ===
