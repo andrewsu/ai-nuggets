@@ -6881,3 +6881,40 @@ Episode written. `SKIP_TTS=1`, so stubs only — no TTS, no R2 publish, no feed 
 
 **Deferred with full text already on disk** (noted in memory for the next run): qEEG-guided tDCS/tRNS autism RCT — finally readable after two days of 429s — plus pulvinar-cortical seizure coupling, aging-PFC astrocyte subtypes, and the ketones/AD dissociation. The BA + IV-ketamine item turned out to be a protocol paper with no results and is marked do-not-pick.
 === 2026-12-01T02:53:07-08:00 done  receptor-and-reason (exit 0) ===
+=== 2026-12-02T02:43:09-08:00 start receptor-and-reason ===
+Episode written. `SKIP_TTS=1` was confirmed as the first call of the run, so per PIPELINE.md I wrote the script plus the two stub files and did **not** run TTS, publish, edit `feed.xml`, or commit — the orchestrator does that after batch TTS.
+
+**Files written**
+- `podcasts/receptor-and-reason/scripts/2026-12-02-receptor-and-reason.md` — 3,209 spoken words (~17.6 min at 0.33 s/word), 13 items
+- `.rss-item.xml` (validated, `__LENGTH__`/`__DURATION__` placeholders) and `.commit-msg`
+- Ledger appended: 13 keys, now 186 episodes / 1,970 items
+
+**Candidate funnel**
+
+- **bioRxiv/medRxiv** — per-day cursor loop 11-25..12-02, 2,130 records; keyword-score filter → 65, looser category pass → 115.
+- **Crossref, 24 ISSNs** from-created-date 11-25 — 183 articles. *Neuropsychopharmacology* returned 0 for the 10th consecutive run.
+- **arXiv — SOURCE GAP:** the shared cache `/tmp/ai-nuggets-arxiv-cache.xml` did not exist (runner pre-fetch failed). Tier 2 was covered from bioRxiv instead.
+- **Dedup:** 249 candidates → 222 fresh (24 shipped, 2 title matches). Final roster re-filter 14 → 13; the known-shipped control dropped correctly. Sibling-show grep clean.
+- **Full text:** 9 of 15 preprints via curl + mutool (six hit a 17-byte 429 three times each); 7 of 8 Nature-family articles had a real Results section, none paywalled. Every selected item was read in full except three abstract-only tails (BJP, two *J Psychopharm*), whose EPMC abstracts are self-contained.
+
+**Shortlist, chosen marked ✓**
+
+✓ Rifaximin → microbial amino-acid biosynthesis → levodopa transport competition (medRxiv 26369189) — **lead**
+✓ AKI induces cerebral CYP2D4, worsening haloperidol catalepsy (bph.70761)
+✓ Buprenorphine dmPFC reversal set (s41380-026-03973-x)
+✓ FKBP51/SAFit2 alcohol memory, female-only, HPA mediation fails (02698811261506051)
+✓ Fezf2 repurposed postnatally via Cdh22 (s41593-026-02515-6)
+✓ BDNF Val66Met in isogenic human neurons (s41380-026-03904-w)
+✓ Donepezil: boundary separation, not drift rate (770346)
+✓ Perioperative venlafaxine TKA RCT, primary miss (26368898)
+✓ Psychedelics and sleep meta-analysis (02698811261508006)
+✓ TusoAI, joint code-and-data method development (770660)
+✓ Speech markers near chance under honest validation (s41746-026-03485-6)
+✓ MedGPT on real French GP questions, evaluation ceiling (26369044)
+✓ Opioid/galanin preoptic neurons and biparental care in poison frogs (770081)
+– qEEG-guided tDCS/tRNS in autism (26369099) — readable at last, but *d* = 4.9–5.2 on CARS is not a credible effect size; deferral closed rather than shipped
+– Isotretinoin in Smith-Magenis iPSC neurons (769862) — read in full, cut for thinness (two patient lines)
+– Seven items 429'd out and carried: connectome physiological drift (770240), genomic hallucinations (769894), automated PK graph extraction (769914), PROTAC QTc (769922), TenQSP (769345), social isolation/NAc (770222), pulvinar-seizure coupling (769822)
+
+One operational note worth flagging: the 15-item fetch worker was stopped by the background time limit before its last item, and the arXiv cache gap means Tier 2 recall was narrower than usual today.
+=== 2026-12-02T03:01:20-08:00 done  receptor-and-reason (exit 0) ===
