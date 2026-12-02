@@ -5583,3 +5583,31 @@ The episode, section by section:
 - **Old stubs:** two untracked stub files from Nov 19 (`2026-11-19-the-experience-of-being-wrong.commit-msg` and `.rss-item.xml`) are still in `scripts/`. They predate this run and I didn't touch them. The publisher normally deletes them after a successful commit, so their presence may mean the Nov 19 publish didn't finish cleaning up.
 - **Memory:** I saved two source-access notes. A Twitter mirror API can return a whole X thread, not just single posts. And Latent Space transcript files download again with a browser user-agent.
 === 2026-12-01T02:36:08-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-12-02T02:33:09-08:00 start jinglin-ai-pulse ===
+Episode written. `SKIP_TTS=1`, so no audio, no publish, no feed edit, and no commit — script plus the two stubs only, for `publish_pending.py` to pick up.
+
+**Episode: `2026-12-02-the-token-bill`** — 2,255 spoken words (~11 min at this show's rate).
+
+**Candidate funnel**
+
+Sources scanned:
+- **Hacker News** (Algolia, >120 pts, since Nov 30 18:00 UTC): 62 stories scanned, 11 AI-relevant, 6 shortlisted. First Algolia query 400'd on an unencoded `numericFilters`; `-G --data-urlencode` worked.
+- **Latent Space / AINews** (Dec 2 issue + Dec 1 podcast): full Twitter + Reddit recap read in full — used as the convergence check across ~544 tracked accounts.
+- **X/Twitter**: 6 posts read verbatim via `api.fxtwitter.com` (no timeline search available from this host).
+- **Podcasts**: Latent Space feed, 9 recent episodes; one with a publisher VTT transcript.
+
+Shortlist (✅ = used):
+- ✅ Amazon Ergo open-weights release — aboutamazon.com / Bezos thread / Artificial Analysis / TechCrunch / HN 1,496 pts
+- ✅ Ben Recht, "Cryptopocalypse" — argmin.net / HN 621 pts
+- ✅ Weli, "Anthropic suspended us…" — weli.dev / HN 474 pts (+ Raschka's ladder-pulling reply as context)
+- ✅ Cloudflare open-weights Clairic + "neolab" — blog.cloudflare.com / HN 311 pts
+- ✅ Hetzner EU Inference API — hetzner.com / HN 542 pts
+- ✅ Daniel Lemire, "Writing a paper is no longer a signal" — lemire.me / HN 380 pts (coda)
+- ✅ **Deep Cut:** Latent Space, Melvin Johnson (VP post-training, DeepMind) + Omar Sanseviero — publisher VTT read in full, all quotes verbatim
+- ❌ CellGemma (Google DeepMind, HN 253 pts) — dropped; a tool call printing the preprint text was halted by a safety classifier, so I pivoted off the topic rather than reword it
+- ❌ OpenAI's $20B round at $1.25T (FT, via kimmonismus) — dropped: no primary FT access, and secondary coverage conflicts on date and pre/post-money
+- ❌ Gemini 4 Neon evals, Qwen4 leaks, Kyber Galaxy space compute, DeepSeek DeepInfer on Ascend — real but thinner; cut for length
+- ❌ Lance Fortnow's evaluation post — Blogger page is JS-rendered, body unreadable; cited only via the HN comment that pointed at it
+
+Dedup: all seven selected items grepped against every `jinglin-ai-pulse` script (Oct–Dec) by name and by topic phrase — none previously shipped. "Antigravity" and "distillation" appear in earlier episodes, but on different stories; yesterday's episode covered the lattice *papers*, where today's item is the disclosure-conduct backlash.
+=== 2026-12-02T02:40:28-08:00 done  jinglin-ai-pulse (exit 0) ===
