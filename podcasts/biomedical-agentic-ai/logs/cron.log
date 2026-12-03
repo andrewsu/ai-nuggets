@@ -7014,3 +7014,37 @@ I wrote today's episode and left the stub files for the nightly batch. `SKIP_TTS
 - Stub files for a 11-19 SPIDER episode are still sitting untracked in this show's `scripts/` folder. Several other shows have leftover 11-19 stubs too. Those episodes look like they never got published; I left them alone.
 - I added today's run notes and the unshipped runners-up to the show's rolling memory file.
 === 2026-12-02T02:07:21-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-12-03T02:00:32-08:00 start biomedical-agentic-ai ===
+I wrote today's episode as stub files only. `SKIP_TTS=1` was set, so I didn't run TTS, publish to R2, edit `feed.xml` or commit; the orchestrator does those after batch TTS. Only the RSS stub was checked (its XML parses); the script hasn't been through TTS yet.
+
+**Pick: VerioBench** (arXiv 2612.03627, posted Dec 2). It tests bioinformatics agents on two decisions from 66 public Snakemake workflows: choosing which workflow to run, and what to do when a step fails. I read the whole paper.
+- No agent picked the expected workflow in more than half of 180 tasks, even with three tries.
+- When an agent's first answer was wrong, the right workflow usually wasn't in its top five. So the agents lack a usable description of what each workflow takes in and produces; it isn't a ranking problem.
+- The top selection score (the authors' own agent, Verio) got 47 of its 86 hits from a matching step that runs before the language model is called.
+- Timeouts were always diagnosed correctly, but agents often didn't follow up with the expected rerun.
+- In full runs, nearly every run that finished its computation passed scientific review (95 of 97). Most failures came earlier, before a runnable plan existed.
+
+Files, all in `podcasts/biomedical-agentic-ai/scripts/`:
+- `2026-12-03-veriobench-the-wrong-workflow-was-not-a-near-miss.md` (about 1,030 spoken words, under the 1,150 cap)
+- the matching `.rss-item.xml` (with `__LENGTH__` and `__DURATION__` placeholders)
+- the matching `.commit-msg`
+
+I also added today's run, with the runners-up, to the show's deferral memory file.
+
+**Candidate funnel**
+- **bioRxiv + medRxiv** (details API, one day at a time, Nov 29 – Dec 3): 1,043 first-version records, about 35 keyword hits after removing false matches. bioRxiv was slow (about a minute per page) but had no outage.
+- **arXiv** (shared cache, Dec 1–2 only because the cache stops at 500 entries): 181 keyword plus biomedical hits, about 15 on target.
+- **PubMed** (entry date in the last 5 days): 19 hits; none was both fresh and stronger.
+- **News, ChemRxiv, ARPA-H, NIH:** nothing new on target. The ChemRxiv search returned no chemrxiv.org pages at all.
+- **Shortlist:**
+  - ✅ **CHOSEN:** Making Scientific Decisions Explicit in Agent-Driven Bioinformatics (VerioBench) — https://arxiv.org/abs/2612.03627
+  - Towards Trustworthy AI Agents through Ontologies, Knowledge Graphs and Agent Memory Management (Olympia joint statement; a position paper with no evaluation) — https://arxiv.org/abs/2611.41223
+  - Toward Bounded Recursive Self-Improvement in Protein Design — https://www.biorxiv.org/content/10.64898/2026.12.01.770703v1
+  - Training text shapes DNA dependence in BioReason-style models — https://www.biorxiv.org/content/10.64898/2026.12.01.770548v1
+  - AMORA: a controlled AI agent for traceable multi-omics analysis — https://www.biorxiv.org/content/10.64898/2026.11.29.770075v1
+  - Genomic hallucinations are largely absent in frontier LLMs — https://www.biorxiv.org/content/10.64898/2026.11.28.769894v1
+  - An AI Connector for Skyline Using the Model Context Protocol — https://www.biorxiv.org/content/10.64898/2026.11.26.769389v1
+  - EvidenceTree (2612.02770), Zo-1 (2612.04139), MEDSWE-Bench (2612.01540), DoctorGym (2612.03266), AMSAgent (2612.03028) — arXiv
+  - Dropped as already shipped: TusoAI (Receptor & Reason, Dec 2), ConTexture (Receptor & Reason, Dec 1), EMULATE and the Protein Atlas skill (this show, Dec 1 and 2).
+- **Full text:** read in full for VerioBench only. The runners-up weren't opened, so none of them were deferred for lack of full text.
+=== 2026-12-03T02:04:18-08:00 done  biomedical-agentic-ai (exit 0) ===
