@@ -7359,3 +7359,47 @@ Sources:
 - [NeurologyLive on relutrigine review](https://www.neurologylive.com/view/fda-extends-relutrigine-review-delays-pdufa-to-december)
 - [Pharming CVID trial listing](https://ctv.veeva.com/study/leniolisib-for-immune-dysregulation-in-cvid)
 === 2026-12-02T02:29:01-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-12-03T02:20:33-08:00 start calibr-briefing ===
+Both Calibr episodes for December 3 are written. `SKIP_TTS=1` was set, so I only wrote the scripts plus their RSS-item and commit-message stubs. I didn't generate audio, publish, edit `feed.xml` or commit; `publish_pending.py` does those after the batch TTS run. Both RSS stubs parse as valid XML.
+
+**Files** (in `podcasts/calibr-briefing/scripts/`):
+- `2026-12-03-pharma-headlines.txt` (858 words), plus its `.rss-item.xml` and `.commit-msg`
+- `2026-12-03-argenx-empasiprubart-empassion-spotlight.txt` (1,536 words, about 8 minutes, the top of the 5–8 minute target), plus its `.rss-item.xml` and `.commit-msg`
+
+**Spotlight: argenx's empasiprubart Phase 3 (EMPASSION) in multifocal motor neuropathy.** The drug blocks complement component C2. It was tested head-to-head against IVIg, the only approved treatment, in a trial built only to show it was no worse. It came out about 18.8 kPa ahead on grip strength (95% CI 14.3–23.3) and beat IVIg on every key secondary endpoint. I read the full argenx press release, plus BioPharma Dive, BioSpace and Benzinga for analyst comments from Truist, Leerink and William Blair. The script covers:
+- why the head-to-head design was the harder but more valuable bet;
+- what argenx hasn't disclosed: the dose, adverse-event rates, and the coronary event from its Phase 2 study;
+- argenx's corporate context after the failed Sjögren's trial;
+- what it means for Dianthus, whose competing antibody (claseprubart, which blocks C1s) reports Phase 2 results this month.
+
+**Headlines:**
+1. argenx's empasiprubart result (teases the spotlight)
+2. CatalYm raises $153M for visugromab, its GDF-15 antibody
+3. Alterome raises up to $140M for ALTA3263, pitched as a more selective rival to Revolution Medicines' KRAS drug Rasonque
+4. Cinclus's acid blocker linaprazan glurate wins Phase 3 in severe erosive esophagitis (same drug class as Phathom's Voquezna)
+5. AbbVie's Ubrelvy works as a short-term preventive for menstrual migraine
+
+There was no confirmed Foresite portfolio news, and the episode says so.
+
+**Candidate funnel**
+- BioSpace RSS: 20 items scanned, 3 fresh and on-topic
+- Endpoints RSS and index: 24 scanned, 6 fresh
+- BioPharma Dive: 10 scanned, 3 fresh
+- STAT: 20 scanned, 2 on-topic, both duplicates of the above
+- GEN: 10 scanned, 0 fresh and on-topic
+- Clinical Trials Arena: 10 scanned, 3 fresh
+- Fierce Pharma: headline index only, 0 selected
+- Fierce Biotech failed: the proxy returned a domain block until 03:02 PST, and I didn't retry.
+
+Shortlist:
+- **[CHOSEN, spotlight + #1]** argenx EMPASSION — https://www.globenewswire.com/news-release/2026/12/02/3413643/0/en/argenx-announces-positive-topline-results-from-phase-3-empassion-study-of-empasiprubart-in-multifocal-motor-neuropathy.html
+- **[CHOSEN, #2]** CatalYm $153M Series E — https://www.biopharmadive.com/news/catalym-series-e-cancer-visugromab-cachexia/876063/
+- **[CHOSEN, #3]** Alterome $140M Series C — https://www.biopharmadive.com/news/alterome-kras-drugs-cancer-series-c-rasonque-revmed/876030/
+- **[CHOSEN, #4]** Cinclus HEEALING1 — https://www.clinicaltrialsarena.com/news/cinclus-reports-positive-data-linaprazan-glurate-trial/
+- **[CHOSEN, #5]** AbbVie Ubrelvy MOSAIC — https://www.clinicaltrialsarena.com/news/abbvie-unveils-data-from-mdd-and-menstrual-migraine-trials/
+- Dropped, already covered: Capricor's second rejection (ran 11-28), Lundbeck, Icotyde, Biolojic, bretisilocin and Pharming (all ran 12-02).
+- Dropped, stale: Roche's Alzheimer's drug trial (TARBELA-AD) was announced November 10.
+- Dropped, unverifiable: the BBOT KRAS share drop and the Fidji Simo / Chronicle Bio Q&A are both behind the Endpoints paywall.
+
+One date to flag: Clinical Trials Arena dated the Ubrelvy story December 2, but AbbVie probably announced it on December 1 alongside bretisilocin. I didn't confirm which, so the script says "this week" rather than naming a day.
+=== 2026-12-03T02:28:52-08:00 done  calibr-briefing (exit 0) ===
