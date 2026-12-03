@@ -6918,3 +6918,24 @@ Episode written. `SKIP_TTS=1` was confirmed as the first call of the run, so per
 
 One operational note worth flagging: the 15-item fetch worker was stopped by the background time limit before its last item, and the arXiv cache gap means Tier 2 recall was narrower than usual today.
 === 2026-12-02T03:01:20-08:00 done  receptor-and-reason (exit 0) ===
+=== 2026-12-03T02:40:34-08:00 start receptor-and-reason ===
+Episode written. `SKIP_TTS=1`, so no TTS, no R2 publish, no feed edit, no commit — stubs only, as the pipeline requires.
+
+**Published artifacts** (`podcasts/receptor-and-reason/scripts/`):
+- `2026-12-03-receptor-and-reason.md` — 3,014 spoken words (~16.5 min), 12 items
+- `2026-12-03-receptor-and-reason.rss-item.xml` (XML-validated, `__LENGTH__`/`__DURATION__` placeholders)
+- `2026-12-03-receptor-and-reason.commit-msg`
+- Ledger appended: 12 keys, 187 episodes. All 9 preprint/arXiv URLs verified live.
+
+**Candidate funnel**
+
+- **bioRxiv + medRxiv** (per-day cursor loop 11-26..12-03): 2,236 records scanned, 1,714 at version 1; keyword+category filter → 75; dedup 40 → 26 fresh on the first pass (14 already shipped).
+- **Crossref, 27 journal ISSNs** from-created-date 11-26: 206 articles. *Neuropsychopharmacology* returned 0 for the 11th consecutive run; Biol Psychiatry, IJNP, JAMA Psych, Brief Bioinform also 0.
+- **arXiv**: shared cache present but **covered only 12-01..12-02** (500-entry cap) — partial source gap logged; 137 bio+agentic items, 2 selected.
+- **Combined roster dedup**: 65 → 58 fresh (6 shipped, 1 title match — MolPsych `s41398-026-04580-8` caught as the June bioRxiv preprint under a second DOI). Final roster re-filter 12 → 12, clean.
+- **Full-text gate**: 12/12 preprints retrieved by direct curl + mutool (most needed 2–3 tries against the 429 wall); 3 of 7 Nature-family fetches usable; MolPsych `03965-x` paywalled; three Nature pages are genuinely abstract-only (used only as a tail item, prePGx).
+
+**Shortlist → chosen (all 12 shipped):** preBötzinger MOR+ inhibitory neurons (lead) · anti-fentanyl vaccine/withdrawal · prePGx RCT · psilocybin preclinical PK review · mGlu5 NAM sex×region · PROTAC QTc cooperativity · AChE in KCNMA1 dyskinesia · BWAS physiological drift · PEAK PK-curve extraction · GeneTuring re-test · MEDSWE-BENCH · HUME.
+
+**Deferred with full text on disk** (carried in memory): TenQSP pharmacometrics (3rd carry — ship or drop), NAc social-isolation, DHEA/cannabinoid lipids, LLM depression-scoring benchmark, columnar DBs for agents, pulvinar-seizure coupling.
+=== 2026-12-03T02:53:42-08:00 done  receptor-and-reason (exit 0) ===
