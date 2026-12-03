@@ -4839,3 +4839,37 @@ I wrote today's Portfolio Watch script plus its two stubs and nothing else. `SKI
   - Acadia's fourth R&D head in four years — https://endpoints.news/biontech-takeda-find-rd-heads-as-acadia-names-its-fourth-in-four-years/ (weak)
   - PMV at Evercore — nothing new on rezatapopt
 === 2026-12-02T02:21:42-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-12-03T02:10:33-08:00 start blackbird-brief ===
+Today's Portfolio Watch script is written, with its two stubs. `SKIP_TTS=1` was set, so I did not run TTS, publish to R2, edit `feed.xml`, or commit — the batch publisher does those.
+
+**Files written**
+- `podcasts/blackbird-brief/scripts/2026-12-03-portfolio-watch.md` — ~1,700 spoken words, four items, plus show notes.
+- `2026-12-03-portfolio-watch.rss-item.xml` — `__LENGTH__` / `__DURATION__` placeholders in place; parses as valid XML.
+- `2026-12-03-portfolio-watch.commit-msg`.
+- `state/shipped.jsonl` — one appended line, 5 keys, via `shipped_keys.py --append` (ledger now 151 episodes).
+- `memory/blackbird-portfolio.md` — edited in place: new bullets under the Mao lab lead, Winnow (two), Aletira, and Clasp; `_Last update:_` bumped on Winnow, Aletira and Clasp.
+
+**Today's four items**
+1. **Lead (Mao lab sourcing leads; Clasp):** TScan got FDA alignment on nonclinical design, CMC criteria *and* the Phase 1 design for in vivo TCR-T — from a position of a 75% staff cut and a going-concern statement. CBER has a recognised shape for the modality our top Hopkins lead sits in; the preclinical package argues cell-level vector selectivity over spatial confinement; and regulatory alignment is a publishable, partnerable asset.
+2. **Winnow:** FDA cleared Everest's mRNA-LNP in vivo CD19 CAR-T into a Phase 1 in autoimmune disease — transient, non-integrating, no lymphodepletion.
+3. **Endpoint discipline:** argenx's anti-C2 antibody beat IVIg on instrumented grip strength in multifocal motor neuropathy. Active comparator plus a measurable deficit, the opposite of the lupus composites.
+4. **Aletira pre-IND:** FDA held firm on a conventional randomized trial in Pitt Hopkins despite two foundation-built alternatives. The rare-disease framework is a white paper and a docket — design against the rules as written, and file a comment this month.
+
+**Candidate funnel**
+- **BioPharma Dive** (jina, ~30 headlines) and **Endpoints index** (jina, ~70 links): on-topic items were mostly already shipped (Brenner/FDA, Shionogi–F2G, Lilly–Biolojic, Candel). Endpoints article bodies remain paywalled — the China-deal and drug-pricing pieces were dropped unreadable.
+- **BioSpace** `/latest-news-press-releases` (raw curl + Safari UA, 218 KB): argenx and CatalYm were the relevant new stories.
+- **Google News RSS:** ~45 portfolio/theme queries over 4 days. Surfaced TScan, Everest, Neuren, PRAME landscape, Randox/Galleri, LB Pharmaceuticals, darbinurad, lingdolinurad, Vivozon.
+- **Source failures:** GlobeNewswire search and TScan's IR site both returned Access Denied (Akamai); recovered the TScan release in full from the **SEC 8-K Exhibit 99.1**, which is the primary document. BioBuzz's RSS feed is stale (last item 2026-09-11); used its Google News surface instead. MedPage's gout page 403s to curl, readable via jina. Fierce article bodies returned 0 bytes.
+- **Dropped on verification:** lingdolinurad Fast Track (could not confirm the designation from any primary source), darbinurad (ACR video pearl, no readable data), Vivozon (Korean-press-only, no primary release), Randox/Galleri (news-medical page 404s; no confirmation of a Randox launch), Amish/Mennonite gene-therapy company (Endpoints piece is dated 2026-10-27, outside the window), CatalYm €140.8M Series E (no portfolio line).
+- **Dedup:** 8 candidates in, 7 fresh. Control term `CONTROL-SHIPPED` on the Lilly–Biolojic URL was correctly caught as shipped 12-02 ⇒ the filter was live. Dropped line printed.
+- **Shortlist** (★ = chosen, read in full):
+  - ★ TScan pre-IND — https://www.sec.gov/Archives/edgar/data/1783328/000119312526480835/tcrx-ex99_1.htm (+ Q3 10-Q for the going-concern line)
+  - ★ Everest EVM18003 IND — https://biopharmaapac.com/news/134/8762/us-fda-clears-everest-medicines-to-test-in-vivo-car-t-therapy-for-autoimmune-diseases.html
+  - ★ argenx EMPASSION — https://www.biospace.com/drug-development/argenxs-c2-inhibitor-improves-grip-strength-in-rare-disease-teeing-up-regulatory-talks
+  - ★ Neuren Pitt Hopkins — https://biotechdispatch.com.au/news/neuren-waits-on-a-new-fda-framework-after-regulator-holds-firm-on-pitt-hopkins-trial-design
+  - ★ PRAME HLA-A\*02:01 eligibility (used as lead context) — https://oncodaily.com/technology/prame644263
+  - Case Western ATAD3A/TDP-43 ALS cycle — https://www.news-medical.net/news/20261202/Restoring-single-protein-stops-vicious-nerve-cell-damage-in-ALS.aspx (NuGate-adjacent but preclinical mouse work with no IP or company line; held)
+  - CatalYm €140.8M Series E — https://www.biospace.com/business/catalym-bags-155m-to-advance-asset-for-cancer-and-muscle-fat-wasting (no portfolio line)
+
+One process note: a tool call mid-run was stopped by a safety classifier while dumping large excerpts of the portfolio reference file. I pivoted to writing from what I already had rather than re-issuing it; no content was lost from the episode.
+=== 2026-12-03T02:21:13-08:00 done  blackbird-brief (exit 0) ===
