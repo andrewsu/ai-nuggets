@@ -5611,3 +5611,34 @@ Shortlist (✅ = used):
 
 Dedup: all seven selected items grepped against every `jinglin-ai-pulse` script (Oct–Dec) by name and by topic phrase — none previously shipped. "Antigravity" and "distillation" appear in earlier episodes, but on different stories; yesterday's episode covered the lattice *papers*, where today's item is the disclosure-conduct backlash.
 === 2026-12-02T02:40:28-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-12-03T02:30:34-08:00 start jinglin-ai-pulse ===
+Episode written. SKIP_TTS=1, so no TTS, no publish, no feed edit, no commit — script plus the two stubs only.
+
+**Published artifacts (staged for the batch orchestrator):**
+- `podcasts/jinglin-ai-pulse/scripts/2026-12-03-get-off-the-curve.md` — 2,588 spoken words (~14 min)
+- `...rss-item.xml` (with `__LENGTH__` / `__DURATION__` placeholders), `...commit-msg`
+
+**Candidate funnel**
+
+Hacker News (Algolia `search_by_date`, 40h window, >100 points): 55 stories scanned, 14 AI-relevant.
+Latent Space feed (AINews Dec 3 + episode list): full Twitter/Reddit recap read for convergence; 11 items triaged.
+X/Twitter via fxtwitter API: 6 posts read in full (Cloudflare, Prince, Tib3rius, Jeff Dean, Mirrokni + 1 parent lookup). No source failures this run; `nsa.gov` 403s to direct curl (Akamai) but r.jina.ai returned both releases in full.
+
+Shortlist after discarding non-AI and already-shipped items:
+- NSA post-quantum advisory (2,299 pts) + ONCD/NSA/CISA joint statement + 8-company industry statement — **CHOSEN (lead)**
+- Filippo Valsorda, "What to Make of the NSA Advisory" (918 pts) — **CHOSEN** (the decode)
+- Tib3rius "boy who cried wolf" + Matthew Prince's reply — **CHOSEN** (discourse layer)
+- Dwarkesh Patel, "Anthropic and OpenAI should release their secret internal models" (740 pts) — **CHOSEN**
+- Discovery Loop $1.2B seed, Jeff Dean (1.4M views) — **CHOSEN** (Money Moves)
+- DeepMind CellGemma (574 pts; 51K-word technical report read in full) — **CHOSEN**
+- Sri Kosuri on Latent Space, Dec 3 (19,006-word publisher VTT transcript read in full) — **CHOSEN** (Deep Cut)
+- Amazon Ergo follow-on coverage (Vals Index, Kiro) — dropped, shipped 12-02
+- Weli/Anthropic suspension, Ben Recht "Cryptopocalypse" — dropped, shipped 12-02 (Recht referenced once as context)
+- Gemini 4 Live / Seed TTS / Fish Audio speech leaderboards — dropped, product launches without an argument
+- Perplexity autonomous-agent attack disclosure (48K requests in 13 min) — dropped for length, strong candidate for a later day
+- Flint 1.1, Step 5, SubQ Savant open-weight launches — dropped, launch-announcement tier
+- Moderna "doesn't trust cloud, going local" (328 Reddit activity) — dropped, single-source X claim
+- "Don't Trust People Who Talk Like This" (1,009 pts), "Objections to AI" (482 pts) — dropped, essays without a new data point
+
+Dedup: every candidate grepped against all shows' scripts. `Discovery Loop` hit the 2026-08-09 episode (its launch) — today's seed close, headcount and the 5,000-loop claim are new, and I said so in the script rather than re-telling August. `CellGemma`, `Kosuri`, `Octant`, `Valsorda` returned zero hits across the repo.
+=== 2026-12-03T02:41:17-08:00 done  jinglin-ai-pulse (exit 0) ===
