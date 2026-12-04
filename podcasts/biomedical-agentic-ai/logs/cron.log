@@ -7048,3 +7048,36 @@ I also added today's run, with the runners-up, to the show's deferral memory fil
   - Dropped as already shipped: TusoAI (Receptor & Reason, Dec 2), ConTexture (Receptor & Reason, Dec 1), EMULATE and the Protein Atlas skill (this show, Dec 1 and 2).
 - **Full text:** read in full for VerioBench only. The runners-up weren't opened, so none of them were deferred for lack of full text.
 === 2026-12-03T02:04:18-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-12-04T02:00:14-08:00 start biomedical-agentic-ai ===
+I wrote today's episode as stub files only. `SKIP_TTS=1` was set, so I didn't run TTS, publish to R2, edit `feed.xml` or commit; the orchestrator does those after batch TTS. The RSS stub's XML parses and the arXiv link returns 200; the script hasn't been through TTS yet.
+
+**Pick: "Beyond Competence: On the Delegability of Expert Work to AI Agents"** (arXiv 2612.05529, posted Dec 3, City University of Hong Kong). Agents rebuild the patient cohort of 18 published studies on the MIMIC-IV hospital database. A fixed program, not a language model, recomputes each study's baseline-characteristics table (Table One) from the rows the agent returns. I read the whole paper.
+- **Plain agents are already competent.** Claude Opus 4.8 in a general coding harness scored 81.9, the best of all nine setups.
+- **Added expertise helped or hurt depending on the model.** The same expert-written context and step-by-step procedure flipped sign. For GPT 5.5 the context added about 10 points and the procedure took about 10 away, so the full setup looked like no effect at all. For GLM 5.2 the gain was mostly runs the procedure's check rescued from a zero score, not better tables.
+- **The study mattered far more than the agent.** Which published value was being reproduced explains 56% of whether a run got it right; which setup was used explains 1.1%. Repeated runs of the same setup disagree on about a fifth of values.
+- **Two traced cases where the study leaves the choice open.** In one, two runs both passed every check but shared fewer than half their patients. In the other, "first-day labs" can start six hours before ICU admission or at admission, and the study never says which.
+- **My take in the script:** this is really a reproducibility problem. The fix is versioned, machine-readable cohort definitions, and running an agent three times and comparing the cohorts shows where a decision was never written down.
+
+Files, all in `podcasts/biomedical-agentic-ai/scripts/`:
+- `2026-12-04-delegability-the-failures-belong-to-the-study.md` (1,000 spoken words, under the 1,150 cap)
+- the matching `.rss-item.xml` (with `__LENGTH__` and `__DURATION__` placeholders)
+- the matching `.commit-msg`
+
+I also added today's run and the runners-up to the show's deferral memory file.
+
+**Candidate funnel**
+- **bioRxiv + medRxiv** (details API, one day at a time, Nov 30 – Dec 4): 1,266 first-version records, 83 keyword hits. The API was slow (about a minute per page) but had no outage.
+- **arXiv** (shared cache, Dec 2–3 only because the cache stops at 500 entries): 216 keyword plus biomedical hits, about 12 on target.
+- **PubMed** (entry date in the last 5 days): 126 hits, about 25 after removing false matches; none was stronger and fresh.
+- **News:** no new launch in the last 3 days.
+- **Not checked this run:** ChemRxiv and the funder press pages (ARPA-H, NIH, NSF, HHS).
+- **Shortlist:**
+  - ✅ **CHOSEN:** Beyond Competence: On the Delegability of Expert Work to AI Agents — https://arxiv.org/abs/2612.05529
+  - Sextant, an agent-built crystallography suite — https://www.biorxiv.org/content/10.64898/2026.11.24.768798v1 (full text readable; strongest candidate for the next run)
+  - Habit, not knowledge: LLMs and signed regulatory interactions — https://www.biorxiv.org/content/10.64898/2026.12.02.770745v1 (bioRxiv rate-limited the full-text fetch; retry next run)
+  - Agentic algorithm optimization for metagenomic pathogen surveillance — https://www.biorxiv.org/content/10.64898/2026.12.02.770816v1
+  - LAUGH-Claw, a D-peptide candidate-ranking agent — https://www.biorxiv.org/content/10.64898/2026.12.02.770961v1
+  - Dream-Folding-Bench (2612.05675), WET-OP Bench (2612.05836), Yggdrasil (2612.04626), HealthOpsBench (2612.06078), PharmkGPT (2612.05509) — arXiv
+  - JAMIA, "From capability to context: representational debt in autonomous biomedical AI agents" (PMID 43123917, not opened)
+- **Full text:** read in full for the chosen paper only. Sextant's PDF downloaded fine, and only its abstract was read. Nothing was dropped as already shipped; a known-shipped control term (VerioBench) confirmed the duplicate check was working.
+=== 2026-12-04T02:04:26-08:00 done  biomedical-agentic-ai (exit 0) ===
