@@ -7403,3 +7403,47 @@ Shortlist:
 
 One date to flag: Clinical Trials Arena dated the Ubrelvy story December 2, but AbbVie probably announced it on December 1 alongside bretisilocin. I didn't confirm which, so the script says "this week" rather than naming a day.
 === 2026-12-03T02:28:52-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-12-04T02:20:15-08:00 start calibr-briefing ===
+Both of today's episodes are written. `SKIP_TTS=1` was set, so I didn't generate audio, publish, edit the feed or commit; instead I wrote the RSS and commit-message stubs for the batch orchestrator to use. Both RSS stubs parse as valid XML.
+
+**Files written** (in `podcasts/calibr-briefing/scripts/`)
+- `2026-12-04-pharma-headlines.txt` (~1,010 words), plus its `.rss-item.xml` and `.commit-msg`
+- `2026-12-04-biogen-litifilimab-lupus-split-spotlight.txt` (~1,400 words), plus its `.rss-item.xml` and `.commit-msg`
+
+**Headlines**
+1. Biogen's lupus antibody litifilimab failed both Phase 3s in systemic lupus but won in cutaneous (skin) lupus. The stock closed up 18.7% at $308.25.
+2. The FDA granted accelerated approval to Deciphera's (Ono's) tirabrutinib, sold as Velexbru, for relapsed primary CNS lymphoma: 68% of 47 patients responded, for a median of 9.3 months.
+3. J&J's in-bladder erdafitinib device beat in-bladder chemotherapy and its Phase 3 (MoonRise-1) was stopped early for benefit. J&J hasn't released the numbers.
+4. Arrowhead's obesity drug ARO-ALK7 added weight loss on top of tirzepatide (about 11% vs 5% at week 24), with caveats: small groups, a low tirzepatide dose, and a higher dose that did worse.
+5. AI drug discovery: Gilead paid $25M upfront to add two targets to its Genesis pact (up to $1.3B in milestones), and Talus Bio raised $14M.
+6. Shanghai's JeYou raised about $255M in a Series B led by Vivo Capital.
+- Quick hits: FDA approved a 25 mg Ozempic pill for type 2 diabetes; Ono's Alzheimer's drug missed its Phase 2 bar but is going to Phase 3 anyway.
+
+**Spotlight: Biogen's litifilimab.** It covers why an antibody aimed at one immune cell type upstream worked in skin disease but not systemic disease. The reasons are the cleaner skin endpoint, warning signs in the Phase 2, and the fact that this cell type and the interferon it makes dominate skin lesions. It also covers AstraZeneca's Saphnelo, whose cutaneous lupus Phase 3 (LAVENDER) finished primary data collection in November, so its results could come within months. Commentary is from BMO, Stifel, RBC and Jefferies, and it ends with three takeaways for Foresite and Calibr.
+
+There was no confirmed Foresite portfolio news, and the headlines episode says so. I couldn't find a Foresite portfolio list on the host, so this rests on checking feed and Fierce headlines against portfolio names I already knew.
+
+**Candidate funnel**
+- BioSpace RSS: 20 scanned, 5 fresh and on-topic
+- Endpoints RSS: 24 scanned, 8 fresh. Article pages are paywalled, so I used it for discovery only.
+- BioPharma Dive RSS: 10 scanned, 2 fresh
+- STAT RSS: 20 scanned, 3 on-topic, all duplicates of other sources
+- Clinical Trials Arena: 10 scanned, 2 fresh (MaaT, Immunome), not selected
+- GEN: 10 scanned, 1 fresh (Talus)
+- Fierce Biotech and Fierce Pharma: their RSS feeds returned 0 items. The homepages came through the jina reader proxy on the second or third try and gave 19 headlines, with article bodies readable.
+
+Shortlist:
+- **[CHOSEN, spotlight + #1]** Biogen litifilimab: https://www.globenewswire.com/news-release/2026/12/03/3414567/0/en/biogen-announces-topline-phase-3-results-from-the-litifilimab-program-in-both-cutaneous-lupus-erythematosus-and-systemic-lupus-erythematosus.html
+- **[CHOSEN, #2]** Tirabrutinib approval: https://www.fda.gov/drugs/cancer-approvals/fda-grants-accelerated-approval-tirabrutinib-primary-central-nervous-system-lymphoma
+- **[CHOSEN, #3]** J&J MoonRise-1: https://www.fiercepharma.com/pharma/jjs-intravesical-balversa-beats-chemo-phase-3-bladder-cancer-trial
+- **[CHOSEN, #4]** Arrowhead ARO-ALK7: https://www.biospace.com/drug-development/arrowheads-early-weight-loss-data-improves-on-zepbound-but-regulatory-bar-unclear
+- **[CHOSEN, #5]** Gilead–Genesis: https://www.fiercebiotech.com/biotech/gilead-adds-targets-genesis-ai-alliance-expanded-13b-deal
+- **[CHOSEN, #5]** Talus Bio: https://www.genengnews.com/topics/artificial-intelligence/talus-bio-raises-14m-to-scale-structure-free-ai-drug-discovery/
+- **[CHOSEN, #6]** JeYou: https://www.fiercebiotech.com/biotech/chinas-jeyou-picks-255m-series-b
+- **[CHOSEN, quick]** Ozempic pill 25 mg: https://www.fiercepharma.com/pharma/after-ozempic-pill-relaunch-novo-snags-fda-nod-higher-dose-diabetes
+- **[CHOSEN, quick]** Ono's Alzheimer's drug: https://www.biospace.com/drug-development/onos-epigenetic-alzheimers-drug-flunks-phase-2-but-will-move-on-to-pivotal-trial-anyway
+- Not chosen, lower priority: Incyte's povorcitinib in prurigo nodularis, GSK's Shingrix cardiovascular trial, Novo's $250M AI facility (the Fierce page returned a stub), Pioneering Medicines entering the clinic, Ardelyx and Heron layoffs, MaaT, Immunome.
+- Dropped as already covered: argenx, CatalYm, Alterome, Capricor, Summit.
+
+One note: the Gilead–Genesis deal was announced December 2, a day older than the rest. Yesterday's episode didn't cover it, so it's included and the script dates it to Wednesday.
+=== 2026-12-04T02:28:23-08:00 done  calibr-briefing (exit 0) ===
