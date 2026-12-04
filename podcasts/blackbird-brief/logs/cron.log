@@ -4873,3 +4873,30 @@ Today's Portfolio Watch script is written, with its two stubs. `SKIP_TTS=1` was 
 
 One process note: a tool call mid-run was stopped by a safety classifier while dumping large excerpts of the portfolio reference file. I pivoted to writing from what I already had rather than re-issuing it; no content was lost from the episode.
 === 2026-12-03T02:21:13-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-12-04T02:10:14-08:00 start blackbird-brief ===
+I wrote today's Blackbird Brief Portfolio Watch with only one item. `SKIP_TTS=1` was set, so I made no audio, didn't publish, and didn't commit. The orchestrator will do those after the batch TTS run.
+
+**Files written**
+- `podcasts/blackbird-brief/scripts/2026-12-04-portfolio-watch.md`: the script plus show notes, about 1,000 spoken words (around 6 minutes).
+- The `.rss-item.xml` stub (it parses as valid XML, with `__LENGTH__` and `__DURATION__` placeholders) and the `.commit-msg` stub, both next to the script.
+- `state/shipped.jsonl`: one line added through `shipped_keys.py`; the ledger now has 152 episodes.
+- `memory/blackbird-portfolio.md`: edited in place. The Winnow entry has a new item and its date is now 2026-12-04, and the October "date to hold" note on the Biogen readout is marked resolved.
+
+**The item: Biogen's lupus drug litifilimab (bearing on Winnow).** I read the full press release from Dec 3.
+- **Skin lupus:** the drug won its Phase 3, AMETHYST, on CLASI-70 at week 24 (p=0.0001), with fewer side effects than placebo. Biogen will now talk to regulators about filing. The readout came early; it had been guided to the first half of 2027.
+- **Systemic lupus:** both Phase 3 trials (TOPAZ-1 and TOPAZ-2) missed their main endpoint (SRI-4 at week 52), and Biogen blamed placebo responses higher than in its Phase 2.
+- **The episode's take:** the same drug got opposite results, so the endpoint and the patients decided the trials, not the mechanism. For Winnow, that means a first efficacy claim on a measurable problem in patients who have already failed treatment. Skin lupus is also likely to get a first targeted drug soon.
+- **Caveat:** the release gives no response rates for either arm. The script says so and tells the team not to put any numbers on slides until the full data are out.
+
+**Funnel**
+- **Sources:**
+  - **RSS feeds:** Endpoints had 24 items, STAT 20, BioPharma Dive 10 and GEN 10. BioBuzz had only 1, and Fierce Biotech and Fierce Pharma returned none.
+  - **Searches and full text:** Google News searches on 15 portfolio terms, plus several web searches. BioPharma Dive articles and Endpoints are paywalled to direct downloads.
+- **Duplicate check:** 7 candidates went in and 6 came out fresh. The one dropped was a test item I added on purpose (the Everest story shipped on 12-03), which shows the filter is working.
+- **Chosen:** Biogen litifilimab ([BioSpace copy of the release](https://www.biospace.com/press-releases/biogen-announces-topline-phase-3-results-from-the-litifilimab-program-in-both-cutaneous-lupus-erythematosus-and-systemic-lupus-erythematosus)).
+- **Not used:**
+  - **No readable source:** Bravera Bio's deal for a three-target antibody (it fits Biolinco). A child's death in a brain gene-therapy trial (it fits Aletira); the MSN copy came back empty and the NYT is paywalled. Endpoints' piece on drug-pricing clauses in licensing deals, which is paywalled.
+  - **No link to the portfolio:** Alterome's $140M raise and BBOT's KRAS data.
+
+I also added one note to my memory file on news-site access. Biogen's release came from BioSpace's press-release copy, found by turning the release title into the URL. BioPharma Dive downloads now return only a paywall page, and the r.jina.ai reader service is blocked from opening Google News article links.
+=== 2026-12-04T02:17:53-08:00 done  blackbird-brief (exit 0) ===
