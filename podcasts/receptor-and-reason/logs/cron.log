@@ -6939,3 +6939,32 @@ Episode written. `SKIP_TTS=1`, so no TTS, no R2 publish, no feed edit, no commit
 
 **Deferred with full text on disk** (carried in memory): TenQSP pharmacometrics (3rd carry — ship or drop), NAc social-isolation, DHEA/cannabinoid lipids, LLM depression-scoring benchmark, columnar DBs for agents, pulvinar-seizure coupling.
 === 2026-12-03T02:53:42-08:00 done  receptor-and-reason (exit 0) ===
+=== 2026-12-04T02:40:16-08:00 start receptor-and-reason ===
+Episode written. `SKIP_TTS=1`, so stubs only — no TTS, no R2 publish, no feed edit, no commit. `publish_pending.py` will finish it after batch TTS.
+
+**Files written**
+- `podcasts/receptor-and-reason/scripts/2026-12-04-receptor-and-reason.md` — 3,375 spoken words (~18.5 min), 12 items
+- `...2026-12-04-receptor-and-reason.rss-item.xml` (validated XML, `__LENGTH__`/`__DURATION__` placeholders)
+- `...2026-12-04-receptor-and-reason.commit-msg`
+- Ledger appended: 188 episodes, 1,994 items
+
+**Candidate funnel**
+
+Sources scanned:
+- bioRxiv + medRxiv details API, per-day cursor loop 11-27..12-04: **2,335 records, 1,799 at v1**; keyword-score filter over v1 with DOI date ≥ 11-27 → **69**
+- Crossref, 29 journal ISSNs, `from-created-date:2026-11-27`: **242 works** → title relevance filter → **38**. NPP returned 0 for the 12th consecutive run. **Source gap: ISSN 1932-7420 (Cell Metabolism) returned a non-JSON body** — bad ISSN, no retry attempted
+- arXiv: shared cache present but **500-entry capped, covering only 12-02 and 12-03** — a 2-day slice of the 7-day window. 137 bio+agentic matches. *Partial source gap.*
+- Psychiatric Times / society press pages: not swept (known Cloudflare block on PT articles)
+
+Dedup: **245 candidates → 222 fresh** (21 shipped, 1 title match). Control term `2026.12.01.770349` correctly dropped. The title match was TranslPsych `04580-8` = bioRxiv `2026.06.01.726320` — the Nature second-DOI trap, 4 runs running. Sibling-show grep separately killed `2026.11.30.770119`, shipped by biomedical-agentic-ai on 12-02; the ledger could not have caught that. Final roster re-filter: 12 → 12, zero caught.
+
+Full text: **14/14 bioRxiv/medRxiv fetched** via curl + Safari UA on `.full.pdf` + mutool; 3 arXiv PDFs; 1 Elsevier abstract via Europe PMC `resultType=core` (tail item only). Wiley (BJP, CPT) returned ~540-byte stubs through jina — treated as blocked, those candidates dropped.
+
+**Shortlist and picks** (★ = shipped)
+
+★ 1P-LSD in aged mice `2026.12.01.770587` (LEAD) · ★ Sox14 / tail of VTA `2026.11.27.769527` · ★ Lynx2 nicotinic `10.1016/j.neuropharm.2026.111284` · ★ prosaposin / L-DOPA dyskinesia `2026.12.02.770959` · ★ DHEA & PUFAs at CB1/CB2 `2026.12.01.770686` · ★ isotretinoin / Smith-Magenis `2026.11.28.769862` · ★ PLX3397 post-status-epilepticus proteome `2026.11.30.770331` · ★ APHP open-weight LLM neuro cohorts `2026.12.03.26369365` · ★ Zo-1 perturbation prediction `arxiv:2612.04139` · ★ SigHabitBench `2026.12.02.770745` · ★ VerioBench `arxiv:2612.03627` · ★ Reflect-10 depression scoring `2026.12.01.26369359`
+
+Deferred with full text on disk: Gpr133 adhesion GPCR `2026.11.30.770185` (non-CNS), gray-white coactivation in MDD `2026.11.27.26369119` (g = −0.21), LAUGH-Claw D-peptide agent `2026.12.02.770961`. Dedup-clean but unfetched: FAAH reversible inhibitors, striatal Bmal1/alcohol, esketamine/GABA, CBDV autism (2nd carry), PsyCogSim, Dream-Folding-Bench, EVA-Reason. O-GlcNAc/exercise `03991-9` is on its 5th carry and I've marked it to drop.
+
+One note for you: the first draft came in at 3,671 words and needed four rounds of trimming to reach 18.5 min, still marginally over the 18-minute ceiling. Twelve items each with a real results paragraph does not fit the length target — I've recorded in memory that eleven is the right budget at this depth.
+=== 2026-12-04T03:00:14-08:00 done  receptor-and-reason (exit 0) ===
