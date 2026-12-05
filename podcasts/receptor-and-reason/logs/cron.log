@@ -6968,3 +6968,26 @@ Deferred with full text on disk: Gpr133 adhesion GPCR `2026.11.30.770185` (non-C
 
 One note for you: the first draft came in at 3,671 words and needed four rounds of trimming to reach 18.5 min, still marginally over the 18-minute ceiling. Twelve items each with a real results paragraph does not fit the length target — I've recorded in memory that eleven is the right budget at this depth.
 === 2026-12-04T03:00:14-08:00 done  receptor-and-reason (exit 0) ===
+=== 2026-12-05T02:40:11-08:00 start receptor-and-reason ===
+Episode written. `SKIP_TTS=1` was set, so I wrote the script plus the two stubs and stopped — no TTS, no R2 publish, no `feed.xml` edit, no commit.
+
+**Script:** `podcasts/receptor-and-reason/scripts/2026-12-05-receptor-and-reason.md` — 11 items, 3,212 spoken words (~17.7 min). Stubs: `.rss-item.xml` (with `__LENGTH__`/`__DURATION__`) and `.commit-msg`. Ledger appended (189 episodes).
+
+**Source-level failure:** `www.biorxiv.org` was Cloudflare-challenged for the entire run — every `.full.pdf` curl returned a 5,323-byte "Just a moment…" interstitial and r.jina.ai returned a 497-byte CAPTCHA warning (jina's cert was clean, so not the Scripps TLS issue). `www.medrxiv.org` on the identical helper went 12/12, so the wall is per-host; the roster pivoted to medRxiv + Nature-family + arXiv. Europe PMC has the bioRxiv preprint records but `fullTextXML` 404s, so it is not a fallback. arXiv's own index (cache and a live query) stopped at 12-03 — a 2-day slice of the 7-day window.
+
+**Candidate funnel**
+- bioRxiv/medRxiv details API, per-day cursor loop 11-28..12-05: 2,127 records, 1,589 v1 → keyword filter 132.
+- Crossref, ~34 journal ISSNs from-created-date 11-28: 304 works → title filter 105. NPP returned 0 for the 13th straight run. Elsevier/Cell e-ISSNs 19-byte; print ISSNs work.
+- arXiv: cache 500 entries (12-02/12-03) + live query (same days) → 99 bio+agentic → 16 biomedical.
+- Dedup: 339 candidates → 301 fresh (37 shipped). **Final-roster re-gate 12 → 10**: it caught Mol Psychiatry `s41380-026-03904-w` (BDNF Val66Met), which I had already drafted as item 2 and which shipped 12-02 — replaced with the pgACC MRS paper. Sibling-show grep dropped `arxiv:2612.05675` and `2612.05529` (biomedical-agentic-ai, 12-05/12-04).
+
+**Selected (11):** amisulpride D2 occupancy → striatal perfusion/putamen-premotor decoupling → EPS (medRxiv, KCL, **lead**); cold-responsive PH→LPGi circuit + SSRI trial (Neuron, EPMC abstract only, flagged in-script); early-life adversity × diagnosis in pgACC glucose (Mol Psychiatry); GLP-1 RA prescribing by severe mental illness (medRxiv); gray-white coactivation vs 19 receptor maps in MDD (medRxiv); PCS-MDD specificity failure (medRxiv); PGx baseline adjustment as estimand choice (medRxiv, Merck); EMULATE (medRxiv); PsyCogSim, knowledge-action gap in tool agents, HealthOpsBench (arXiv).
+
+Top unfetched casualty of the bioRxiv wall: `2026.11.16.767031`, a porcine 5-HT2A occupancy/psychedelic-behaviour model — the highest-scoring candidate of the sweep and the likely lead on any other day. It and 11 others are logged in memory for retry.
+
+The bioRxiv fetch worker has now finished, and it confirms what the episode was built around: all 14 preprints failed, every attempt returning a ~5,320-byte Cloudflare interstitial rather than a PDF — 8 items × 4 attempts each in the tail of the run, spread over ~25 minutes, with no sign of the challenge lifting.
+
+That closes the loop on the source-level failure already logged: the wall was host-wide and persistent for the whole run, not a per-document throttle, and medRxiv's 12/12 success on the identical helper confirms it was specific to `www.biorxiv.org`. No change to today's episode — the roster was already pivoted to medRxiv, the Nature family and arXiv, and the 12 unreadable preprints (including the porcine 5-HT2A occupancy study that would likely have led) are recorded in memory for retry on the next run.
+
+Nothing further to do: `SKIP_TTS=1`, so the script and the two stubs are in place and the orchestrator handles TTS, publish and commit.
+=== 2026-12-05T03:07:57-08:00 done  receptor-and-reason (exit 0) ===
