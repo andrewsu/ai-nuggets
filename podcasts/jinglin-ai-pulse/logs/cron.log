@@ -5677,3 +5677,39 @@ Sources:
 - [Stanford public/private benchmark paper (BenchGate search)](https://aimslab.stanford.edu/papers/Truong2026PublicPrivate.pdf)
 - [Public vs private benchmarks (BenchGate search)](https://ai-tldr.dev/learn/evaluation-safety/benchmarks-leaderboards/public-vs-private-benchmarks/)
 === 2026-12-04T02:36:05-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-12-05T02:30:11-08:00 start jinglin-ai-pulse ===
+I've written today's script for Ollie's AI Pulse, plus the two stub files. `SKIP_TTS=1` was set, so I didn't generate audio, edit `feed.xml` or commit; `publish_pending.py` will handle those after the batch TTS run. The RSS item parses as valid XML.
+
+**Episode: "what gets cheap"**, `podcasts/jinglin-ai-pulse/scripts/2026-12-05-what-gets-cheap.md`. It runs 2,246 spoken words, about 13 minutes, slightly over the 2,200-word target. The theme is what happens when something gets cheap: a number that's cheap to fake, a proof that's cheap to produce, a model that's cheap to switch away from.
+
+- **Lead:** Jared Kaplan's Anthropic post publishing its pretraining loss curve and arguing loss is the wrong thing to cap. Reactions come from Sam McCandlish (most Claude models this year trained under 10²⁶ FLOPs), Arnaud Autef, Aidan Clark, kimmonismus and Hacker News. The section ends on OpenAI and Apollo Research arguing publicly over how much access Apollo gets. The script discloses that the lead is an Anthropic post and that Claude drafted it.
+- **Second story:** OpenAI's six manuscripts claiming the smooth four-dimensional Poincaré conjecture is false. The script includes OpenAI's own caveat that unformalized results "could have issues", and says I couldn't find a verdict from a specialist yet. Framing comes from Terence Tao (Mathstodon) and Mark Braverman's guest post on Scott Aaronson's blog. Andy Wang's NSA/elliptic-curve post gets one short mention, labelled as speculation.
+- **Money Moves:** OpenAI's revenue flat at about $50B annualized, almost a fifth below its internal target (Guardian, relaying the WSJ). Also Nvidia's late-filing notice to the SEC, which I read directly on EDGAR.
+- **Podcast Deep Cut:** Latent Space's Dec 4 episode with Artificial Analysis on version 5 of their Intelligence Index, quoted from the publisher's transcript. That transcript has no speaker labels, so quotes are attributed to "the Artificial Analysis side".
+
+Two older stubs, `2026-11-19-the-experience-of-being-wrong.{commit-msg,rss-item.xml}`, are still sitting untracked in this show's `scripts/` folder from an earlier run. I left them alone.
+
+**Candidate funnel**
+- **X/Twitter (via fxtwitter):** about 14 posts read in full; 10 used. Discovery went through Latent Space's AINews digest for Dec 3–4 (544 accounts), because X has no search from this machine.
+- **Hacker News (posts from the last 48h with over 150 points):** 61 scanned, about 22 AI-related, 9 used. Already covered earlier this week, so dropped: Qwen4, MiniMax-M4, Sebastian Raschka's open-weight post, the post-quantum and Cloudflare stories, Jensen Huang's Senate hearing.
+- **Money (last 7 days):** OpenAI revenue (Guardian) and the Nvidia filing (EDGAR) were chosen. Not chosen: Ode's $1.5B (it's a podcast topic, not new money) and the Futurism piece on OpenAI's fundraising.
+- **Podcasts (last 14 days):** checked Latent Space, Dwarkesh, Cognitive Revolution and Interconnects. Latent Space's Artificial Analysis episode was chosen. Dwarkesh's episodes were already used; the Cognitive Revolution × Zvi episode was considered but not chosen.
+- **Source failures:** theguardian.com returned 403 to direct curl, so I read it through r.jina.ai instead. science.org is a known block, so Derek Lowe's "stop talking about curing cancer" post (1,292 points) is unreadable and was dropped. WSJ was not fetched (the Nvidia story came from the filing).
+- **Shortlist:**
+  - ✅ Kaplan, "Measuring model capabilities for pacing the frontier" — https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
+  - ✅ McCandlish on 10²⁶ FLOPs — https://x.com/Sam_McCandlish/status/2128885908955160845
+  - ✅ OpenAI vs Apollo on access (Meinke / Chen) — https://x.com/markchen90/status/2128970794877526406
+  - ✅ OpenAI exotic four-spheres — https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf
+  - ✅ Braverman guest post — https://scottaaronson.blog/?p=10448
+  - ✅ Tao on Mathstodon — https://mathstodon.xyz/@tao/117722803711982471
+  - ✅ Andy Wang, NSA/ECC rediscovery (mentioned briefly) — https://an.dywa.ng/ecc.html
+  - ✅ OpenAI revenue miss (Guardian) — https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off
+  - ✅ Nvidia late-filing notice — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm
+  - ✅ Latent Space, Artificial Analysis v5 — https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/
+  - ❌ "My OpenAI Dot made a discovery without me asking" (601 points) — https://echo.ls/dots-cwc/ (not read; no room)
+  - ❌ OpenAI matrix-multiplication follow-up (New Scientist) — already covered Nov 25–26
+  - ❌ Prelude 9B open European model (973 points) — https://openeurollm.eu/blog/prelude-announcement (outside 48h by the time it was scanned)
+  - ❌ "Claude still falls for old jailbreak exploits" (IEEE Spectrum) — https://spectrum.ieee.org/anthropic-ipo-security
+  - ❌ Latent Space, Ode with Anthropic ($1.5B AI services) — https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/
+  - ❌ Cognitive Revolution, Zvi Mowshowitz on ASI preparedness (Dec 3)
+=== 2026-12-05T02:37:14-08:00 done  jinglin-ai-pulse (exit 0) ===
