@@ -7447,3 +7447,57 @@ Shortlist:
 
 One note: the Gilead–Genesis deal was announced December 2, a day older than the rest. Yesterday's episode didn't cover it, so it's included and the script dates it to Wednesday.
 === 2026-12-04T02:28:23-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-12-05T02:20:10-08:00 start calibr-briefing ===
+I wrote both episodes for Saturday, December 5. `SKIP_TTS=1` was set, so I didn't generate audio, publish, edit the feed or commit. Instead I wrote the RSS-item and commit-message stubs for the batch orchestrator. Both RSS stubs parse as valid XML.
+
+**Files** (in `podcasts/calibr-briefing/scripts/`)
+- `2026-12-05-pharma-headlines.txt` (~990 words), plus its `.rss-item.xml` and `.commit-msg`
+- `2026-12-05-roche-gazyva-lupus-approval-spotlight.txt` (~1,340 words), plus its `.rss-item.xml` and `.commit-msg`
+
+**Headlines**
+1. The FDA approved Roche's Gazyva (obinutuzumab) for systemic lupus. In its Phase 3, 76.7% of patients responded at one year against 53.5% on placebo. This item leads into the spotlight.
+2. Jazz's JZP6979, a pill that blocks the KCNT1 channel in a rare childhood epilepsy, cut seizures by a pooled 97% in the first 11 children. There was no placebo arm, and patients had 3 to 12 weeks of dosing.
+3. Roche said it is responding to a possible cyberattack. A group calling itself Inception claims to have taken about 169 GB of patient, employee and partner data.
+4. Bristol Myers Squibb opened a $530M research building in San Diego focused on protein degraders, with AI built into the work.
+5. AI drug discovery: Insilico nominated ISM3167, an oral obesity candidate meant to preserve muscle. It's the 36th candidate from its generative chemistry platform, and the data so far are in mice only.
+6. Vaxcyte's 31-strain infant pneumococcal vaccine fell short on four strains, and shares fell about 20% over the week.
+- Quick hits: Alvotech won three FDA biosimilar approvals in one day; Stoke and Biogen expect their Dravet syndrome Phase 3 readout in Q3 2027; a working paper linked NIH funding to more than 99% of new drugs approved from 2010 to 2024.
+
+**Spotlight: why Gazyva cleared lupus's high placebo rate where rituximab, Sotyktu and litifilimab stalled.** The core argument is that a large effect is what gets through a 54% placebo rate. On a stricter response measure (SRI-6), Gazyva's gap over placebo widens to 30 points. The episode also covers:
+- how Gazyva is engineered differently from rituximab;
+- Mike Putman's comment that it may be the most solid trial ever run in lupus, and his caveat that the analysis method may have inflated the effect;
+- the infection safety trade-off;
+- the competition from GSK's Benlysta and AstraZeneca's Saphnelo;
+- what it means for CD19 CAR-T and T-cell engagers in lupus;
+- three takeaways for Foresite and Calibr.
+
+I didn't find any Foresite portfolio news, and the headlines episode says so.
+
+**Candidate funnel**
+- BioSpace RSS: 20 scanned, 6 fresh (BMS San Diego hub and NIH report chosen)
+- BioSpace press releases: 10 scanned, 2 on-topic (Insilico chosen; Avenzo not)
+- Endpoints RSS: 24 scanned, 5 fresh. Articles are paywalled, so I used it only to find stories.
+- STAT RSS: 20 scanned, 3 on-topic (Gazyva and Jazz chosen)
+- BioPharma Dive RSS: 10 scanned, 3 fresh (Vaxcyte chosen)
+- Clinical Trials Arena: 10 scanned, 5 fresh, all already covered on 12-04
+- GEN: 10 scanned, 1 fresh, not chosen
+- Google News `when:1d` queries: about 150 scanned, which surfaced the Alvotech and Roche cyberattack stories.
+- **Fierce Biotech and Fierce Pharma failed.** Both RSS feeds returned 0 items, and the jina reader proxy returned a 383–667-byte block page. I skipped them.
+- I also checked whether ASH, the big hematology meeting, was running this weekend. It isn't: it runs December 12–15, so there were no congress readouts.
+
+Shortlist:
+- **[CHOSEN, spotlight + #1]** Gazyva approved in lupus: https://www.gene.com/media/press-releases/15146/2026-12-04/fda-approves-genentechs-gazyva-for-syste
+- **[CHOSEN, #2]** Jazz JZP6979: https://mugglehead.com/jazz-pharmaceuticals-jzp6979-kcnt1-epilepsy-kyron-aes-2026/
+- **[CHOSEN, #3]** Roche cyberattack: https://pharmaphorum.com/news/roche-hit-cyberattack-hackers-seeking-ransom
+- **[CHOSEN, #4]** BMS San Diego: https://www.biospace.com/drug-development/bms-opens-530m-san-diego-hub-amid-r-d-restructure
+- **[CHOSEN, #5]** Insilico ISM3167: https://www.biospace.com/press-releases/ai-against-aging-target-insilico-medicine-nominates-oral-biased-apj-agonist-iso3167-as-preclinical-candidate
+- **[CHOSEN, #6]** Vaxcyte: https://www.biopharmadive.com/news/vaxcyte-infant-ardelyx-layoffs-gsk-shingrix-incyte-ozempic/876220/
+- **[CHOSEN, quick hit]** Alvotech's three approvals (GlobeNewswire release list); Stoke and Biogen's Dravet timing (Mugglehead); NIH report: https://www.biospace.com/policy/almost-every-new-drug-approved-from-2010-24-had-nih-backing-report
+- Dropped as stale: the Talzenna + Xtandi approval (it was October 26; AJMC's article was a re-crawl) and dostarlimab in rectal cancer (October).
+- Dropped as paywalled or unverifiable: the FDA's plan to revisit mRNA vaccine oversight, the gene therapy death (both Endpoints), and Google's open clinical model (BioPharma Dive).
+- Dropped as already covered: tirabrutinib, litifilimab, the 25 mg Ozempic pill, Ono, JeYou, Arrowhead, Incyte and Pioneering Medicines.
+
+One correction to the shortlist above: the Insilico link has a typo ("iso3167"). The working URL ends in `...apj-agonist-ism3167-as-preclinical-candidate`. The RSS stubs link only to Genentech's release, so they're unaffected.
+
+I added today's source-access notes to the biotech news memory file. The main one is that Mugglehead's feed returns full article bodies with exact prices.
+=== 2026-12-05T02:29:06-08:00 done  calibr-briefing (exit 0) ===
