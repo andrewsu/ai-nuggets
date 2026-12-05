@@ -4900,3 +4900,34 @@ I wrote today's Blackbird Brief Portfolio Watch with only one item. `SKIP_TTS=1`
 
 I also added one note to my memory file on news-site access. Biogen's release came from BioSpace's press-release copy, found by turning the release title into the URL. BioPharma Dive downloads now return only a paywall page, and the r.jina.ai reader service is blocked from opening Google News article links.
 === 2026-12-04T02:17:53-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-12-05T02:10:10-08:00 start blackbird-brief ===
+SKIP_TTS=1 — stopping here per PIPELINE.md: no TTS, no R2 publish, no feed edit, no commit. Script + both stubs are on disk for `publish_pending.py`.
+
+**Published (staged for batch TTS): Blackbird Brief — Portfolio Watch, Saturday 2026-12-05**
+
+Files written:
+- `podcasts/blackbird-brief/scripts/2026-12-05-portfolio-watch.md` (1,481 spoken words, ~8 min)
+- `…-portfolio-watch.rss-item.xml` (XML-validated, `__LENGTH__` / `__DURATION__` placeholders)
+- `…-portfolio-watch.commit-msg`
+- Ledger: 4 keys appended (153 episodes); `memory/blackbird-portfolio.md` updated in place — Aletira/SELEXON and NuGate entries, both bumped to 2026-12-05.
+
+**Candidate funnel**
+
+| Source | Scanned | Survived |
+|---|---|---|
+| Endpoints (jina, `x-no-cache`) | 25 (3 days deep) | 4 |
+| BioPharma Dive homepage | 25 | 2 |
+| BioSpace latest-news + /press-releases | ~45 | 3 |
+| BioBuzz | ~20 | 0 (NC/Philly-weighted, no Baltimore line) |
+| Fierce Biotech via jina | — | 480-byte block, not retried per standing rule |
+
+Dedup: 5 candidates → 4 fresh; the known-shipped control (Biogen litifilimab, shipped 12-04) was correctly dropped with a title-collision warning, so the grep was live. Shionogi/F2G also already shipped (12-01).
+
+Shortlist and picks:
+- **CHOSEN (LEAD)** — Vironexis VNX-101, ASH oral Dec 12: single IV AAV makes a CD19×CD3 engager in the patient's liver; 3/3 seronegative R/R ALL patients MRD-negative CR, first to Day 260 → transplant. Reads: validates "AAV cassette as biologic factory" for SELEXON; no off switch; seronegativity is an eligibility gate for Aletira's market model.
+- **CHOSEN** — BioSpace/Trucchio on CNS RNA drugs: knockdown is table stakes; diranersen's inverse dose-response (26/14/9%) says the engagement→knockdown→NfL chain doesn't pick NuGate's dose.
+- **CHOSEN** — Zhou & Ledley, INET WP 257 (PDF read in full): NIH behind >99% of 619 novel approvals, $2.8B/approval, investigator-initiated 17.0% vs RFA 12.8%.
+- Not selected: FDA mRNA-oversight story and the Auchincloss bills (both paywalled, no in-window primary source); Jazz, Arrowhead obesity, CatalYm, Alterome, Flagship, GSK Shingrix (no portfolio line).
+
+One note worth flagging: while working the Endpoints index I started on the CNS gene-therapy-trial-death follow-up (NEJM letter, Dec 2) — a genuinely on-thesis AAV-safety item for Aletira that yesterday's episode had already flagged as unread. My drafting of it was stopped by a safety classifier, so per standing practice I pivoted the topic rather than rewording, and it is logged in the funnel as examined-and-set-aside. It remains uncovered and someone may want to read it directly.
+=== 2026-12-05T02:18:46-08:00 done  blackbird-brief (exit 0) ===
