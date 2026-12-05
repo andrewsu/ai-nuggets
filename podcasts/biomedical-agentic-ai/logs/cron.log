@@ -7081,3 +7081,39 @@ I also added today's run and the runners-up to the show's deferral memory file.
   - JAMIA, "From capability to context: representational debt in autonomous biomedical AI agents" (PMID 43123917, not opened)
 - **Full text:** read in full for the chosen paper only. Sextant's PDF downloaded fine, and only its abstract was read. Nothing was dropped as already shipped; a known-shipped control term (VerioBench) confirmed the duplicate check was working.
 === 2026-12-04T02:04:26-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-12-05T02:00:09-08:00 start biomedical-agentic-ai ===
+Today's episode is written: **Dream-Folding-Bench — coding agents fold CASP16 proteins without neural networks, and the template does most of the folding**. The spoken body is 896 words, under the 1,150 cap. `SKIP_TTS=1` was set, so I only wrote the script and the two stub files. I did not run TTS, publish to R2, edit the feed or commit; `publish_pending.py` handles those after the batch audio job.
+
+- Script: `podcasts/biomedical-agentic-ai/scripts/2026-12-05-dream-folding-bench-the-template-did-the-folding.md`
+- Stubs: the matching `.rss-item.xml` (with `__LENGTH__` and `__DURATION__` placeholders; the XML parses) and `.commit-msg`
+
+**What the episode argues:** a team from Google and the University of Maryland had 12 coding agents fold proteins from the 2024 CASP structure-prediction round without any neural networks. The best agent scored 57 with database access and 24 without, against AlphaFold 3's 85. I read those numbers more cautiously than the paper's "totally underestimated" headline:
+- **Databases:** the 33-point gap between the with-database and no-database scores comes from the Protein Data Bank and sequence databases, not the agent's reasoning. Agents get near AlphaFold only on the 4 of 53 targets with a close template.
+- **Method:** without being told how, every agent fell back on template-based modeling, the method used before deep learning.
+- **Feedback:** the energy feedback removed atomic clashes but barely improved accuracy (32.2 to 33.6), so it measures how plausible a model looks, not whether it's right.
+- **Training-data leak:** the paper never checks whether the models saw these published structures in training, which could inflate the no-database score.
+
+**bioRxiv full text was blocked this run.** www.biorxiv.org served a Cloudflare challenge page to both direct curl and r.jina.ai, and `fetch_preprint.py` only got abstracts. A retry two minutes later failed too. The bioRxiv and medRxiv API sweep itself worked fine. Because of this, yesterday's strong runner-up **Sextant** (an agent-built crystallography software suite) still couldn't be read and stays deferred; it should be retested first next run.
+
+**Candidate funnel**
+- **bioRxiv/medRxiv** (API, Dec 3–5 plus medRxiv Dec 2): 41 keyword hits after filtering.
+  - Sextant (`10.64898/2026.11.24.768798`): deferred, Cloudflare.
+  - ABRomicsKG (`10.64898/2026.12.02.770900`, an antibiotic-resistance knowledge graph): deferred, Cloudflare.
+  - Habit, not knowledge (`10.64898/2026.12.02.770745`): dropped, receptor-and-reason shipped it Dec 4.
+  - Open-weight models for neurological disease identification (medRxiv `10.64898/2026.12.03.26369365`): dropped, receptor-and-reason shipped it Dec 4.
+  - Also seen: CassavaLLM (`...770671`), LAUGH-Claw (`...770961`), agentic pathogen-surveillance optimization (`...770816`).
+- **arXiv:** the shared cache has 500 entries, all from Dec 2–3, and Friday's /list/new pages cover the same days. 103 hits, about 50 relevant.
+  - **CHOSEN:** Dream-Folding-Bench — https://arxiv.org/abs/2612.05675
+  - LensAudit (2612.04426): rejected, it's astrophysics.
+  - Also seen: NLtoInsight (2612.04801), Copanion (2612.04936), WET-OP Bench (2612.05836), Yggdrasil (2612.04626), PharmkGPT (2612.05509).
+- **PubMed** (entry date Nov 30–Dec 5): 27 hits. Best were TRKG, a biomedical knowledge-graph completion method (PMID 43133589); K-MAD, a multi-agent cancer protein-network method (PMID 43131103); and an adverse-drug-reaction causality agent (PMID 43123255). None beat the pick.
+- **News:** nothing new in the window. ChemRxiv and the funder press pages were not checked this run.
+
+I added today's run, the new Cloudflare failure mode, and the open deferrals to memory.
+
+Sources:
+- [Broad Institute: OpenScientist](https://www.broadinstitute.org/publications/broad1384371)
+- [Stanford: Biomni](https://news.stanford.edu/stories/2026/07/biomni-ai-powered-biomedical-co-scientist)
+- [Stanford Medicine: agentic AI in biomedical research](https://med.stanford.edu/news/insights/2026/07/agentic-ai-in-biomedical-research.html)
+- [AACR: Eye on AI](https://www.aacr.org/?p=946352)
+=== 2026-12-05T02:05:10-08:00 done  biomedical-agentic-ai (exit 0) ===
