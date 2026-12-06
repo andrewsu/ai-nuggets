@@ -7501,3 +7501,62 @@ One correction to the shortlist above: the Insilico link has a typo ("iso3167").
 
 I added today's source-access notes to the biotech news memory file. The main one is that Mugglehead's feed returns full article bodies with exact prices.
 === 2026-12-05T02:29:06-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-12-06T02:20:11-08:00 start calibr-briefing ===
+I wrote both episodes for Sunday, December 6. `SKIP_TTS=1` was set, so I didn't generate audio, publish to R2, edit `feed.xml` or commit. Instead I wrote the RSS-item and commit-message stubs for the batch orchestrator. Both RSS stubs parse as valid XML.
+
+**Files** (in `podcasts/calibr-briefing/scripts/`)
+- `2026-12-06-pharma-headlines.txt` (~1,050 words), plus its `.rss-item.xml` and `.commit-msg`
+- `2026-12-06-genmab-epcoritamab-frontline-delay-spotlight.txt` (~1,520 words), plus its `.rss-item.xml` and `.commit-msg`
+
+**Headlines.** The trade press published nothing on Saturday. The only fresh news came from Saturday's late-breaking session at the IASLC/ASCO lung cancer meeting in Scottsdale. The rest are Thursday and Friday stories we hadn't covered.
+1. Verastem's KRAS G12D pill, VS-7375, had a 46% confirmed response rate (12 of 26 lung cancer patients). Six-month progression-free survival dropped to 64% from 72% in October, and there's still no lung data at the 900 mg dose its main trial uses.
+2. FDA feedback is delaying Genmab and AbbVie's filing for Epkinly in first-line lymphoma. This item leads into the spotlight.
+3. CG Oncology presented full PIVOT-006 bladder cancer data: 75.1% recurrence-free at one year versus 41.7% with surveillance (hazard ratio 0.32).
+4. Crescent closed a $287.5M stock sale for CR-001, which blocks PD-1 and VEGF, the same targets as Summit's ivonescimab.
+5. Otsuka's IgA nephropathy drug Voyxact got priority review for full approval, with an April 6, 2027 decision date.
+6. AI drug discovery: Novo opened a $250M AI lab in Waltham that runs experiments around the clock, plus a startup incubator called Novo Horizon. Insilico dosed its AI-designed pain drug ISM9528 in a single volunteer, who the WSJ reports was its CEO.
+- The episode says there was no Foresite portfolio news.
+- Week ahead: ASH late-breaking abstracts go online December 7 (meeting December 12–15); SABCS runs December 8–11; Vanda's imsidolimab has an FDA decision date of December 12.
+
+**Spotlight: the Epkinly delay.** The source is Genmab's own announcement, filed with the SEC. The episode covers:
+- the October trial data, the roughly 12% share drop, and the TD Cowen and Jefferies forecasts;
+- three trial-design features the FDA might be looking at, presented clearly as guesses because the companies gave no reason;
+- Genmab's plan to replace its Darzalex royalties;
+- Roche's competing first-line trial, SKYGLO;
+- three takeaways for Foresite and Calibr.
+
+I couldn't find a named analyst note on the delay, and the script says so. I picked this over Verastem because the show already ran KRAS spotlights on October 28 and November 21.
+
+**Candidate funnel**
+- **Feeds (Friday 12:00 UTC onward):**
+  - Mugglehead: 20 items scanned, 7 on-topic, 4 chosen. It was the only feed with Saturday biotech news.
+  - BioSpace: 20 scanned, 6 in the window, all already covered.
+  - Endpoints: 24 scanned, 6 in the window. Its articles are paywalled, so I used it only to find stories.
+  - STAT: 20 scanned, 9 in the window, all covered or off-topic.
+  - BioPharma Dive: 10 scanned, 3 in the window, all covered.
+  - GEN and Clinical Trials Arena: 1 each in the window, neither used.
+  - pharmaphorum: 3 in the window. One extra article (Novo) was also fetched.
+  - HCPLive: 30 scanned, 15 in the window (Otsuka, and the icotrokinra Crohn's result, which was already covered on 12-02).
+  - OncLive: 30 scanned (epcoritamab).
+  - TargetedOnc: 30 scanned, nothing chosen.
+- **Fierce Biotech and Fierce Pharma failed:** both feeds returned about 5 KB and 0 items. I skipped them.
+- **Google News queries:** about 10 queries, roughly 250 results. They surfaced the epcoritamab share drop, Novo Waltham, the Insilico self-test and the Senator Banks letter on WuXi.
+- **Other sources:** SEC filings search returned Genmab's December 4 announcement and its Q3 report. Investing.com and Seeking Alpha were blocked, both directly and through the jina proxy.
+
+Shortlist:
+- **[CHOSEN, spotlight + #2]** Epcoritamab delay: https://news.abbvie.com/2026-12-04-AbbVie-and-Genmab-Provide-Update-on-Epcoritamab-Regulatory-Timeline
+- **[CHOSEN, #1]** Verastem VS-7375: https://mugglehead.com/verastem-oncology-vs-7375-kras-g12d-lung-cancer-update/
+- **[CHOSEN, #3]** CG Oncology PIVOT-006: https://mugglehead.com/cg-oncology-pivot-006-cretostimogene-recurrence-free-survival-suo/
+- **[CHOSEN, #4]** Crescent: https://mugglehead.com/crescent-biopharma-public-offering-closing/
+- **[CHOSEN, #5]** Otsuka Voyxact: https://mugglehead.com/otsuka-voyxact-iga-nephropathy-fda-priority-review/
+- **[CHOSEN, #6]** Novo Waltham: https://pharmaphorum.com/news/novo-opens-250m-ai-lab-massachusetts
+- **[CHOSEN, #6]** Insilico ISM9528 (PR Newswire release via Webull): https://www.webull.com/news/16024408375501824
+- Not chosen:
+  - icotrokinra in Crohn's disease (already covered 12-02);
+  - Molecular Partners' MP0712 small cell lung cancer data;
+  - Senator Banks' WuXi letter (a letter only, no new action);
+  - Crunchbase's "four-year high in biotech funding" claim (couldn't verify it);
+  - the Innovo IPO withdrawal.
+
+I added today's source-access notes to the biotech news memory file.
+=== 2026-12-06T02:30:16-08:00 done  calibr-briefing (exit 0) ===
