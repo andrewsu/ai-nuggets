@@ -7117,3 +7117,37 @@ Sources:
 - [Stanford Medicine: agentic AI in biomedical research](https://med.stanford.edu/news/insights/2026/07/agentic-ai-in-biomedical-research.html)
 - [AACR: Eye on AI](https://www.aacr.org/?p=946352)
 === 2026-12-05T02:05:10-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-12-06T02:00:10-08:00 start biomedical-agentic-ai ===
+I wrote today's episode on Yggdrasil, an arXiv preprint from Modena that tests AI agents against human expert annotators on medical-image segmentation. `SKIP_TTS=1` was set, so I made no audio, didn't edit `feed.xml` and didn't commit. The orchestrator will do those steps after batch TTS.
+
+**Files written** (in `podcasts/biomedical-agentic-ai/scripts/`):
+- `2026-12-06-yggdrasil-the-agent-takes-the-readers-seat.md`: 958 spoken words, under the 1,150 cap.
+- `.rss-item.xml`, with `__LENGTH__` and `__DURATION__` placeholders; the XML parses.
+- `.commit-msg`
+
+**Why Yggdrasil:** it's the first study I've seen that grades agents the way human readers are graded, by how well they agree with other experts, not just by scoring against one reference mask. Each label also carries signed provenance saying whether a person or an agent made it. The main findings are:
+- The best agent lands about five Dice points below the human readers and counts as a reader on 4 of 12 structures.
+- Agents mostly fail at finding structures, not at outlining them once found.
+- An agent's own confidence ratings are good enough to decide which masks a human should redo, which saves 30% of expert time with no loss in accuracy.
+
+I read the full paper: 13k words, and nothing in it is marked as a placeholder.
+
+**bioRxiv full text was blocked for the second run in a row.** Every full-text route got a Cloudflare challenge (direct curl returned 403, r.jina.ai returned its "Just a moment" page), and Europe PMC has no full text either. The bioRxiv listing API still worked. Yesterday's runner-up, Sextant, is still unshipped; it can be picked up until about 12-17. I logged the run and the open deferrals in the show's memory file.
+
+**Candidate funnel**
+- **bioRxiv** (listing API, 12-03 to 12-06): 376 new preprints, 29 keyword hits, about 8 on-topic. Every full text was blocked, so none was eligible today:
+  - Sextant, AI agent builds a crystallography suite (posted 12-03, deferred since 12-04): https://www.biorxiv.org/content/10.64898/2026.11.24.768798v1
+  - AI-driven epistemic knowledge graph, AstraZeneca (the best knowledge-graph fit; deferred): https://www.biorxiv.org/content/10.64898/2026.12.02.770764v1
+  - scAI Scientist, MIT (deferred): https://www.biorxiv.org/content/10.64898/2026.12.03.770868v1
+  - Also deferred: ABRomicsKG, ASSIGN, DeepMind's agentic pathogen-surveillance work, LAUGH-Claw.
+- **arXiv** (shared cache, 12-02 to 12-03, 500 entries; nothing newer because it's Sunday): 181 keyword hits, about 12 on-topic. Already shipped by this or other shows: Dream-Folding-Bench, Making Scientific Decisions Explicit, Zo-1, HealthOpsBench, PsyCogSim, Knowledge–Action gap.
+  - **CHOSEN:** Yggdrasil, "Is an AI Agent a Medical Reader?": https://arxiv.org/abs/2612.04626
+  - Not picked: MedLean (2612.06157), CareHarness (2612.03330), WET-OP (2612.05836), Copanion (2612.04936), PharmkGPT (2612.05509), NLtoInsight (2612.04801), Neuro-symbolic knowledge-graph construction (2612.04731).
+- **PubMed** (entry date 12-01 to 12-06): 51 hits, 4 on-topic.
+  - AutoToxReporter (J Cheminform): full text is readable; held as a backup. https://doi.org/10.1186/s13321-026-01344-w
+  - Agentic AI for clinical-lab analytics (JALM): publisher site is blocked from this host. https://doi.org/10.1093/jalm/jfag192
+  - TRKG (Bioinformatics): publisher site is blocked from this host. https://doi.org/10.1093/bioinformatics/btag908
+  - Nature Medicine editorial "Is medicine ready for agentic AI?": no abstract.
+- **ChemRxiv** (web search): nothing in the window.
+- **News, ARPA-H, NIH, NSF, HHS** (web search): nothing new in the last 3 days.
+=== 2026-12-06T02:05:23-08:00 done  biomedical-agentic-ai (exit 0) ===
