@@ -4931,3 +4931,17 @@ Shortlist and picks:
 
 One note worth flagging: while working the Endpoints index I started on the CNS gene-therapy-trial-death follow-up (NEJM letter, Dec 2) — a genuinely on-thesis AAV-safety item for Aletira that yesterday's episode had already flagged as unread. My drafting of it was stopped by a safety classifier, so per standing practice I pivoted the topic rather than rewording, and it is logged in the funnel as examined-and-set-aside. It remains uncovered and someone may want to read it directly.
 === 2026-12-05T02:18:46-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-12-06T02:10:10-08:00 start blackbird-brief ===
+Both episodes written. SKIP_TTS=1, so no TTS, no R2 publish, no feed edit, no commit — stubs only, as required.
+
+**Episodes (Sunday = Radar + Watch):**
+
+- `2026-12-06-radar-tdp43-translation-motif.md` — Sourcing Radar, 2 picks, both read in full.
+  - **LEAD:** *Nature Neuroscience* (Dec 4), Pan P. Li (JHU SOM Psychiatry) co-corresponding — deleting TDP-43's 7-residue translation-binding motif from one endogenous copy produces full ALS/FTD pathology while nuclear splicing and autoregulation stay intact. The licensable object is the **model**, offered "on request" → a JHTV call before the line disseminates; the strategic read is that NuGate's nuclear-loss-of-function chain may not describe the initiating event.
+  - **PICK 2:** Bishai + Slusher (*Science Advances*, JHU Hub write-up Dec 2) — BCG cleared tau and removed the survival deficit across two PS19 cohorts via trained immunity. Candid call: BCG is generic and uninvestable; the signature is unclaimed, so watch-and-call, not a build.
+- `2026-12-06-portfolio-watch.md` — 3 items: tirabrutinib's first US approval in primary CNS lymphoma on n=47, **6.5 years after Japan**, via a US vehicle Ono bought (new rung on the asset screen: approved-elsewhere, unapproved-here); MIRA-55's cross-species metabolism package as the cheapest IND-enabling go/no-go on the non-opioid pain theme; and the 120th Congress agenda — the Biotech Investment National Security Act under COINS, plus AI-in-trials, which touches 1104health.
+
+**Notable gaps, recorded in the funnel:** all of `www.biorxiv.org` was Cloudflare-walled on every route today, so all 20 partner-institution preprints from the 7-day sweep (2,059 records) were ineligible under the full-text gate — including the Crone micro-ECoG paper, retested first and still blocked. The highest-relevance news item scanned, Endpoints' Dec 4 piece on new details in the Capsida brain-targeting AAV death, was paywalled with no confirmable primary; I dropped it rather than write off a headline and flagged it in the show notes as the top carry-forward thread for SELEXON/Aletira.
+
+Dedup ran twice with a known-shipped control (Vironexis), which was correctly dropped both times; the ledger now has 155 episodes. `memory/blackbird-portfolio.md` was edited in place: Crone deferral retest noted, the tirabrutinib rung added to the divested-asset screen, and two new entries for the Li lab and Bishai/Slusher leads.
+=== 2026-12-06T02:26:23-08:00 done  blackbird-brief (exit 0) ===
