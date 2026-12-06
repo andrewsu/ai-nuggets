@@ -6991,3 +6991,24 @@ That closes the loop on the source-level failure already logged: the wall was ho
 
 Nothing further to do: `SKIP_TTS=1`, so the script and the two stubs are in place and the orchestrator handles TTS, publish and commit.
 === 2026-12-05T03:07:57-08:00 done  receptor-and-reason (exit 0) ===
+=== 2026-12-06T02:40:12-08:00 start receptor-and-reason ===
+Episode written. `SKIP_TTS=1`, so stubs only — no TTS, no R2 publish, no feed edit, no commit.
+
+**Files written**
+- `podcasts/receptor-and-reason/scripts/2026-12-06-receptor-and-reason.md` — 3,293 spoken words (~17.5 min), 11 items
+- `…2026-12-06-receptor-and-reason.rss-item.xml` (with `__LENGTH__` / `__DURATION__`), `…commit-msg`
+- `state/shipped.jsonl` — 11 keys appended (190 episodes)
+
+**Through-line:** evidence that something was *engaged* vs evidence that something was *helped*.
+
+**Candidate funnel**
+- bioRxiv + medRxiv details API, per-day cursor loop 11-29..12-06: **2,167 records**; keyword score over v1 with DOI date ≥ 11-29 → **119**
+- Crossref, 36 journal ISSNs from-created-date 11-29: 304 works → **131** on title regex. *Neuropsychopharmacology* 0 for the 14th consecutive run
+- arXiv: shared cache 500-capped covering only 12-02 (205) + 12-03 (295); a live 400-result query returned **the same two days** — Sunday, so arXiv genuinely has nothing newer. 49 bio+agentic
+- **Source failure: `www.biorxiv.org` Cloudflare-walled the whole run** (5,321-byte interstitial to curl, 497-byte CAPTCHA page via jina, both DOI prefixes, retried mid-run). `www.medrxiv.org` 8/8 on the identical helper; Nature direct-URL via jina fine. Roster re-pointed to medRxiv/Nature/arXiv per the per-host rule — no skip. Also new: **r.jina.ai now 403s `doi.org`**; the `nature.com/articles/<id>` form works
+- Dedup: **300 → 274 fresh** (25 shipped, 0 title matches); control term correctly dropped. Final-roster re-filter 11 → 11 clean
+
+**Chosen (11):** levetiracetam × BOLD Hurst exponent in schizophrenia (lead, Vanderbilt) · pericyte ablation → barrier leak, anhedonia, raised E/I in female PFC (Nat Commun) · DAB-19 membrane-to-channel glutamate block (EPMC abstract, flagged in-script) · lifetime psychedelic use in OUD → broken blind · depression in T2D, 1.7 M adults · diagnosis-not-symptoms antidepressant prescribing · postpartum depression, LDSC vs MiXeR · EEG brain-age gap 17.96 y vs 5.26 y model error · PharmkGPT 95.6 % home / 54.0 % away · CareHarness · actigraphy RA, estimator-dependent (closer).
+
+Two near-misses worth flagging: I had drafted the Mol Psychiatry clozapine item and the prePGx RCT before noticing both were in the **dropped** dedup lines (shipped by this show on 12-01 and 12-03) — I'd built that part of the roster from the pre-filter Crossref list rather than `fresh.tsv`. The same sibling-script grep also caught `arxiv:2612.04626` (YGGDRASIL) being shipped by biomedical-agentic-ai this morning. All three replaced; memory updated.
+=== 2026-12-06T02:56:00-08:00 done  receptor-and-reason (exit 0) ===
