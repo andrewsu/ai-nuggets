@@ -5713,3 +5713,53 @@ Two older stubs, `2026-11-19-the-experience-of-being-wrong.{commit-msg,rss-item.
   - ❌ Latent Space, Ode with Anthropic ($1.5B AI services) — https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/
   - ❌ Cognitive Revolution, Zvi Mowshowitz on ASI preparedness (Dec 3)
 === 2026-12-05T02:37:14-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-12-06T02:30:11-08:00 start jinglin-ai-pulse ===
+I wrote today's Ollie's AI Pulse script for December 6, 2026, along with its two stub files. `SKIP_TTS=1` was set, so I didn't run TTS, publish to R2, edit `feed.xml` or commit. The batch orchestrator does those steps after the audio job.
+
+**Episode: "proof without the method"** (about 2,375 spoken words, roughly 13 minutes)
+- **Lead:** Anthropic and OpenAI's joint statement on December 5 says their unreleased models found weaknesses in the math behind internet cryptography, and they won't publish the method. Around it:
+  - John D. Cook on the rumor that elliptic-curve security drops from 128 to about 85 bits, with the move to P-384.
+  - The int08h timeline of who is already acting on it: Chrome, Let's Encrypt and OpenSSH.
+  - Daniel Bernstein's point that a P-256 break can be proven "in a tweet" without revealing the attack.
+  - Shafi Goldwasser in Fortune, and Zeynep Tufekci quoted through TechCrunch.
+- **Second topic:** Andon Labs' Make Me a Million-Bench. Three models ran 15 real businesses and none made a profit. The model that did almost nothing ranked first; Claude Fable 5.2 made 11 of the 12 sales; Gemini 4 Neon invented birth dates.
+- **Money Moves:** Hiverge raised $40M for agents that discover algorithms. Pangram raised $50M at a $250M valuation for AI-content detection.
+- **Deep Cut:** Latent Space with Ode (the Anthropic-backed AI services venture), from the publisher's transcript. They switched to agents only when an agent beat their own pipelines on their evals; "the model is the platform"; and a deal priced at 8 cents a document that the client turned down.
+- The script opens with a disclosure that Anthropic is involved in three of the stories and that Claude drafted it.
+
+**Files written**
+- `podcasts/jinglin-ai-pulse/scripts/2026-12-06-proof-without-the-method.md`
+- `podcasts/jinglin-ai-pulse/scripts/2026-12-06-proof-without-the-method.rss-item.xml` (parses as XML; `__LENGTH__` and `__DURATION__` left as placeholders)
+- `podcasts/jinglin-ai-pulse/scripts/2026-12-06-proof-without-the-method.commit-msg`
+
+There are also leftover 2026-11-19 stub files for this show (`the-experience-of-being-wrong`) from an earlier run. I didn't touch them.
+
+**Candidate funnel**
+- **X/Twitter:** I couldn't read timelines or search from this host. I used Hacker News, Mastodon and the news coverage instead. Searching for the labs' X post on the statement found nothing.
+- **Hacker News (Algolia, last 48 hours, over 150 points):** 62 stories scanned, about 20 related to AI. Shortlist:
+  - ✅ Joint statement from Anthropic and OpenAI on cryptography — https://www.anthropic.com/news/joint-statement-cryptography
+  - ✅ Supporting the lead: "Cryptography rumors are getting more specific" — https://www.johndcook.com/blog/2026/12/05/dlp-attack/ ; "Yes, P-256 is probably cooked" — https://www.int08h.com/post/how-cooked-are-your-keys/ ; the OpenSSH switch to P-384 — https://news.ycombinator.com/item?id=50772977
+  - ✅ Make Me a Million-Bench — https://andonlabs.com/evals/mmm-bench
+  - ❌ "Anthropic is not living up to its ideals" — https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya — posted November 19, outside the 48-hour window
+  - ❌ "My OpenAI Dot made a discovery without me asking" — https://echo.ls/dots-cwc/ — a product anecdote with little substance
+  - ❌ "The bitter lesson for agent memory" — https://hatchery.build/blog/the-bitter-lesson-for-agent-memory — narrower than the two topics I kept
+  - ❌ Mistral Vibe and MAI Transcribe 2.5 — generic product launches
+  - ❌ "Claude still falls for old jailbreak exploits" (IEEE Spectrum) — not opened
+- **Mastodon:** Bernstein's post read through the API ✅ — https://mastodon.cr.yp.to/@djb/117729704272825559
+- **Press:**
+  - TechCrunch on the joint statement ✅ (read in full)
+  - Axios: blocked by a JavaScript wall, not used
+  - New York Times Tufekci column: paywalled (771-byte response), so I quote her only as TechCrunch quoted her
+  - Goldwasser in Fortune ✅
+- **Funding (last 7 days):**
+  - ✅ Hiverge, $40M, December 3 — https://techfundingnews.com/hiverge-raises-40m-from-plural-and-nvidia-to-help-businesses-discover-better-algorithms-with-ai-agents/
+  - ✅ Pangram, $50M, December 5 — https://techfundingnews.com/pangrams-valuation-jumps-5x-to-250m-in-5-months-as-a16z-leads-50m-round/
+  - ❌ Cognition and Baseten: already covered December 4
+  - ❌ OpenAI's struggle to close a $20B round: OpenAI's finances were covered December 5
+  - ❌ Covenant's $500M round: defence tech, not AI
+- **Podcasts (last 14 days, publisher transcripts only):**
+  - ✅ Latent Space, "Inside Ode," December 4 — https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/
+  - ❌ Latent Space "Top 100 Papers of 2026" (December 6) and "Grok Bot" deep dive (December 4): not chosen. The 2026-11-20 episode already mentioned Grok Bot.
+  - ❌ WhynotTV: skipped; my notes say it has had no new episodes for months.
+- **Duplicate check:** I searched every show's scripts for Andon/MMM-Bench, Dot, Hiverge, Pangram, Ode, the joint statement, int08h, John D. Cook and Goldwasser. The only hits were Andon Labs' Pion platform, covered September 15; MMM-Bench itself is new. As a control, a term I know was used ("Khovanov", December 5) came back as expected.
+=== 2026-12-06T02:35:09-08:00 done  jinglin-ai-pulse (exit 0) ===
