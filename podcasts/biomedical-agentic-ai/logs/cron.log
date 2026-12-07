@@ -7151,3 +7151,31 @@ I read the full paper: 13k words, and nothing in it is marked as a placeholder.
 - **ChemRxiv** (web search): nothing in the window.
 - **News, ARPA-H, NIH, NSF, HHS** (web search): nothing new in the last 3 days.
 === 2026-12-06T02:05:23-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-12-07T02:00:12-08:00 start biomedical-agentic-ai ===
+Episode written and staged as stubs. `SKIP_TTS=1`, so no TTS, no R2 publish, no `feed.xml` edit, and no commit — the orchestrator picks those up.
+
+**Published:** `2026-12-07-guideline-to-tak-the-repair-fixed-the-schema-and-broke-the-rule` (954 spoken words, cap 1150)
+Script + `.rss-item.xml` + `.commit-msg` written to `podcasts/biomedical-agentic-ai/scripts/`. Paper URL verified (HTTP 200).
+
+**Pick:** "Acquiring Formal Temporal-Abstraction and Therapy-Planning Knowledge from Free-Text Clinical Guidelines Using LLMs" (arXiv 2612.06494, posted 12-03, Ben-Gurion University of the Negev). Full text read via Safari-UA curl + mutool (14.4k words, 0 placeholder). The take: models author intermediate descriptions, deterministic code builds and validates the XML — and recovery, formal validity and clinical meaning are scored on three separate denominators that move independently. A guarded repair pass drove structural correctness to 99.8% while turning an at-least-two eligibility rule into exactly-two, with no movement in the aggregate clinical score.
+
+**Candidate funnel**
+
+- **arXiv** (shared cache, 500 entries, 12-03..12-04): 145 keyword+biomedical hits. Shortlist: FrontierDrugBench 2612.06918 · Guideline-to-TAK 2612.06494 **[chosen]** · LoopLab 2612.06859 · MSA-Evolver 2612.06780 · Literature-BO 2612.06661 · Rashomon clinical-evidence appraisal 2612.06563 · Capable-but-Unreliable peer review 2612.07120.
+- **bioRxiv/medRxiv** — **degraded.** `api.biorxiv.org` reachable but ~1 min/page; the sweep covered only 12-03 (280 records) plus part of 12-04 in ~40 min, 18 keyword hits; the medRxiv worker never got its turn (serialized behind bioRxiv). More importantly, **full text is dead for the third run running**: `www.biorxiv.org` serves a 5,305-byte Cloudflare "Just a moment..." challenge to direct Safari-UA curl, r.jina.ai returns a 501-byte verification stub, and `fetch_preprint.py` falls through to abstract-only. bioRxiv was therefore discovery-only — nothing from it was eligible under the full-text gate. Sextant (`10.64898/2026.11.24.768798`) remains deferred, unshipped.
+- **PubMed** (5-day edat): 114 hits, ~22 on-keyword after dropping spurious matches. Nothing fresh beat the pick on a readable route (K-MAD is OUP-blocked; Omicsmind, Nat Med commentary untested).
+- **ChemRxiv / news / funder pages:** nothing on-target in window.
+
+One process note worth flagging: a safety classifier killed a turn mid-way while I was writing up FrontierDrugBench, which had been fully read and was otherwise the leading candidate. Per the standing rule I pivoted to a different subject rather than rewording, and recorded it as burned so a future run doesn't retry it. The run log in memory is updated with that, the Cloudflare status, and the runner-up list.
+
+The background bioRxiv/medRxiv sweep was **stopped at its time limit**, not completed. Correcting my funnel report above:
+
+- It covered 12-03 (280 records) and most of 12-04, yielding 29 keyword hits, and its last API call returned a 504 Gateway Timeout.
+- The medRxiv half **never ran at all** — I had chained both servers in a single shell, so medRxiv sat behind bioRxiv's slow pages and was killed before starting. That's a real recall gap for today: medRxiv got zero coverage.
+
+I'm not restarting it. bioRxiv/medRxiv full text has been behind the Cloudflare challenge for three runs straight, so nothing from either server was eligible under the full-text gate regardless of what the sweep surfaced — the episode was selected from the arXiv cache, which was healthy. Restarting would burn the remaining window for discovery-only results.
+
+The memory log now records the kill, the 504, the zero medRxiv coverage, and the fix for next time (launch the two servers as separate background workers with an explicit long timeout rather than chaining them).
+
+Today's episode is unaffected and remains staged: script, `.rss-item.xml`, and `.commit-msg` in `podcasts/biomedical-agentic-ai/scripts/`, awaiting the orchestrator's batch TTS, publish, and commit.
+=== 2026-12-07T02:12:03-08:00 done  biomedical-agentic-ai (exit 0) ===
