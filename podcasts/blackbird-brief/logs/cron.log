@@ -4945,3 +4945,32 @@ Both episodes written. SKIP_TTS=1, so no TTS, no R2 publish, no feed edit, no co
 
 Dedup ran twice with a known-shipped control (Vironexis), which was correctly dropped both times; the ledger now has 155 episodes. `memory/blackbird-portfolio.md` was edited in place: Crone deferral retest noted, the tirabrutinib rung added to the divested-asset screen, and two new entries for the Li lab and Bishai/Slusher leads.
 === 2026-12-06T02:26:23-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-12-07T02:10:12-08:00 start blackbird-brief ===
+I wrote today's Portfolio Watch script, but no audio was made and nothing was published or committed. `SKIP_TTS=1` was set for this run, so the batch orchestrator does TTS, publishing and the commit afterwards. Today is Monday, so there is no Sourcing Radar episode.
+
+**Episode:** `podcasts/blackbird-brief/scripts/2026-12-07-portfolio-watch.md`, about 1,365 spoken words (roughly 8–9 minutes). The RSS-item and commit-message stubs are next to it.
+
+**What it covers** (I read each source press release in full):
+1. **Lead, for Winnow:** the FDA approved Roche's Gazyva for lupus on Dec 4. Its pivotal trial won 76.7% vs 53.5% on placebo, even though that placebo response was higher than the ones that sank Zenas, one of the two Sotyktu trials and litifilimab. The episode corrects our earlier rule: a high placebo response is a problem for drugs that only modulate the immune system, and the real bar is effect size. It also says "refractory lupus" in the US will soon mean patients who already failed this kind of B-cell-depleting drug.
+2. **For NuGate:** Stoke and Biogen's zorevunersen, a spinal-injected antisense drug, now has more than five years of data. Protein in the spinal fluid rose in about 94% of long-term patients, with no hydrocephalus. The pivotal dose was chosen from long-term functional data, and the cognition claim is built into the Phase 3.
+3. **For Clasp and the oncology surface-target theme:** Avenzo's Nectin-4/TROP2 bispecific ADC, licensed from a Chinese company, reported first human data. Three of its four dose-limiting toxicities were mouth sores (stomatitis). The structure point is that the licensor's China data may not predict the US study, and the company's own release says so.
+
+**Other files changed:**
+- **Dedup ledger:** 3 keys appended to `state/shipped.jsonl` (156 episodes now). The check ran 4 candidates and kept 3; the deliberate test item (Vironexis, shipped Dec 5) was correctly dropped.
+- **Portfolio reference:** I edited the Winnow, NuGate and Clasp entries in `memory/blackbird-portfolio.md` in place and bumped their dates.
+
+**Candidate funnel:**
+- **Sources that worked:**
+  - Endpoints index: about 25 headlines, but nothing newer than the Sunday weekly recap.
+  - BioSpace press releases: about 35 items.
+  - BioBuzz: about 15 items, with no Blackbird-relevant Maryland news.
+- **Sources that failed:**
+  - Fierce Biotech was blocked (659 bytes).
+  - BioPharma Dive returned 259 bytes.
+  - The BioSpace latest-news page came back with no article links.
+  - Web searches on ASH autoimmune data, schizophrenia, hearing gene therapy and Capsida found nothing dated in the window.
+- **Chosen:** the Gazyva approval (lead), zorevunersen at AES, and Avenzo's AVZO-103.
+- **Dropped as already covered:** litifilimab, tirabrutinib, MIRA-55, the Auchincloss bills, FDA mRNA vaccine oversight, Arrowhead, Pioneering Medicines.
+- **Dropped as off-thesis:** radiprodil, azetukalner, BMB-101, Insilico's APJ candidate, Alvotech's biosimilar, Tagrisso survival data, JeYou's raise, Cytaclar, WCG/ICON.
+- **Carried forward:** the Capsida CAP-002 gene-therapy death. There is still no primary source to report it from.
+=== 2026-12-07T02:16:24-08:00 done  blackbird-brief (exit 0) ===
