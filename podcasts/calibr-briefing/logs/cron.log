@@ -7560,3 +7560,47 @@ Shortlist:
 
 I added today's source-access notes to the biotech news memory file.
 === 2026-12-06T02:30:16-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-12-07T02:20:13-08:00 start calibr-briefing ===
+I wrote both episodes for today (Monday, 2026-12-07) as stub files only. `SKIP_TTS=1` was set, so I didn't generate audio, publish, edit `feed.xml` or commit; the overnight batch job (`publish_pending.py`) does those.
+
+**Files written** (in `podcasts/calibr-briefing/scripts/`):
+- **Headlines:** `2026-12-07-pharma-headlines.txt`, about 930 words or roughly 5 minutes, plus its `.rss-item.xml` and `.commit-msg`.
+- **Spotlight:** `2026-12-07-treasury-coins-china-biotech-rule-spotlight.txt`, about 1,600 words or roughly 8 minutes, so at the top of the 5–8 minute target. It has the same two stub files. Both RSS items parse as valid XML.
+
+**Spotlight choice:** Public comments close today on the Treasury rule that would make biotech a prohibited sector for US investment in China. The rule only got one headline on 10-27, and it bears directly on a venture investor like Foresite. I read the full text of the sources the episode rests on:
+- the Reuters feature from Dec 3 (via a full-text copy on wkzo.com)
+- the DLA Piper, Skadden and Loeb law-firm summaries of the proposed rule
+- RA Capital's comment letter and FDD's opposing comment
+- Axios on the new small-biotech group, Cures for America
+
+**Candidate funnel**
+- **News feeds** (since Saturday 18:00 UTC):
+  - BioSpace: 4 new, all features.
+  - Endpoints: 0 new; newest item was Saturday.
+  - STAT: 7 new, mostly opinion pieces or paywalled.
+  - Clinical Trials Arena: 1 new (zongertinib).
+  - Pharmaphorum: 2 new (Lilly in China).
+  - BioPharma Dive: 2 new, both sponsored.
+  - Mugglehead: nothing new on-topic.
+  - GEN: 0 new.
+  - Fierce Biotech and Fierce Pharma: feeds returned 0 items (still broken).
+- **Google News searches** (about 30 queries) found more:
+  - Zydus–Richter, Insilico–Hansa, the FDA's mRNA review and the Reuters China story.
+  - Two old stories wearing new dates, both dropped: ImmunityBio's Anktiva label (really Oct 14) and the FDA panel vote on peptides (really July).
+- **Shortlist:**
+  - ✅ Spotlight + headline 1: Treasury's China biotech rule, comments due today — https://www.dlapiper.com/en/insights/publications/2026/11/treasury-proposed-rule-would-bring-biotechnology-under-the-coins-act and https://wkzo.com/2026/12/03/proposed-us-curbs-force-rethink-of-china-biotech-deals/
+  - ✅ Boehringer's zongertinib first-line lung cancer data at ESMO Asia — https://www.clinicaltrialsarena.com/news/boehringer-phase-ib-results-zongertinib/
+  - ✅ Zydus buys Richter's Nplate biosimilar — https://www.biospectrumindia.com/news/103/28940/zydus-to-acquire-global-rights-to-richters-romiplostim-biosimilar.html
+  - ✅ Insilico–Hansa AI enzyme collaboration (AI item) — https://www.biopharminternational.com/view/insilico-medicine-and-hansa-biopharma-partner-to-design-novel-therapeutic-enzymes-with-generative-ai
+  - ✅ FDA's biologics center reopens mRNA quality standards — https://americapharmatoday.com/news/fda-cber-reviews-mrna-quality-standards
+  - ✅ Lilly launches orforglipron in China — https://pharmaphorum.com/news/lilly-launches-orforglipron-china-weight-loss
+  - ✗ Xenon's azetukalner data at the epilepsy meeting (AES): couldn't read the results release.
+  - ✗ Agenus BOT+BAL at ESMO Asia: the article body wasn't readable.
+  - ✗ Avenzo VBC103: no primary data, only German and Hebrew secondary reports.
+  - ✗ NEJM letter on the Capsida gene-therapy death: blocked by a bot wall.
+  - ✗ BioSpace in vivo gene-editing piece: a feature, not news.
+  - ✗ Genmab's Monday share drop in Copenhagen: couldn't verify.
+- **Foresite portfolio:** searched Alumis, Septerna, Rapport, insitro, Denali and Mirum; I found no company news, only insider-sale filings and analyst-rating changes.
+
+I added today's source-access notes to the news-sources memory file. Separately, there are leftover 11-19 `.commit-msg` and `.rss-item.xml` stubs for calibr-briefing still untracked in the repo. I left them alone.
+=== 2026-12-07T02:28:53-08:00 done  calibr-briefing (exit 0) ===
