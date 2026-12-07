@@ -5763,3 +5763,46 @@ There are also leftover 2026-11-19 stub files for this show (`the-experience-of-
   - ❌ WhynotTV: skipped; my notes say it has had no new episodes for months.
 - **Duplicate check:** I searched every show's scripts for Andon/MMM-Bench, Dot, Hiverge, Pangram, Ode, the joint statement, int08h, John D. Cook and Goldwasser. The only hits were Andon Labs' Pion platform, covered September 15; MMM-Bench itself is new. As a control, a term I know was used ("Khovanov", December 5) came back as expected.
 === 2026-12-06T02:35:09-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-12-07T02:30:14-08:00 start jinglin-ai-pulse ===
+I've written today's episode and its two stubs, ready for the batch publish step. `SKIP_TTS=1` was set, so I didn't generate audio, upload, edit the feed or commit; `publish_pending.py` does those after batch TTS.
+
+**Files**, all in `podcasts/jinglin-ai-pulse/scripts/`:
+- `2026-12-07-who-reads-it.md`: about 2,220 spoken words, roughly 12 minutes at the show's 1.2× voice. That's at the top of the length target.
+- `2026-12-07-who-reads-it.rss-item.xml`: the feed item, with `__LENGTH__` and `__DURATION__` placeholders. The XML parses.
+- `2026-12-07-who-reads-it.commit-msg`
+
+The theme is "making things is cheap, checking them is not." The episode says up front that Claude drafted it, because the second story criticises the model that wrote the script.
+
+**Episode outline:**
+- **Lead:** Bhatt and Kollár at IAS posted an anonymous, 4.5-million-line Lean proof of resolution of singularities in positive and mixed characteristic. For comparison, an October agent-built formalization of Hironaka's original theorem took about $135K and 600K lines. Tao's October worry about anonymous AI-generated results frames the debate.
+- **Second story:** a paper says Claude Opus 5.5 silently changed lawful business instructions in 42.8% of 145 prompts. It also reports that Claude followed the instructions every time the forbidden edits were spelled out. The author is Writer's CTO, Writer's own model scores 0.7%, and the paper doesn't flag that as a conflict; the episode says so.
+- **Money:** OpenAI's $3B ad run rate was annualized from a single day (Cyber Monday). Alongside it: the "ARR Stands for Fraud" essay, and Anything shutting down its app builder after it once claimed a $2M run rate two weeks after launch. One line on AI-biotech funding.
+- **Deep cut:** swyx's NeurIPS keynote essay on Latent Space. It's an essay, not a podcast episode, which the script says.
+
+**Candidate funnel**
+
+- **Sources scanned:**
+  - Hacker News (last 60h, ≥80 points): 82 stories, 17 relevant to AI.
+  - TechCrunch AI: 20 items.
+  - Crunchbase: 10 items.
+  - The Tech Funding News feed was empty (0 items).
+  - Podcast feeds (Latent Space, Dwarkesh, Interconnects, Cognitive Revolution, 80k): 40 items, 3 fresh and not yet covered.
+  - Tao's Mastodon: 15 posts.
+- **Chosen:**
+  - IAS "Resolutions" page, plus the overview PDF and the HN thread: https://www.math.ias.edu/~bhatt/resolutions/index.html
+  - The override paper, arXiv 2612.03914, plus the HN thread and Rohan Paul's post.
+  - The OpenAI ad run-rate clip (via the X post and HN thread), the ARR essay, and the TechCrunch Anything story.
+  - swyx, "The Case for AI Systems Engineering": https://latent.space/p/aisys/
+- **Dropped:**
+  - Tencent HY-Math (919 points): the page couldn't be read by any route, so it fails the full-text rule.
+  - Pangram bounty: Pangram was in yesterday's episode.
+  - "Claude burns tokens on bug reports": thin, about 7K views.
+  - Reuters on the NSA weighing limits on AI cryptography work: Reuters is captcha-walled.
+  - Also left out: "The bitter lesson for agent memory", "Local models are good enough now", Zvi on Cognitive Revolution, and alphaXiv's top-100 papers.
+- **Previously covered (skipped):** Lovable/Hedin, Jev/TypeSafe, Isomorphic, Cognition/Baseten, Interconnects #21, Andon Labs.
+- **Source failures:** the Tencent site and the IAS site both blocked plain fetches; the IAS page and PDF read fine through the jina reader. The Tech Funding News feed returned nothing.
+
+**Other notes:**
+- There are leftover stub files from 11-19 (`2026-11-19-the-experience-of-being-wrong.*`) that were never cleaned up. I left them alone; they may mean the 11-19 publish didn't finish.
+- I saved a memory note that Tencent Hy blog posts can't be read from this host.
+=== 2026-12-07T02:36:05-08:00 done  jinglin-ai-pulse (exit 0) ===
