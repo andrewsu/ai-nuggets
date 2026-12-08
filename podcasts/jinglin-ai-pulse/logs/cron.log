@@ -5806,3 +5806,40 @@ The theme is "making things is cheap, checking them is not." The episode says up
 - There are leftover stub files from 11-19 (`2026-11-19-the-experience-of-being-wrong.*`) that were never cleaned up. I left them alone; they may mean the 11-19 publish didn't finish.
 - I saved a memory note that Tencent Hy blog posts can't be read from this host.
 === 2026-12-07T02:36:05-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-12-08T02:34:56-08:00 start jinglin-ai-pulse ===
+I wrote today's episode script and its two stub files. `SKIP_TTS=1` was set, so I did not run TTS, publish to R2, edit `feed.xml` or commit. The batch orchestrator does those steps.
+
+**Episode:** `podcasts/jinglin-ai-pulse/scripts/2026-12-08-the-right-definition.md` (about 2,100 spoken words), plus the `.rss-item.xml` and `.commit-msg` stubs next to it. The RSS stub has `__LENGTH__` and `__DURATION__` placeholders and passes an XML parse check.
+
+The script opens by saying Claude drafted it. That matters today because the lead is a claim made with Claude by an Anthropic employee, and the second story is about Anthropic's CEO. I replaced every he/his/him with names or neutral wording.
+
+**Candidate funnel**
+- **Hacker News (Algolia API, last 50h, 60+ points):** 83 stories scanned, about 20 on-topic.
+- **X (via fxtwitter):** 10 posts read; all were reached through links from HN or AINews.
+- **Latent Space feed / AINews 12/6–12/7:** 9 items scanned, 3 used.
+- **Mathstodon (Tao):** checked; no post since Dec 3.
+- **Funding search:** 4 fresh rounds found. Read in full: DatologyAI and the SpaceX–Tesla news (both SiliconANGLE). Viktor's round was skipped.
+- **Podcasts:** The a16z Altman–Horowitz episode (Dec 6) has no transcript from a16z itself — the guessed a16z.com episode URLs 404 and the Substack archive calls failed. So Horowitz is paraphrased from an excerpt posted on X, with no quotation marks. The Latent Space Multiply Labs episode has the publisher's own transcript file, which I read in full; it is the Deep Cut.
+- **Source failures:**
+  - The Reuters NSA item is behind a captcha and wasn't attempted.
+  - The Tencent HY-math blog can't be read from this host, so I dropped it.
+
+**Shortlist**
+- ✅ Lead: Alpöge on X claiming abc, Vojta and more, "heavily heavily using Claude" — https://x.com/__alpoge__/status/2130080183470411888 (HN 50802204). I read the statement files; no proofs have been released yet.
+- ✅ Context for the lead: Binder, "Quantifying the mathocalypse" — https://defensesindepth.bio/quantifying-the-mathocalypse/
+- ✅ Context for the lead: Serfaty's expert commentaries on AI proofs — https://serfatysylvia.github.io/AI-proofs-commentary/index.html
+- ✅ Second story: Amodei's reply to Charlie Bullock — https://x.com/DarioAmodei/status/2129813875638100084 — with Massie's response — https://x.com/RepThomasMassie/status/2129941016354709886
+- ✅ Money: DatologyAI raises $100M at a $1B valuation — https://siliconangle.com/2026/12/07/datologyai-raises-100m-at-1b-valuation-to-help-enterprises-train-their-own-ai-models/
+- ✅ Money: SpaceX and Tesla end merger talks — https://siliconangle.com/2026/12/07/spacex-tesla-end-merger-talks-after-price-disagreements/
+- ✅ Deep Cut: Latent Space × Multiply Labs (Fred Parietti) — https://latent.space/p/multiply/
+- Paraphrase only: a16z, "Sam Altman on the singularity" — https://x.com/a16z/status/2129657179875717294
+- Not used:
+  - "LLM UI smells" (HN 50783703)
+  - "Local models are good enough now" (HN 50783316)
+  - Tencent HY-math (HN 50784883; can't be read from here)
+  - Vitalik, "What AI math is like" (HN 50792109)
+  - Bessis, "Beyond the Theorem Economy" (HN 50802424)
+  - Cohere Transcribe 2 (HN 50799662)
+  - P-256 obituary and NSA crypto limits (crypto was covered on 12-01 through 12-06)
+  - Viktor $100M Series B
+=== 2026-12-08T02:40:30-08:00 done  jinglin-ai-pulse (exit 0) ===
