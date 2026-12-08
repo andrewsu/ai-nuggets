@@ -7179,3 +7179,43 @@ The memory log now records the kill, the 504, the zero medRxiv coverage, and the
 
 Today's episode is unaffected and remains staged: script, `.rss-item.xml`, and `.commit-msg` in `podcasts/biomedical-agentic-ai/scripts/`, awaiting the orchestrator's batch TTS, publish, and commit.
 === 2026-12-07T02:12:03-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-12-08T02:04:55-08:00 start biomedical-agentic-ai ===
+I've written today's episode on BiomedEureka. Because `SKIP_TTS=1` was set, I only wrote the script and the two stub files; no audio was generated, nothing was published to R2, `feed.xml` is unchanged and nothing was committed. The orchestrator does those steps after batch TTS.
+
+**Episode:** "BiomedEureka — an LLM trained against patient survival, where the reward is a p-value" (arXiv 2612.10515, posted 12-07, from Microsoft Research, Stanford and Providence).
+- **Script:** `podcasts/biomedical-agentic-ai/scripts/2026-12-08-biomedeureka-the-reward-is-a-p-value.md`, about 957 spoken words (cap is 1,150).
+- **Stubs:** the matching `.rss-item.xml` and `.commit-msg`. The RSS item parses as valid XML and the arXiv link returns 200.
+- **Reading and checks:** I read the full 19k-word PDF. No other show has covered this paper; my check for repeats did flag yesterday's episode, as it should, so the check itself is working. A web search found no earlier write-up of it.
+- **The take:** turning a hospital's survival data into a training environment for an AI model is the real contribution. But a model rewarded for p < 0.05 is also good at finding that dataset's false positives. Its 2× advantage over GPT is scored on the same patients that trained it. On new cohorts with separate test patients it found 8 hits from 531 hypotheses, and the paper never shows how often the agent "finds" something when the survival data is shuffled. 10 of 33 hits replicated in an external dataset (MSK-CHORD), well above the roughly 1 you'd expect by chance.
+
+**Source problems this run:**
+- **bioRxiv:** full text is still behind Cloudflare, the 4th run in a row, so it was usable for discovery only. The Sextant crystallography paper is still unreadable; it stops being eligible around 12-17.
+- **arXiv:** the shared daily cache file was missing and the live API returned a rate-limit error on the first call. The arXiv website's listing pages worked instead.
+- **medRxiv:** full-text PDFs download fine despite the bioRxiv wall.
+- **My own bug:** the first preprint sweep corrupted 23 pages because zsh's `echo` rewrites backslashes in the JSON. I refetched them straight to files and the second pass was complete.
+
+**What was considered**
+- bioRxiv, 12-05 to 12-08: 400 new records, 30 keyword hits, none readable.
+  - Epistemic knowledge graph (AstraZeneca) — https://www.biorxiv.org/content/10.64898/2026.12.02.770764v1
+  - scAI Scientist (MIT) — https://www.biorxiv.org/content/10.64898/2026.12.03.770868v1
+  - Phthalate–disease knowledge graph — https://www.biorxiv.org/content/10.64898/2026.12.03.771099v1
+  - Sextant (deferred from earlier) — https://www.biorxiv.org/content/10.64898/2026.11.24.768798v1
+- medRxiv: included in the 400 records above; full text readable.
+  - Age-Friendly 4Ms ontology built by agents (Missouri) — https://www.medrxiv.org/content/10.64898/2026.12.04.26369704v1
+  - LLMs detecting pathology-report errors (Pitt) — https://www.medrxiv.org/content/10.64898/2026.12.04.26369682v1
+- arXiv, 12-07 and 12-08 listings: 247 matched a broad keyword filter, about 15 were on target, and I opened 10 abstracts and 2 full PDFs.
+  - **CHOSEN:** BiomedEureka — https://arxiv.org/abs/2612.10515
+  - AISLE, AI scientists running real automated-lab experiments (read in full, but general science rather than biomedical) — https://arxiv.org/abs/2612.09490
+  - BioWSP, LLM agents writing model weights for biomedical tasks (the idea was already covered three times on other shows) — https://arxiv.org/abs/2612.10537
+  - VerbaOnto, agent ontologies tied to verbatim quotes — https://arxiv.org/abs/2612.09365
+  - Executable Ontology — https://arxiv.org/abs/2612.10909
+- PubMed, last 5 days: 125 results, about 22 on topic.
+  - Omicsmind (PMID 43140847)
+  - K-MAD (PMID 43131130; publisher blocks automated access)
+  - Nat Med, "Is medicine ready for agentic AI?" (PMID 43132960)
+  - Agentic AI for clinical lab analytics (PMID 43133822)
+  - The IGVF knowledge graph turned up too, but this show already covered it on 11-25.
+- ChemRxiv, news and funder press pages: not swept this run.
+
+I added today's notes and runners-up to the show's deferral memory, and recorded the zsh `echo` pitfall in the memory note about the shell.
+=== 2026-12-08T02:13:36-08:00 done  biomedical-agentic-ai (exit 0) ===
