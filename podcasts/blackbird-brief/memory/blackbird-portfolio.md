@@ -3882,7 +3882,7 @@ _Last update: 2026-12-07_
   https://www.biospace.com/press-releases/cue-biopharma-announces-positive-topline-results-from-cue-221-phase-2-study-in-chronic-spontaneous-urticaria
 - **BOTH POLES OF OUR COMPETITIVE SPACE GOT CAPITALISED IN ONE WEEK — $158M INTO TREG MODULATION IN THREE DAYS, AND NEITHER BUYER IS A
   T-CELL ENGAGER (added 2026-09-19 Portfolio Watch LEAD; RegCell closed 2026-09-15, Georgiamune surfaced 2026-09-17).**
-  **GEORGIAMUNE (~$93M Series B; full entry in §2)** puts an **ORAL CAPSULE** — **GIM-407**, a selective **Treg ACTIVATOR** in Phase 1
+  **GEORGIAMUNE ($95M Series B, closed 2026-12-07; full entry in §2)** puts an **ORAL CAPSULE** — **GIM-407**, a selective **Treg ACTIVATOR** in Phase 1
   healthy volunteers for **IBD, SLE and type 1 diabetes** — behind the *selectivity* claim.
   **REGCELL (Emeryville CA): $66M total — $44M Series A led by Playground Global** (Global Brain, Mitsui Chemicals, LG Technology
   Ventures, Alumni Ventures, Medical Incubator Japan) **plus a second non-dilutive AMED grant of ¥3.4B (~$22M)**. Co-founder **Nobel
@@ -5004,7 +5004,8 @@ _Last update: 2026-12-07_
   Source: https://www.biospace.com/drug-development/revmeds-newly-approved-rasonque-could-hold-up-in-non-small-cell-lung-cancer
 
 ### Georgiamune — Gaithersburg MD, Blackbird BioVentures position, the INTERGALACTIC-CENTER THESIS WITH THIRD-PARTY CAPITAL BEHIND IT ✅
-_Last update: 2026-10-23_
+_Last update: 2026-12-08_
+- **SERIES B CLOSED: $95M (incl. note conversion), CO-LED BY J&J INNOVATION – JJDC + MUBADALA CAPITAL (announced 2026-12-07; release read in full).** Participants: General Catalyst, Parker Institute, Catalio, **Blackbird BioVentures**, Alexandria Venture Investments, Prevail VC. Mubadala (Ayman AlAbdallah) in since Series A. **Pipeline as of close: GIM-407 (oral Treg-function enhancer, autoimmune) COMPLETED PHASE 1, advancing to Phase 2** (was healthy-volunteer Ph1 in Sept); GIM-531 (oral, oncology) Phase 2 mono + combo; GIM-122 (dual-function mAb vs checkpoint resistance) Phase 2 basket. **⇒ (Eddie Cherok) strategic CVC co-lead completes the 'partner the preclinical bench, keep the clinic, raise with a strategic' template.** **⇒ (Jon Robbins + Virginia Burger) the oral-selectivity pole of the Winnow squeeze is now funded into Phase 2.** **⇒ (Matt Tremblay + Emily Wilkinson) confirm BioVentures information rights after the note conversion.** Source: https://www.biospace.com/press-releases/georgiamune-announces-95-million-series-b-financing-to-advance-first-in-class-immunotherapies
 - **PARTNERED ITS *PRECLINICAL* BENCH AND KEPT THE WHOLE CLINIC — A THIRD PARTY HAS NOW PRICED THE DISCOVERY ENGINE RATHER THAN AN ASSET (2026-10-22).**
   **Exclusive worldwide license + collaboration with Stemline Therapeutics (wholly-owned Menarini Group subsidiary) for GIM-621** — a
   **preclinical-stage, first-in-class ORAL SMALL-MOLECULE immunotherapy** with potential across multiple solid tumours. **Terms: $45M in upfront

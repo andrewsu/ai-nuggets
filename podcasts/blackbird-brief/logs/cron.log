@@ -4974,3 +4974,35 @@ I wrote today's Portfolio Watch script, but no audio was made and nothing was pu
 - **Dropped as off-thesis:** radiprodil, azetukalner, BMB-101, Insilico's APJ candidate, Alvotech's biosimilar, Tagrisso survival data, JeYou's raise, Cytaclar, WCG/ICON.
 - **Carried forward:** the Capsida CAP-002 gene-therapy death. There is still no primary source to report it from.
 === 2026-12-07T02:16:24-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-12-08T02:14:55-08:00 start blackbird-brief ===
+Today's Blackbird Brief is a Portfolio Watch (Tuesday, so no Sourcing Radar). The script is written and staged as stubs for the batch job. Because `SKIP_TTS=1` was set, I did not generate audio, publish to R2, edit `feed.xml` or commit; `publish_pending.py` does those after batch TTS.
+
+**Files written:**
+- `podcasts/blackbird-brief/scripts/2026-12-08-portfolio-watch.md`: about 1,540 spoken words, roughly 7 minutes.
+- `2026-12-08-portfolio-watch.rss-item.xml`, with `__LENGTH__` and `__DURATION__` placeholders. The XML parses.
+- `2026-12-08-portfolio-watch.commit-msg`.
+- `state/shipped.jsonl`: the 3 picks were appended through `shipped_keys.py`.
+- `memory/blackbird-portfolio.md`: I edited the Georgiamune entry in place to record the closed Series B and bumped its date.
+
+**Episode content** (I read the primary release in full for every item):
+1. **Lead: Georgiamune, a Blackbird BioVentures position, closed a $95M Series B on Dec 7.** Johnson & Johnson's venture arm (JJDC) and Mubadala co-led, and Blackbird BioVentures is named in the syndicate. Its oral drug that boosts regulatory T cells, GIM-407, has finished Phase 1 and is heading to Phase 2. That matters for Winnow, which competes in the same autoimmune space.
+2. **Denali's enzyme for Sanfilippo syndrome type A**, built to cross the blood-brain barrier. In 20 children it cut the disease marker in spinal fluid by more than 90%, and Denali plans an accelerated-approval filing in 2027. It will compete with Ultragenyx's approved one-time gene therapy, Fayuvi. The lessons are for Aletira's competitive positioning and for which spinal-fluid marker NuGate should aim to make its surrogate.
+3. **AbbVie and Genmab delayed the first-line lymphoma filing for Epkinly** after the FDA asked for an independent re-read of the trial's progression data. It's the second time in a week the FDA has stalled a strong result over how the endpoint was measured, after Candel on Dec 2. The takeaway is for Clasp and for how all our programs set up their trials.
+
+**Candidate funnel:**
+- **Sources:**
+  - BioSpace press releases and news (about 65 items) via direct curl.
+  - Endpoints (about 80 headlines; articles paywalled) and BioPharma Dive (about 30 headlines) via r.jina.ai.
+  - STAT homepage (about 25 headlines).
+  - Fierce Biotech returned a block page and I did not retry it.
+  - Web searches on ASH 2026, ALS, schizophrenia and hearing gene therapy found nothing dated in the window.
+- **Dedup:** the first pass kept 8 of 10 candidates and the final roster kept 3 of 4. Both control items (Avenzo, Gazyva) were correctly dropped as already shipped.
+- **Read but not picked:**
+  - Mabwell's Nectin-4 ADC Phase 3 wins: no numbers released, and the class was covered yesterday.
+  - Taiho buying Nuntius's mRNA delivery technology.
+  - Light-Hope × Mayo liver-cancer test.
+  - Ultragenyx CEO retirement.
+- **Carried forward:** the Capsida gene-therapy death story is still paywalled with no primary source, so it stays on the retest list.
+
+There are also leftover `2026-11-19-portfolio-watch.commit-msg` and `.rss-item.xml` stubs in this show's `scripts/` folder from an earlier run. I left them alone; you may want to check whether that episode ever published.
+=== 2026-12-08T02:21:28-08:00 done  blackbird-brief (exit 0) ===
