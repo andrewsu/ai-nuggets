@@ -7046,3 +7046,22 @@ Shortlist chosen (all 11 shipped), in running order:
 
 Deferred with full text on disk, cut for length: NeuroLS lifespan multimodal MRI foundation model (strong, worth picking up), plasma pTau217 in de novo PD, FDA-approved AD prescribing 2015–2025, schizophrenia TF/TM polygenic panels, two LLM virtual-patient items. Seven dedup-clean bioRxiv items remain unfetchable behind the wall and are logged for retry.
 === 2026-12-07T03:05:48-08:00 done  receptor-and-reason (exit 0) ===
+=== 2026-12-08T02:44:57-08:00 start receptor-and-reason ===
+Episode written. `SKIP_TTS=1` was set, so I wrote the script plus the two stubs and stopped — no TTS, no R2 publish, no feed edit, no commit. The orchestrator will do those after batch TTS.
+
+**Script:** `podcasts/receptor-and-reason/scripts/2026-12-08-receptor-and-reason.md` — 3,292 spoken words, 11 items, ~18 min. Through-line: the boundary you draw around a target, an endpoint or a data window does more work than the intervention. Ledger appended (192 episodes).
+
+**Candidate funnel**
+
+Sources scanned:
+- bioRxiv + medRxiv details API, per-day cursor loop 12-01..12-08: 923 v1 records in window → 89 after keyword scoring. **bioRxiv full text walled for the fourth consecutive run** (5,303-byte Cloudflare interstitial on curl, 497-byte CAPTCHA page via jina); medRxiv went 8/8 on curl + mutool.
+- arXiv: **`export.arxiv.org/api` returned a bare HTML 503 and the shared `/tmp` cache was missing entirely.** Fell back to `arxiv.org/list/<cat>/recent?show=2000` — cs.AI 1,654 + cs.LG 1,594 + cs.CL 658 + cs.MA 80 + q-bio 124 ids over 5 announcement days → 207 biomedical titles.
+- Crossref, 36 journal ISSNs from 12-01: 213 relevant articles. *Neuropsychopharmacology* returned 0 for the 16th consecutive run.
+- Publisher full text: EPMC `resultType=core` carried Sci Transl Med, JAMA Netw Open and ACS Chem Neuro; Biol Psychiatry, Neuropharmacology and Springer's Psychopharmacology are not in EPMC.
+
+Dedup: 510 candidates → 470 fresh (37 shipped, 2 title matches, 1 repeat); control term correctly dropped. Both title matches were the second-DOI trap (a Nat Commun GPCR-lipid paper = a June bioRxiv post; a Sage nicotine paper = an August one). Final roster re-gated 12 → 11 clean, and a grep across all shows found no overlap with today's sibling episodes.
+
+Chosen (all 11 shipped): LIFU at the SCAN-defined centromedian vs the atlas-defined VPL for chronic pain (lead) · sodium channel blockers and dementia hazard in late-onset unexplained epilepsy · home tDCS in pediatric ADHD · low-back-pain sensitization × resting-state connectivity · MDMA corticolimbic oscillations and directional flow · plasma pTau217 in de novo Parkinson's · Alzheimer's prescribing trends 2015–2025 · simulated OS audio updates faking decline in speech biomarkers · EEG brain-age age-accuracy/discrimination dissociation · GPCRproc transition-state prediction · pre-confirmation pharmacovigilance evaluation (closer).
+
+Three items (Sci Transl Med, JAMA Netw Open, ACS Chem Neuro) were self-contained structured abstracts rather than full text; that's flagged in-script for the first, per the show's convention. Deferrals and retrieval state are recorded in the rolling memory note.
+=== 2026-12-08T03:02:44-08:00 done  receptor-and-reason (exit 0) ===
