@@ -7604,3 +7604,44 @@ I wrote both episodes for today (Monday, 2026-12-07) as stub files only. `SKIP_T
 
 I added today's source-access notes to the news-sources memory file. Separately, there are leftover 11-19 `.commit-msg` and `.rss-item.xml` stubs for calibr-briefing still untracked in the repo. I left them alone.
 === 2026-12-07T02:28:53-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-12-08T02:24:56-08:00 start calibr-briefing ===
+Both of today's episodes are written. `SKIP_TTS=1` was set, so I made no audio, didn't touch the feed and didn't commit. Each script has its `.rss-item.xml` and `.commit-msg` stub next to it, and both RSS items parse as valid XML. The batch orchestrator will do the TTS, publishing and commit.
+
+- **Headlines** (`podcasts/calibr-briefing/scripts/2026-12-08-pharma-headlines.txt`, about 1,100 words):
+  1. Lilly's retatrutide beats Zepbound head-to-head in TRIUMPH-5, plus Lilly's Innovation Day.
+  2. Foresite portfolio item: Denali's zafinofusp alfa in Sanfilippo syndrome type A, with an accelerated-approval filing planned for 2027. Foresite's own site lists Denali in its portfolio.
+  3. Ultragenyx founder Emil Kakkis retires as CEO.
+  4. ASH late-breaking abstracts: Roche's Lunsumio, Novo's etavopivat and Pfizer's Elrexfio.
+  5. Mabwell's nectin-4 antibody-drug conjugate wins two Phase 3 trials.
+  6. AbbVie licenses Halozyme's ENHANZE technology.
+  7. AstraZeneca's five-year Tagrisso survival data.
+  8. The week ahead.
+- **Spotlight** (`podcasts/calibr-briefing/scripts/2026-12-08-lilly-retatrutide-triumph5-spotlight.txt`, about 1,500 words): retatrutide vs Zepbound. It covers why adding glucagon matters, and the fine print. All of Lilly's numbers assume every patient stayed on the drug, while twice as many quit retatrutide because of side effects, and there's a nerve-sensation side effect called dysesthesia. It then gives the analyst views (BMO, William Blair, Leerink, StreetAccount), the Innovation Day roadmap, and three takeaways for Foresite and Calibr. At about 1,500 words it will run close to the 8-minute top of the target length.
+
+**Things to know:**
+- Several items were dropped. Kolon TissueGene's second failed Phase 3 had no readable source with the new results. Google DeepMind's CellGemma is actually from Dec 1, so it's outside the window. The Tecan–Anthropic deal was already covered on 11-21.
+- The ASH abstracts repeat trials covered earlier (CELESTIMO in September, HIBISCUS in April, Disc's APOLLO in October). I presented them as the full new numbers, not as fresh news.
+- Both episodes link to Lilly's press release. A plain curl of that URL returns 403, but the page loaded fine through the jina reader.
+- Four `2026-11-19` stub files for this show are still in `scripts/` and were never published. I left them alone.
+- I added today's notes on how to reach Lilly, CNBC and the ASH recap to the source-access memory file.
+
+**Candidate funnel**
+- **Trade-press RSS (since Dec 7, 09:00 UTC):** BioSpace 9, Endpoints 10, STAT 14, GEN 5, Clinical Trials Arena 4, pharmaphorum 10, BioPharma Dive 5. Fierce Biotech and Fierce Pharma RSS returned 0 items. BioPharma Dive article text was paywalled (0 characters).
+- **Google News broad queries:** about 250 items, of which about 15 were on target and fresh.
+- **Shortlist (everything checked against this show's scripts since 11-20):**
+  - ★ Spotlight and headline 1: Lilly TRIUMPH-5 release (read in full through jina) — https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-first-therapy-deliver-superior-weight-loss-vs
+  - ★ Lilly Innovation Day: Lilly release, BioSpace and CNBC (read in full) — https://www.cnbc.com/2026/12/07/eli-lilly-monthly-obesity-drug-brenipatide.html
+  - ★ Denali zafinofusp alfa — https://www.biospace.com/drug-development/denali-details-plans-to-file-for-sanfilippo-approval-in-2027-after-positive-pivotal-readout
+  - ★ Ultragenyx CEO retires — https://www.biospace.com/business/ultragenyx-ceo-emil-kakkis-retires-after-2-gene-therapy-nods-costly-angelman-flop
+  - ★ ASH late-breakers — https://www.targetedonc.com/view/ash-2026-late-breaking-abstracts-phase-3-results
+  - ★ Mabwell 9MW2821 — https://www.biospace.com/drug-development/mabwells-padcev-challenger-clears-phase-3-in-urothelial-cervical-cancers
+  - ★ Halozyme–AbbVie — https://www.prnewswire.com/news-releases/halozyme-announces-global-collaboration-and-license-agreement-with-abbvie-to-develop-subcutaneous-formulations-for-multiple-immunology-targets-using-its-enhanze-technology-302958429.html
+  - ★ Tagrisso FLAURA2 — https://www.clinicaltrialsarena.com/news/astrazeneca-tagrisso-egfr-mutated-nsclc-phase-iii-flaura2/
+  - Dropped: Kolon TissueGene second Phase 3 miss (no readable source for the new results), CellGemma (dated Dec 1), Tecan–Anthropic stock story (deal covered 11-21), AbbVie Aquipta in menstrual migraine and GRIN's radiprodil (lower priority), Epkinly delay (covered 12-06), Gazyva in lupus (covered 12-05), tirabrutinib and the 25 mg Ozempic pill (covered 12-04).
+
+Sources:
+- [Lilly TRIUMPH-5 release](https://investor.lilly.com/news-releases/news-release-details/lillys-retatrutide-first-therapy-deliver-superior-weight-loss-vs)
+- [Foresite Capital portfolio page listing Denali](https://foresitecapital.com/?p=576)
+- [Herald Corp on Kolon TissueGene](https://biz.heraldcorp.com/article/10820909)
+- [BioPharma Dive on earlier retatrutide data](https://www.biopharmadive.com/news/lillys-retatrutide-tripleG-phase3-obesity-data/820851/?.tsrc=rss)
+=== 2026-12-08T02:33:16-08:00 done  calibr-briefing (exit 0) ===
