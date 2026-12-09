@@ -7645,3 +7645,50 @@ Sources:
 - [Herald Corp on Kolon TissueGene](https://biz.heraldcorp.com/article/10820909)
 - [BioPharma Dive on earlier retatrutide data](https://www.biopharmadive.com/news/lillys-retatrutide-tripleG-phase3-obesity-data/820851/?.tsrc=rss)
 === 2026-12-08T02:33:16-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-12-09T02:21:20-08:00 start calibr-briefing ===
+Both of today's Calibr scripts are written, along with their RSS-item and commit-message stubs. `SKIP_TTS=1` was set, so I didn't run TTS, publish to R2, edit `feed.xml` or commit; the orchestrator's batch job does those.
+
+**Files** (in `podcasts/calibr-briefing/scripts/`)
+- `2026-12-09-pharma-headlines.txt` (1,182 words), with its `.rss-item.xml` and `.commit-msg`. It's about 70 words longer than yesterday's, which ran 376 seconds, so it may come in a little over the ~5-minute target.
+- `2026-12-09-cogent-bezuclastinib-rems-spotlight.txt` (1,469 words), with its `.rss-item.xml` and `.commit-msg`. Both RSS stubs parse as valid XML.
+
+**What the episodes cover**
+- **Spotlight:** Cogent. Late in the review, the FDA said bezuclastinib needs a strict risk-management program (a REMS with elements to assure safe use) to be approved in nonadvanced systemic mastocytosis. Cogent expects the Dec 30 decision date to slip. The episode follows up on the question the Nov 25 spotlight left open: whether the drug's boxed liver warning from its cancer approval would carry over to mastocytosis. Sources read in full: Cogent's own press release, BioPharma Dive, and the Stocktwits piece on Yahoo for Stifel's numbers. It also covers the fight with Sanofi's competing drug Ayvakit and Sanofi's next-generation elenestinib.
+- **Headlines:** No confirmed Foresite portfolio news on Tuesday's wires. Seven items:
+  1. Cogent (teaser for the spotlight)
+  2. J&J's long-range sales outlook
+  3. Gilead signing with Chai Discovery, and Epana's $118M launch
+  4. Immunic's MS drug failing both Phase 3s
+  5. Inventiva pausing its MASH readout because the biopsy readings were unreliable
+  6. Lilly's DMT cheek film winning a Phase 2 in depression
+  7. Vivace's $140M and Enara's $117M rounds
+
+**Correction to my memory notes:** an earlier note pointed Foresite questions to `blackbird-portfolio.md`. That file lists Blackbird Labs' companies, not Foresite's. I fixed the note so future runs check past Calibr scripts for Foresite instead.
+
+**Candidate funnel**
+- Endpoints (index via r.jina.ai): about 30 scanned, 10 fresh and on target. Article bodies were paywalled, so I used them for timestamps only.
+- BioPharma Dive: about 30 scanned, 4 fresh. Cogent, J&J and Epana read in full.
+- Fierce Biotech: 10 scanned, 7 fresh. Chai, Epana, Immunic, Inventiva and Enara read in full; Jasper and the first Chai fetch failed.
+- STAT category page: 4 fresh, paywalled.
+- Failed sources:
+  - Fierce Pharma: blocked through r.jina.ai (382 bytes).
+  - BioSpace index: no headlines extracted.
+  - 24/7 Wall St: blocked through r.jina.ai until 03:16 PT.
+  - MoneyCheck: fetched, but returned only unrelated site navigation.
+- Web search: Chai–Gilead, Vivace and VLS-01 confirmed (Psychedelic Alpha read in full); elenestinib's HARBOR status checked.
+- Shortlist (★ = used):
+  - ★ SPOTLIGHT + H1 — FDA demands safeguards before approving Cogent drug: https://www.biopharmadive.com/news/cogent-fda-rems-bezuclastinib-systemic-mastocytosis/876649/
+  - ★ H2 — J&J long-term sales forecast: https://www.biopharmadive.com/news/johnson-johnson-2027-pharmaceutical-sales-revenue-outlook/876666/
+  - ★ H3 — Chai adds Gilead: https://www.fiercebiotech.com/biotech/many-didnt-even-believe-it-chai-adds-gilead-tie-long-list-2026-ai-collabs
+  - ★ H3 — Epana launches with $118M: https://www.fiercebiotech.com/biotech/lilly-backed-autoimmune-biotech-epana-launches-118m
+  - ★ H4 — Immunic Phase 3 failures: https://www.fiercebiotech.com/biotech/immunics-aubagio-rival-flunks-phase-3-trials-sparking-rethink-and-cash-preservation
+  - ★ H5 — Inventiva delays its Phase 3 readout: https://www.fiercebiotech.com/biotech/inventiva-delays-phase-3-mash-readout-over-uninterpretable-biopsy-readings
+  - ★ H6 — Lilly's VLS-01 Phase 2: https://psychedelicalpha.com/news/dmt-delivers-lillys-vls-01-prints-positive-readout-in-phase-2-trd-trial-heads-to-phase-3-in-mdd/
+  - ★ H7 — Vivace $140M Series E: https://www.thepharmaletter.com/biotech-news/vivace-raises-140-million-series-e-to-take-mesothelioma-drug-vt3989-into-phase-iii
+  - ★ H7 — Enara $117M Series C: https://www.fiercebiotech.com/biotech/enara-spelunks-dark-genome-117m-series-c-upcoming-early-stage-trial
+  - Not used — Lilly licenses a cancer drug to Khora: https://endpoints.news/lilly-outlicenses-cancer-drug-to-andrew-lo-backed-khora-therapeutics/ (paywalled, no primary source found)
+  - Not used — Jasper's plan to file after a terminated trial: https://www.fiercebiotech.com/biotech/jasper-polishes-terminated-trial-plot-path-fda-filing (fetch failed)
+  - Not used — Georgiamune's $95M raise (inside the Endpoints Immunic roundup): a Blackbird company, not Foresite, and the body was paywalled
+  - Not used — Treeline interview and Cytokinetics marketing deal (STAT, paywalled, lower priority)
+  - Not used — Treasury China backlash (spotlighted 12-07) and Lilly's Innovation Day (covered 12-08)
+=== 2026-12-09T02:28:26-08:00 done  calibr-briefing (exit 0) ===
