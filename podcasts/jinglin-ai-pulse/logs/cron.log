@@ -5843,3 +5843,46 @@ The script opens by saying Claude drafted it. That matters today because the lea
   - P-256 obituary and NSA crypto limits (crypto was covered on 12-01 through 12-06)
   - Viktor $100M Series B
 === 2026-12-08T02:40:30-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-12-09T02:31:21-08:00 start jinglin-ai-pulse ===
+I've written today's episode, "the hard way". `SKIP_TTS=1` was set, so I only wrote the script and the two stub files. I did not run TTS, publish anything, edit `feed.xml` or commit; `publish_pending.py` handles those after the batch TTS job.
+
+**Files written** (in `podcasts/jinglin-ai-pulse/scripts/`):
+- `2026-12-09-the-hard-way.md`: 2,158 spoken words, so roughly 11–12 minutes.
+- `2026-12-09-the-hard-way.rss-item.xml`: has the `__LENGTH__` and `__DURATION__` placeholders; the XML parses.
+- `2026-12-09-the-hard-way.commit-msg`
+
+**What's in the episode**
+- **Lead:** Anthropic changed its usage policy on Dec 8 to bar using Claude to develop new attacks on widely used cryptography. Paul Grubbs (University of Michigan) replied with an essay arguing this could end academic cryptography without banning any paper, because cryptographers would lose ground against fields that can use AI. Daniel Castro at ITIF also opposes restrictions, and the Hacker News threads split. The script opens with a disclosure that Claude drafted it.
+- **Second topic:** Knuth's Christmas lecture "Claude and The Art of Computer Programming", Carmack's post on anti-AI motivations, and the "Ask HN: Is learning a waste of time?" thread. The Knuth quotes come from notes an attendee posted in the LessWrong comments, and the script says so.
+- **Money:** Samsung is buying the data-center cooling company Modexus (formerly Modine) for about $14.5B, its largest deal ever. Separately, Mecka raised $126M at a $1.4B valuation, two months after its previous round.
+- **Podcast deep cut:** Jeremy Avigad on Machine Learning Street Talk (Dec 7), quoted from the publisher's full transcript.
+
+**Candidate funnel**
+- **Twitter/X (via fxtwitter):** Carmack's post was read in full. I found nothing in the window for @Zefan_Cai.
+- **Hacker News (last 48h, ~80 stories over 60 points):** about 20 were about AI. Shortlist:
+  - Knuth lecture write-up — https://news.ycombinator.com/item?id=50809071 ✅ chosen
+  - Grubbs essay — https://web.eecs.umich.edu/~paulgrub/essay.html ✅ chosen
+  - Anthropic cryptanalysis policy change — https://claude.com/changelog/cyber-safeguards-cryptanalysis ✅ chosen
+  - Carmack on anti-AI motivations — https://x.com/ID_AA_Carmack/status/2130364067005251907 ✅ chosen
+  - Ask HN: Is learning a waste of time? — https://news.ycombinator.com/item?id=50797973 ✅ chosen
+  - Nano Banana 3 — skipped as a product launch
+  - OpenRouter State of AI 2026 — not used
+  - Senators at Jensen Huang's hearing and Anthropic-linked donations — not used
+  - Woit, "The Singularity", and Bessis, "Beyond the Theorem Economy" — not used
+  - Google's Anneal and Copilot Fusion — not used
+- **Money (Google News RSS, last 2 days; ~35 headlines):**
+  - Samsung–Modexus ✅ chosen
+  - Mecka ✅ chosen
+  - Overland AI $360M, Method $140M, White Circle $60M, Higgsfield near $15B, Viktor $2B — not used
+  - DatologyAI — dropped, covered yesterday
+- **Podcasts (8 feeds checked):**
+  - MLST, Avigad — https://www.youtube.com/watch?v=phJuX__-a5Q ✅ chosen
+  - Latent Space's Apify episode and its "web time travel" piece (an article, not an episode) — not used
+  - Interconnects "RSI's human factors", 80,000 Hours with Daria Levin, TWIML #788 — not used
+- **Source failures:** none. WhynotTV is still stale, as already noted in memory.
+
+**Notes**
+- **Brad Smith claim is second-hand:** the claim that Microsoft's Brad Smith proposed reserving code-breaking AI for the government comes only from Grubbs's timeline, which cites AP. A web search didn't confirm it, so the script attributes it to Grubbs.
+- **Old stub files:** two stub files from 2026-11-19 (`2026-11-19-the-experience-of-being-wrong.*`) are still sitting untracked in this show's `scripts/` folder. They come from an earlier run and I didn't touch them.
+- **Memory update:** I updated the note on getting MLST transcripts. When the RSS item has no `RESCRIPT:` link, the link can be found on the episode's YouTube page.
+=== 2026-12-09T02:36:39-08:00 done  jinglin-ai-pulse (exit 0) ===
