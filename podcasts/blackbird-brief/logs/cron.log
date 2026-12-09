@@ -5006,3 +5006,23 @@ Today's Blackbird Brief is a Portfolio Watch (Tuesday, so no Sourcing Radar). Th
 
 There are also leftover `2026-11-19-portfolio-watch.commit-msg` and `.rss-item.xml` stubs in this show's `scripts/` folder from an earlier run. I left them alone; you may want to check whether that episode ever published.
 === 2026-12-08T02:21:28-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-12-09T02:11:20-08:00 start blackbird-brief ===
+Today's Blackbird Brief Portfolio Watch (Wednesday, Dec 9) is written. `SKIP_TTS=1` was set, so I wrote the script and its two stub files and stopped there. I didn't generate audio, publish, edit the feed or commit; `publish_pending.py` handles those after the batch TTS run.
+
+**Files:**
+- `podcasts/blackbird-brief/scripts/2026-12-09-portfolio-watch.md`: the script, about 1,900 spoken words (roughly 8 minutes), plus show notes and the candidate funnel.
+- `2026-12-09-portfolio-watch.rss-item.xml`: the feed entry, with the `__LENGTH__` and `__DURATION__` placeholders left for the publish step. It parses as valid XML.
+- `2026-12-09-portfolio-watch.commit-msg`: the commit message.
+- `state/shipped.jsonl`: four items appended through `shipped_keys.py`. Both duplicate checks passed, and a control item that already shipped was correctly dropped each time.
+- `memory/blackbird-portfolio.md`: the Clasp and Winnow entries were updated in place and their `_Last update:_` dates bumped.
+
+**The four items** (I read the primary release or a full article for each):
+1. **Lead, for Clasp:** Enara Bio raised a $117M Series C before any human data, led by Novartis Venture Fund and Schroders. Its drug is a T-cell engager aimed at a cancer protein fragment displayed on the cell surface, the same principle as Clasp's. It gives Clasp a price comparable for its next raise. It also makes the opposite bet: Enara has one patient-eligibility gate and a widely shared target, while Clasp has two gates and a mutant target found only in tumors.
+2. **For Winnow:** Epana launched on $118M with Lilly among its investors. Its pitch is to remove only the immune cells driving autoimmune disease without wiping out the immune system, which is Winnow's argument. Lilly has now backed this idea at every stage, which makes it the first name on Winnow's partnering list.
+3. **For trial design across the portfolio:** Inventiva can't report results from its Phase 3 liver-disease trial because its pathologists didn't score the same biopsies consistently. That's the third trial in eight days stalled over how its endpoint was measured rather than whether the drug worked, after Candel and Epkinly.
+4. **For NuGate:** AcuraStem hired Jeremy Shefner, a co-founder of the largest ALS trials network, as chief medical officer for its first human trial. Its drug makes UNC13A the target of a third antisense program.
+
+**Sources:** Fierce Biotech worked today, and nothing was down. Two stories are carried forward to retest tomorrow: the Capsida gene-therapy death story, which is still paywalled, and Lilly's licensing of a cancer drug to Khora, which has no primary release yet.
+
+There's also an unrelated leftover in the show's scripts folder: stub files from 2026-11-19 (`2026-11-19-portfolio-watch.commit-msg` and `.rss-item.xml`) that were never cleaned up. That may mean the Nov 19 episode never finished publishing, so it's worth checking.
+=== 2026-12-09T02:18:13-08:00 done  blackbird-brief (exit 0) ===
