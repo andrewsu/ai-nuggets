@@ -7065,3 +7065,25 @@ Chosen (all 11 shipped): LIFU at the SCAN-defined centromedian vs the atlas-defi
 
 Three items (Sci Transl Med, JAMA Netw Open, ACS Chem Neuro) were self-contained structured abstracts rather than full text; that's flagged in-script for the first, per the show's convention. Deferrals and retrieval state are recorded in the rolling memory note.
 === 2026-12-08T03:02:44-08:00 done  receptor-and-reason (exit 0) ===
+=== 2026-12-09T02:41:21-08:00 start receptor-and-reason ===
+Episode written. Per `SKIP_TTS=1`, I wrote stubs only — no TTS, no R2 publish, no feed edit, no commit.
+
+**Published artifacts (pending the orchestrator):**
+- `podcasts/receptor-and-reason/scripts/2026-12-09-receptor-and-reason.md` — 11 items, 3,271 spoken words (~18 min)
+- `…2026-12-09-receptor-and-reason.rss-item.xml` (with `__LENGTH__` / `__DURATION__`)
+- `…2026-12-09-receptor-and-reason.commit-msg`
+- Ledger appended: 193 episodes, 2,049 items
+
+**Candidate funnel**
+
+- bioRxiv/medRxiv details API, per-day cursor loop 12-02..12-09: 2,081 records, 1,491 v1 in-window → 165 at keyword score ≥9 (threshold 14 starves medRxiv — only 9 rows).
+- bioRxiv **full-text route dead for a 5th consecutive run** (403 + 5,323-byte Cloudflare interstitial on `.full.pdf`); bioRxiv items were discovery-only. medRxiv curl+mutool 8/8; arxiv.org/pdf 4/4.
+- arXiv: shared `/tmp` cache present but 500-capped to 12-07+12-08 only (2-day slice of the 7-day window) → 43 agentic-biomedical candidates.
+- Crossref, 36 ISSNs from 12-02: 197 relevance-filtered candidates. *Neuropsychopharmacology* 0 for the 17th consecutive run.
+- Europe PMC `resultType=core` carried the two blocked journal items; AJP, Transl Psychiatry `04596-0` and Nat Commun `79777-y` are not indexed there.
+- Dedup: 277 → 253 fresh (23 shipped, 1 repeat); planted control correctly dropped. Final roster re-gated 11 → 11 clean; sibling-show grep clean (it mattered — AI4Sci-Bench `2612.13502` was in my arXiv list and is being shipped by biomedical-agentic-ai today).
+
+**Chosen (11):** suvorexant→synucleinopathy `26369854` (lead) · suvorexant→ADRD/MCI `26369776` · ketamine during-infusion fMRI `26369864` · DMN malleability `26369849` · ibogaine in AUD `26369328` · ¹³C-MRS astrocytic ethanol oxidation `10.1016/j.biopsych.2026.11.013` (EPMC abstract, flagged in-script) · mGlu3/mGlu5 cell-type specificity `10.1021/acschemneuro.6c00456` (EPMC abstract, flagged) · FAERS fatal-report base rates `26369738` · NeuroLS lifespan MRI model `26369278` (3rd carry, resolved) · constrained neural dynamics for TMDD `arxiv:2612.10015` · NeuroLens PD RAG `arxiv:2612.12791` (closer).
+
+**Notable deferrals logged to memory:** Nat Commun `79777-y` (monoamine reuptake inhibition structures — strong, body not yet rendered), AJP pregnenolone-in-AUD RCT and MAO-B PET in cannabis use disorder (no EPMC route), Reflect-10, BDRL, CBT-RL.
+=== 2026-12-09T03:02:13-08:00 done  receptor-and-reason (exit 0) ===
