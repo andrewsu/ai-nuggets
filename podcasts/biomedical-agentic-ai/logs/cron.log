@@ -7219,3 +7219,33 @@ I've written today's episode on BiomedEureka. Because `SKIP_TTS=1` was set, I on
 
 I added today's notes and runners-up to the show's deferral memory, and recorded the zsh `echo` pitfall in the memory note about the shell.
 === 2026-12-08T02:13:36-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-12-09T02:01:19-08:00 start biomedical-agentic-ai ===
+I've written today's episode, the script and both stub files, on AI4Sci-Bench. `SKIP_TTS=1` was set, so I didn't run TTS, publish to R2, edit `feed.xml` or commit; the batch step will do those.
+
+- **Script:** `podcasts/biomedical-agentic-ai/scripts/2026-12-09-ai4sci-bench-the-data-was-never-the-hard-part.md`. The spoken body is 1,046 words, under the 1,150 cap. The paper link (arxiv.org/abs/2612.13502) returns 200.
+- **Stubs:** `.rss-item.xml` (with `__LENGTH__` and `__DURATION__` placeholders; the XML parses) and `.commit-msg`.
+- **Pick:** AI4Sci-Bench (Scale AI plus more than ten academic labs, posted 12-08). It has 100 tasks, each an analysis a lab really runs, starting from that lab's raw data with no method given. The best model passes 24.3% of single attempts.
+- **The episode's take:** agents now read the data and run the software fine, and mostly fail at judgment calls partway through the analysis. Their written reports can't be trusted in either direction. The low pass rate is partly built in, because tasks were only admitted if the top models mostly failed them. I read the full text from the arXiv PDF before drafting.
+
+**Candidate funnel**
+- **bioRxiv** (details API, 12-06..12-09, 440 version-1 records): about 27 keyword hits, 4 on target. None were eligible: full text is still blocked by Cloudflare, the 5th run in a row. Direct curl gets a 403 and `fetch_preprint.py` returns the abstract only.
+  - Autonomous de novo protein binder design with Claude (`10.64898/2026.11.29.770055`): deferred.
+  - Pinocchio, a long-horizon discovery agent (`10.64898/2026.12.03.770563`): deferred.
+  - Sextant (`10.64898/2026.11.24.768798`): still unreadable; its deferral cap is about 12-17.
+  - AOP-enriched phthalate knowledge graph (`…771099`) and agent-curated Lespedeza annotation (`…771240`): unreadable.
+- **medRxiv** (151 records): 15 keyword hits, 6 on target.
+  - VERITUM, a citation-verified tumor-variant workflow (https://www.medrxiv.org/content/10.64898/2026.12.06.26369774v1): readable runner-up. Its angle is too close to the GeneScribe episode from 11-29.
+  - Clinicians vibe-coding their own type 1 diabetes monitoring tools (`…26369507`).
+  - GraftScope, liver graft injury diagnosis with multi-agent reasoning (`…26369688`).
+  - 4Ms agentic ontology engineering (`…26369704`).
+  - LLM pathology-report error detection (`…26369682`).
+- **arXiv** (shared cache of 500 entries, covering only 12-07..12-08 because of the 500 cap): 177 keyword and biomedical hits, about 10 on target.
+  - **CHOSEN:** AI4Sci-Bench, https://arxiv.org/abs/2612.13502
+  - SpecDeck, auditable agentic analysis of chemistry spectra (https://arxiv.org/abs/2612.13505): read in full, runner-up.
+  - MedNav, a guideline graph for surgical procedure coding (2612.11687): too close to the 12-07 episode.
+  - Evidence withdrawal in medical vision-language models (2612.11284); NeuroLens (2612.12791); AI-moderated patient interviews (2612.12747); white-matter tract extraction schema (2612.13658).
+- **PubMed** (MCP, entry date 12-04..12-09): 41 hits, 14 titles screened. Two were relevant: JACS agentic drug-metabolite elucidation (PMID 43154994) and Nature's "A universal log for medical AI" (PMID 43154588). I didn't fetch either.
+- **ChemRxiv, news and funder pages:** not swept this run.
+
+I added a dated entry to the show's deferral memory covering today's angle, the new bioRxiv deferrals and the runners-up.
+=== 2026-12-09T02:04:15-08:00 done  biomedical-agentic-ai (exit 0) ===
