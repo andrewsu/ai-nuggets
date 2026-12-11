@@ -1,0 +1,5 @@
+Script body: 6835 chars; forced=mistral
+  [mistral:en_paul_neutral] chunk 1/3 (2983 chars) -> 199.8s ✓
+  [mistral:en_paul_neutral] chunk 2/3 (2971 chars) -> 198.2s ✓
+  [mistral:en_paul_neutral] chunk 3/3 (879 chars) -> 58.3s ✓
+Done: /home/asu/Science/ai-nuggets/podcasts/calibr-briefing/episodes/2026-12-10-pharma-headlines.mp3 [mistral] 3,651,543 bytes, 456.3s

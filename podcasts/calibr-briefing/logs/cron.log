@@ -7692,3 +7692,44 @@ Both of today's Calibr scripts are written, along with their RSS-item and commit
   - Not used — Treeline interview and Cytokinetics marketing deal (STAT, paywalled, lower priority)
   - Not used — Treasury China backlash (spotlighted 12-07) and Lilly's Innovation Day (covered 12-08)
 === 2026-12-09T02:28:26-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-12-10T02:20:11-08:00 start calibr-briefing ===
+I wrote both of today's episodes. SKIP_TTS=1 was set, so I didn't run TTS, publish, edit `feed.xml` or commit. The stubs are in place for `publish_pending.py`.
+
+**Files written** (all in `podcasts/calibr-briefing/scripts/`):
+- `2026-12-10-pharma-headlines.txt`: 1,073 words, about 6 minutes, plus its `.rss-item.xml` and `.commit-msg`.
+- `2026-12-10-sanofi-rd-reset-spotlight.txt`: 1,371 words, about 7.5 minutes, plus its `.rss-item.xml` and `.commit-msg`.
+
+Both RSS items parse as valid XML once the itunes namespace is added.
+
+**Candidate funnel**
+- **Endpoints feed:** 24 scanned, 14 on target.
+- **BioSpace:** RSS 20 scanned and 8 on target; press-release index 34 scanned and 5 on target.
+- **STAT:** 20 scanned, 3 on target. Bodies are paywalled.
+- **GEN:** 10 scanned, 1 on target, and that one was already covered.
+- **Clinical Trials Arena:** 10 scanned, 0 new.
+- **BioPharma Dive:** the feed returned only 1 item. I read its articles through jina.
+- **Fierce Biotech and Fierce Pharma:** failed. Plain curl got a 5.1 KB block page, `/rss/xml` returned 0 items, and jina returned 659 bytes on three tries. I skipped them.
+- **WebSearch** had nothing on Dec 9 items. Primary sources came from EDGAR's 8-K full-text search (MBX, Dianthus), company newsrooms read through jina (Sobi, Ionis), and Sanofi's investor deck PDF.
+
+**Shortlist**
+- ✅ **Spotlight and lead headline:** Sanofi's R&D reset. Sources: the [press release](https://www.globenewswire.com/news-release/2026/12/09/3418115/0/en/press-release-sanofi-announces-focused-strategy-to-deliver-profitable-long-term-growth.html), the investor deck, two BioSpace pieces, BioPharma Dive, and Pharmaceutical Technology for the Leerink quote.
+- ✅ Alumis files its envudeucitinib NDA and cuts a third of staff. This is the Foresite item; Foresite Labs incubated Alumis. [Source](https://www.biospace.com/press-releases/alumis-announces-u-s-nda-submission-for-envudeucitinib-in-moderate-to-severe-plaque-psoriasis-and-strategic-reorganization)
+- ✅ Ionis and Otsuka's ulefnersen Phase 3 FUSION data in FUS-ALS. [Source](https://ir.ionis.com/news-releases/news-release-details/ionis-presents-positive-phase-3-data-ulefnersen-fus-als)
+- ✅ Roche buys Progentos for up to $1.45B. [Source](https://www.biopharmadive.com/news/roche-progentos-acquisition-deal-ms-biotech-drug/876781/)
+- ✅ Sobi takes options on six Ribo siRNA programs. [Source](https://www.sobi.com/en/press-releases/sobi-enters-strategic-partnership-ribo-usd-100-million-upfront-advance-six-sirna-programmes-haematology-nephrology-and-cardiometabolic)
+- ✅ Dianthus claseprubart data in multifocal motor neuropathy, plus a $300M offering (8-K exhibit).
+- ✅ MBX 4291 obesity data, plus a $400M offering (8-K exhibit).
+- ✅ An FDA warning letter to a supplier clouds Hansa's Dec 19 imlifidase decision. [Source](https://www.biospace.com/fda/fda-warning-letter-threatens-hansas-chances-of-approval-analysts-say)
+- ✅ Siddhartha Mukherjee steps down as Manas AI CEO. This is one sentence credited to Endpoints, because only the headline was readable.
+- ❌ Sanofi dropping Nurix's STAT6 program: it happened Dec 2, so it's stale.
+- ❌ Inventiva, Enara, Lilly's DMT film and Cogent: already covered Dec 9.
+- ❌ Ro's $2B from General Catalyst: telehealth, off-beat.
+- ❌ Source Bio's $38M and the OptiTROP-Breast03 cancer trial: lower priority.
+
+**Things to check**
+- **Sanofi share move:** the spotlight says shares fell 1–2% in Paris. That comes from search-result summaries only, so the script hedges it.
+- **Sobi-Ribo deal size:** the "about $4.4B" total is from the Endpoints headline. Sobi's own release confirms $2.7B for the six programs, but the line with the full total was cut off.
+- **Stray files:** untracked stubs from 2026-11-19 are still sitting in `scripts/`. I didn't touch them.
+
+I added a dated note to the biotech news-source memory file on which routes worked and failed today.
+=== 2026-12-10T02:27:53-08:00 done  calibr-briefing (exit 0) ===

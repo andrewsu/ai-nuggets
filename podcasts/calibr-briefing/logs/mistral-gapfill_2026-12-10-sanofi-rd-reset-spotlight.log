@@ -1,0 +1,5 @@
+Script body: 8662 chars; forced=mistral
+  [mistral:en_paul_neutral] chunk 1/3 (2974 chars) -> 200.5s ✓
+  [mistral:en_paul_neutral] chunk 2/3 (2856 chars) -> 179.9s ✓
+  [mistral:en_paul_neutral] chunk 3/3 (2829 chars) -> 176.8s ✓
+Done: /home/asu/Science/ai-nuggets/podcasts/calibr-briefing/episodes/2026-12-10-sanofi-rd-reset-spotlight.mp3 [mistral] 4,458,831 bytes, 557.3s
