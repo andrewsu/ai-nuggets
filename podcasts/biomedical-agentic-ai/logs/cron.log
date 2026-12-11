@@ -7249,3 +7249,36 @@ I've written today's episode, the script and both stub files, on AI4Sci-Bench. `
 
 I added a dated entry to the show's deferral memory covering today's angle, the new bioRxiv deferrals and the runners-up.
 === 2026-12-09T02:04:15-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-12-10T02:00:10-08:00 start biomedical-agentic-ai ===
+I wrote today's episode on Sage, a knowledge graph from AstraZeneca for clinical-trial and FDA records that change over time. `SKIP_TTS=1` was set, so I only wrote the script and the two stub files. I did not run TTS, publish, edit the feed or commit; the batch orchestrator does those after TTS.
+
+- **Script:** `scripts/2026-12-10-sage-the-revision-did-not-retract-the-result.md`, 1,051 spoken words (the cap is 1,150).
+- **Stubs:** the matching `.rss-item.xml` (with `__LENGTH__` and `__DURATION__` placeholders; the XML parses) and `.commit-msg`.
+- **Paper link:** https://www.biorxiv.org/content/10.64898/2026.12.02.770764v1, confirmed against the bioRxiv details API. I read the whole paper (15k words) before drafting.
+
+**Why Sage:** it was posted December 5 and set aside on December 6 because bioRxiv was blocking full-text downloads. It's eligible today under the deferral exception. The system keeps a running record of each trial's claims and marks which claim a later document replaced, instead of re-searching the documents for every question. In an invented test trial, a registry revision changed the dose, and an efficacy result at the old dose should still stand. Sage was the only one of six systems that kept that result standing.
+
+The script also gives the weaker side:
+- Its overall lead over Graphiti (the best of the five comparison systems) is not statistically clear.
+- Its big win on finding the right trial comes from looking trials up by registry ID, not from better reasoning.
+- The authors are evaluating their own system, and one Claude model family both answers and grades.
+- The rankings of which sources count as authoritative are a policy the authors chose.
+
+**Candidate funnel**
+- **bioRxiv + medRxiv (Dec 6–10):** 898 new preprints, 63 keyword matches. bioRxiv downloads work again: a direct PDF fetch succeeded first try for all three items I'd set aside earlier.
+- **arXiv (shared cache, Dec 8–9):** 500 entries, 139 matches. Most were general AI work without a biomedical angle.
+- **PubMed (entry date Dec 5–10):** 34 hits, none strong (EcoXAI, Omicsmind, a JACS paper on identifying drug metabolites with agents, "A universal log for medical AI").
+- **News and funder pages:** nothing in the window.
+- **ChemRxiv:** not searched this run.
+- **Shortlist:**
+  - ✅ Sage, epistemic knowledge graph (AstraZeneca), bioRxiv `10.64898/2026.12.02.770764`
+  - Sextant, crystallography software written by LLM agents, `…768798`. Readable now and still unshipped; take it next run, since its deferral window closes around Dec 17.
+  - Autonomous de novo protein binder design with Claude, `…770055`. Readable now.
+  - OpenMS Skills, `…772098`. Too close to the Dec 2 Human Protein Atlas skill-file episode.
+  - Pinocchio, `…770563`; SEAMS, `…772006`; agentic ontology engineering for nursing-home messages, medRxiv `…26369704`; phthalate–disease knowledge graph, `…771099`.
+  - arXiv: AI agents write a GPU molecular dynamics engine (2612.15283); From AI-ready to Agent-ready data sharing (2612.14701); git-signoff (2612.13894); DecodingTrust-Lab (2612.14029).
+
+I checked every show's scripts for the system name, the code repo and the main concept; nothing matched, and my control term was found as expected. I added this run and the open deferrals to the show's deferral log in memory.
+
+Sources: [Stanford Biomni](https://news.stanford.edu/stories/2026/07/biomni-ai-powered-biomedical-co-scientist), [AACR Eye on AI](https://www.aacr.org/blog/2026/06/18/eye-on-ai-agentic-ai-brings-bots-to-the-bench/), [MediaPost Amazon Bio Discovery](https://www.mediapost.com/publications/article/414299/amazon-biopharma-research-technology-debuts-with-a.html)
+=== 2026-12-10T02:03:43-08:00 done  biomedical-agentic-ai (exit 0) ===

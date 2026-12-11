@@ -1,0 +1,5 @@
+Script body: 6556 chars; forced=mistral
+  [mistral:en_paul_neutral] chunk 1/3 (2979 chars) -> 188.0s ✓
+  [mistral:en_paul_neutral] chunk 2/3 (2986 chars) -> 187.2s ✓
+  [mistral:en_paul_neutral] chunk 3/3 (588 chars) -> 36.0s ✓
+Done: /home/asu/Science/ai-nuggets/podcasts/biomedical-agentic-ai/episodes/2026-12-10-sage-the-revision-did-not-retract-the-result.mp3 [mistral] 3,290,217 bytes, 411.2s
