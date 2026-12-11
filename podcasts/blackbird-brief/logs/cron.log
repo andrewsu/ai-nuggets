@@ -5026,3 +5026,36 @@ Today's Blackbird Brief Portfolio Watch (Wednesday, Dec 9) is written. `SKIP_TTS
 
 There's also an unrelated leftover in the show's scripts folder: stub files from 2026-11-19 (`2026-11-19-portfolio-watch.commit-msg` and `.rss-item.xml`) that were never cleaned up. That may mean the Nov 19 episode never finished publishing, so it's worth checking.
 === 2026-12-09T02:18:13-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-12-10T02:10:11-08:00 start blackbird-brief ===
+I've written today's Portfolio Watch script and its two stub files. `SKIP_TTS=1` was set, so I did not generate audio, publish, edit `feed.xml` or commit; the batch publisher will do those steps.
+
+**Files**
+- Script: `podcasts/blackbird-brief/scripts/2026-12-10-portfolio-watch.md`, about 1,700 spoken words.
+- `2026-12-10-portfolio-watch.rss-item.xml`, which parses as valid XML and has the `__LENGTH__` and `__DURATION__` placeholders.
+- `2026-12-10-portfolio-watch.commit-msg`.
+- `state/shipped.jsonl`: 5 keys added for today (159 episodes in the ledger now).
+- `memory/blackbird-portfolio.md`, edited in place:
+  - **NuGate entry:** the September ulefnersen note said there were no effect sizes yet; it now has the full numbers. Last-update date bumped.
+  - **Kornberg remyelination lead:** added a line on the Roche–Progentos price.
+
+**Episode items**
+1. **Lead, NuGate:** Ionis and Otsuka presented full Phase 3 FUSION data for ulefnersen in FUS-ALS. In 73 patients, the combined function-and-survival endpoint hit (p=0.0005), NfL (a blood marker of nerve damage) fell 50%, and the risk of death, ventilation or rescue treatment fell 72% (HR 0.28). Only the topline was covered in September, so this is a follow-up, not a repeat.
+2. **JHU Kornberg remyelination lead:** Roche is buying Progentos for up to $1.45B, about five weeks after its remyelination drug was first dosed in a person.
+3. **Winnow and Clasp:**
+   - **Winnow:** Indapta published lab data showing its off-the-shelf NK cells kill nervous-system-reactive B and T cells from MS patients.
+   - **Clasp:** Immunocore presents its PRAME data on Monday, Dec 14.
+4. **Partner map:** Sanofi cut 16 of 77 projects and is leaving neurology except rare disease.
+
+**Things to know**
+- Pharmaphorum attaches the 72% figure to the wrong endpoint. The script and show notes follow Ionis's own release, and the show notes flag the error.
+- The script says Otsuka licensed ulefnersen for $10M upfront in November 2024. That figure comes only from pharmaphorum; Ionis's release says only "in 2024".
+- The Progentos item rests on pharmaphorum's article and the trial registry. Roche's release, Progentos's site and Fierce didn't load, and web search didn't find the deal yet.
+
+**Candidate funnel**
+- **Scanned:** Endpoints homepage (about 50 headlines, articles paywalled), BioSpace press releases (about 35), STAT RSS (20), pharmaphorum RSS (10), plus Google News RSS, Ionis's investor site and ClinicalTrials.gov.
+- **Failed sources:** Fierce Biotech (659-byte stub on both pages tried), a guessed NeurologyLive URL (404), Progentos's site (blocked by a Cloudflare check), and web search (no Progentos results).
+- **Dedup:** 11 of 11 first-pass candidates were new. The final 5 picks were all new, and the control item from yesterday was correctly dropped.
+- **Chosen:** ulefnersen FUSION (lead), Roche–Progentos, Indapta, Immunocore, Sanofi reset.
+- **Not selected:** Capsida gene-therapy death (still paywalled, carry forward), Dianthus, Sobi–Ribo, Source Bio, Roche NLRP3 (already covered), Novartis CAR-T deaths (paywalled), Lilly–Khora, GSK–Oxford.
+- **Carry forward:** a primary source on the Capsida death, and Immunocore's ESMO-IO data on Dec 14, to cover Tuesday.
+=== 2026-12-10T02:16:09-08:00 done  blackbird-brief (exit 0) ===

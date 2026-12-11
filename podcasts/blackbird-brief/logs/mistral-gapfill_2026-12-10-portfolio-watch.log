@@ -1,0 +1,7 @@
+Script body: 10627 chars; forced=mistral
+  [mistral:en_paul_neutral] chunk 1/4 (2976 chars) -> 196.4s ✓
+  [mistral:en_paul_neutral] chunk 2/4 (2974 chars) -> 196.8s ✓
+  [mistral:en_paul_neutral] chunk 3/4 429 rate-limited (hit 1/8); sleeping 60s
+  [mistral:en_paul_neutral] chunk 3/4 (2861 chars) -> 193.9s ✓
+  [mistral:en_paul_neutral] chunk 4/4 (1813 chars) -> 114.6s ✓
+Done: /home/asu/Science/ai-nuggets/podcasts/blackbird-brief/episodes/2026-12-10-portfolio-watch.mp3 [mistral] 5,613,234 bytes, 701.6s
