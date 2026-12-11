@@ -1,0 +1,11 @@
+Script body: 22941 chars; forced=mistral
+  [mistral:en_paul_neutral] chunk 1/8 (2817 chars) -> 177.3s ✓
+  [mistral:en_paul_neutral] chunk 2/8 (2819 chars) -> 176.8s ✓
+  [mistral:en_paul_neutral] chunk 3/8 (2857 chars) -> 194.5s ✓
+  [mistral:en_paul_neutral] chunk 4/8 (2999 chars) -> 187.5s ✓
+  [mistral:en_paul_neutral] chunk 5/8 (2815 chars) -> 178.5s ✓
+  [mistral:en_paul_neutral] chunk 6/8 (2940 chars) -> 190.8s ✓
+  [mistral:en_paul_neutral] chunk 7/8 (2936 chars) -> 186.4s ✓
+  [mistral:en_paul_neutral] chunk 8/8 429 rate-limited (hit 1/8); sleeping 60s
+  [mistral:en_paul_neutral] chunk 8/8 (2750 chars) -> 166.6s ✓
+Done: /home/asu/Science/ai-nuggets/podcasts/receptor-and-reason/episodes/2026-12-10-receptor-and-reason.mp3 [mistral] 11,666,955 bytes, 1458.3s

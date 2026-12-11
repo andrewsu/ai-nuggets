@@ -7087,3 +7087,37 @@ Episode written. Per `SKIP_TTS=1`, I wrote stubs only — no TTS, no R2 publish,
 
 **Notable deferrals logged to memory:** Nat Commun `79777-y` (monoamine reuptake inhibition structures — strong, body not yet rendered), AJP pregnenolone-in-AUD RCT and MAO-B PET in cannabis use disorder (no EPMC route), Reflect-10, BDRL, CBT-RL.
 === 2026-12-09T03:02:13-08:00 done  receptor-and-reason (exit 0) ===
+=== 2026-12-10T02:40:12-08:00 start receptor-and-reason ===
+Episode written. `SKIP_TTS=1`, so per PIPELINE.md I stopped at the script plus the two stubs — no TTS, no R2 publish, no feed edit, no commit.
+
+**Files written**
+- `podcasts/receptor-and-reason/scripts/2026-12-10-receptor-and-reason.md` — 3,382 spoken words (~18.5 min), 12 items
+- `…2026-12-10-receptor-and-reason.rss-item.xml` (with `__LENGTH__` / `__DURATION__` placeholders; XML parse-checked)
+- `…2026-12-10-receptor-and-reason.commit-msg`
+- Ledger appended: 12 keys, 194 episodes
+
+**Headline of the run:** `www.biorxiv.org` unblocked after five consecutive Cloudflare-walled runs — the Safari-UA `.full.pdf` + `mutool` route went 12/12, which cleared four preprints that had been deferred since 12-05 and let them carry today's episode.
+
+**Candidate funnel**
+- bioRxiv + medRxiv details API, per-day cursor loop 12-03..12-10: **1,035 v1 records with in-window DOI dates** → 53 at keyword threshold 8 → **45 fresh** after dedup (8 shipped; 2 key collisions were truncated-title variants of the same work).
+- Crossref, 38 journal ISSNs from 12-03: ~640 articles → 55 scored candidates → **47 fresh** (1 title match: the supramammillary VGluT2 second-DOI trap firing a second run running). *Neuropsychopharmacology* returned 0 for the 18th consecutive run; Lancet Psychiatry/Neurology ISSNs 404 from Crossref's journals route.
+- arXiv: shared `/tmp` cache present but 500-capped to just 12-08 + 12-09 — a 2-day slice, logged as a recall gap, no live call made.
+- Europe PMC: carried **both** AJP items this run (pregnenolone RCT, MAO-B PET), contradicting last run's "AJP is never in EPMC" note. PNPBP and npj Digital Medicine still absent.
+- FINAL ROSTER gate: 13 in (12 picks + yesterday's suvorexant lead as a control term) → 12 out, control correctly dropped. Sibling-show grep across `podcasts/*/scripts/2026-12-*.md` clean.
+
+**Shipped (12),** on the thread *naming the receptor doesn't give you the sign of the effect*:
+1. Parallel parabrachial MOR pathways — inhibited→analgesia, excited→reinforcement, delta co-expression setting the sign (LEAD, Salk) — `2026.12.06.771750`
+2. Ibogaine-assisted therapy cost-effectiveness vs methadone/buprenorphine — `2026.12.05.26369517`
+3. Astrocytic mGluR5 gating three phases of cocaine-induced remodeling — `2026.12.04.771403`
+4. MAO-B PET in cannabis use disorder (EPMC abstract, flagged in-script) — `10.1176/appi.ajp.20260412`
+5. Pregnenolone dose-finding RCT in AUD (EPMC abstract, flagged) — `10.1176/appi.ajp.20260018`
+6. MDMA vs methylone, same behavior / different brains — `2026.12.05.771433`
+7. LSD responses vs estradiol, progesterone, hormonal contraception — `2026.12.04.771320`
+8. Psilocybin REACT across four serotonin PET maps — `2026.12.08.772457`
+9. Prefrontal EphA2 female-biased depression phenotype — `2026.12.06.771702`
+10. Peri-hippocampal mast cells → microglial phagocytosis of OPCs → PV/PPI deficits — `2026.12.03.771098`
+11. CellGemma forensic audit (~79% of the gain from priors withheld from baselines) — `2026.12.06.771718`
+12. SpecDeck auditable chemistry agents (closer) — `arxiv:2612.13505`
+
+**Deferred with full text already on disk:** opioid subjective-effects genetics (`2026.12.04.26369710`, cut only for length), geroscience trial endpoints + LLM validation (`2026.12.05.26369752`), cortico-habenular effective connectivity (`2026.12.03.771046`). Three preprints freed by the unwalling (`770525`, `770749`, `770591`) are now fetchable but ageing out of the 7-day window — next run or drop. Both memory notes updated.
+=== 2026-12-10T02:55:41-08:00 done  receptor-and-reason (exit 0) ===
