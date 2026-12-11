@@ -1,0 +1,8 @@
+Script body: 14370 chars; forced=mistral
+  [mistral:en_paul_neutral] chunk 1/5 (2960 chars) -> 190.6s ✓
+  [mistral:en_paul_neutral] chunk 2/5 (2955 chars) -> 191.0s ✓
+  [mistral:en_paul_neutral] chunk 3/5 (2972 chars) -> 187.8s ✓
+  [mistral:en_paul_neutral] chunk 4/5 (2949 chars) -> 185.9s ✓
+  [mistral:en_paul_neutral] chunk 5/5 429 rate-limited (hit 1/8); sleeping 60s
+  [mistral:en_paul_neutral] chunk 5/5 (2530 chars) -> 154.7s ✓
+Done: /home/asu/Science/ai-nuggets/podcasts/jinglin-ai-pulse/episodes/2026-12-10-the-open-shelf.mp3 [mistral] 7,280,683 bytes, 910.0s

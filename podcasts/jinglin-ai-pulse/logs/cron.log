@@ -5886,3 +5886,52 @@ I've written today's episode, "the hard way". `SKIP_TTS=1` was set, so I only wr
 - **Old stub files:** two stub files from 2026-11-19 (`2026-11-19-the-experience-of-being-wrong.*`) are still sitting untracked in this show's `scripts/` folder. They come from an earlier run and I didn't touch them.
 - **Memory update:** I updated the note on getting MLST transcripts. When the RSS item has no `RESCRIPT:` link, the link can be found on the episode's YouTube page.
 === 2026-12-09T02:36:39-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-12-10T02:30:12-08:00 start jinglin-ai-pulse ===
+Today's episode, "the open shelf", is written, but there's no audio yet. `SKIP_TTS=1` was set, so I didn't run TTS, upload to R2, touch `feed.xml` or commit. Next to the script are the RSS-item and commit-message stubs for `publish_pending.py`. The RSS stub parses as valid XML.
+
+Files:
+- `podcasts/jinglin-ai-pulse/scripts/2026-12-10-the-open-shelf.md` (about 2,300 spoken words, slightly above the 2,200 target; about the same length as yesterday's 10.6-minute episode)
+- `podcasts/jinglin-ai-pulse/scripts/2026-12-10-the-open-shelf.rss-item.xml` (`__LENGTH__` and `__DURATION__` left as placeholders)
+- `podcasts/jinglin-ai-pulse/scripts/2026-12-10-the-open-shelf.commit-msg`
+
+**What's in it**
+- **Lead:** the UK AI Security Institute (AISI) found that the open-weight model Kimi K3.1 Pro performs about the same as Claude Mythos 5 on its new, hardened attack-simulation networks, and never refused a task. I set this against the weight-release and liability sections of the SAFE AI Act discussion draft, which I read in the bill text.
+- **AI for science:** Meta's Universal Brain Model (paper read) and Weight Space Labs' Theta.
+- **Third topic:** Anthropic's post on misalignment coming from pretraining data, with named reactions from X.
+- **Money:** Nvidia's late quarterly filing, checked against the filing itself on SEC EDGAR, and Aikido Security's $370M round.
+- **Deep cut:** Rob Wiblin's 80,000 Hours episode on California's AI plan, quoted from the full published transcript.
+
+The script opens with a disclosure that Claude drafted it and that two stories involve Anthropic.
+
+**Things I changed or left out**
+- For the Hugging Face deal I used the filing's price of about $11.9B, not TechCrunch's $12.93B.
+- I left out Valkai's reported $1.5B round because I couldn't confirm it from any primary source.
+- A reply on X claims Mythos 5 finished training in January. The script quotes it but says I couldn't verify the date.
+- The SAFE AI Act draft came out on December 2, but it is only now being discussed on Hacker News. The script gives both dates.
+
+**Candidate funnel**
+- **Hacker News (Algolia, last 48h, more than 120 points):** 68 stories scanned, about 20 on AI. Checked against all of this show's November and December scripts, using "Knuth" as a known-shipped control term, which did match.
+- **X/Twitter:** read through the fxtwitter API (AISI thread and replies, and posts by Conmy, kipperrii, Nanda, Maini and Biderman). Timelines and search aren't available, and @Zefan_Cai's feed wasn't readable.
+- **Latent Space AINews (Dec 9 and 10):** used to confirm which stories had real traction.
+- **Podcast feeds:** 10 checked. Graded Dissent's feed was empty (1.4 KB). WhynotTV was skipped because it's known to have no recent episodes.
+- **Money:** found through web search, with dedup grep across all shows.
+- **Dropped as old, repeats or unconfirmed:** the LessWrong timelines post (from Nov 10, reposted to HN), the Knuth lecture and Grubbs essay (covered Dec 9), DatologyAI and Mecka (covered Dec 8–9), and Valkai.
+
+Shortlist (★ = chosen):
+- ★ AISI, Kimi K3.1 Pro vs Mythos 5 — https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges
+- ★ SAFE AI Act discussion draft — https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf
+- ★ Meta Universal Brain Model — https://github.com/facebookresearch/universal-brain
+- ★ Theta — https://weightspacelabs.ai/theta/
+- ★ Anthropic, pretraining data and misalignment — https://alignment.anthropic.com/2026/pretraining-misalignment/
+- ★ Nvidia 10-Q — https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm
+- ★ Aikido $370M — https://www.helpnetsecurity.com/2026/12/03/aikido-security-370-million-funding/
+- ★ Deep cut: 80,000 Hours, Rob Wiblin on California — https://80000hours.org/podcast/episodes/california-state-ai-governance-plan/
+- Soghoian, "The internet needs new locks" — https://soghoian.net/blog/internet-needs-new-locks/ (crypto has led four recent episodes)
+- Dario Amodei and the LibGen filings — https://news.ycombinator.com/item?id=50826766 (lawsuit drama, no primary source read)
+- Nano Banana 3 — https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/ (product launch)
+- OpenRouter State of AI 2026 — https://openrouter.ai/state-of-ai/2026
+- Google Anneal (Rust verification in Lean) — https://github.com/google/anneal
+- Hendrycks' reckless self-improvement paper — https://x.com/hendrycks/status/2130689930108064102
+- Latent Space, "Web Time Travel" (Dec 8) — https://latent.space/p/time-travel/
+- Interconnects, "RSI's human factors" (Dec 7) — https://www.interconnects.ai/feed
+=== 2026-12-10T02:36:34-08:00 done  jinglin-ai-pulse (exit 0) ===
