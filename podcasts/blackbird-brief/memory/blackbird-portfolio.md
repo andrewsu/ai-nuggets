@@ -837,7 +837,7 @@ projects. News touching any of them is portfolio-relevant on the investment,
 even where the company has no detail entry in this file yet.
 
 ### Current projects in early stage (pre-spinout)
-_Last update: 2026-12-11_
+_Last update: 2026-12-12_
 Non-opioid pain management · Parkinson's disease · chronic infections · COPD ·
 oncology surface targets · gout · cardiac fibrosis · VEXAS syndrome ·
 autoimmune diseases · cancer (Blackbird funded the **Intergalactic Center for
@@ -1364,7 +1364,7 @@ Phase 2b of BIIB122 / DNL151 (LRRK2 inhibitor) in May 2026** for failing to slow
 missed primaries in PASADENA and PADOVA** and is in **Phase 3 PARAISO, readout 2029** — Jefferies' **Alyna Shamsi** is openly
 doubtful PARAISO resolves the absent dose-response. **Diversification:** **AC Immune's ACI-7104** (active anti-α-synuclein
 immunotherapy, **FDA Fast Track granted ~2026-09-01**, Phase 2 part-one data by end-2026; interim CEO **Martin Zügel**) plus
-**ACI-19764** against **NLRP3**; **NLRP3 lane = Eli Lilly (agreed to acquire Ventyx Therapeutics for $1.2B earlier in 2026),
+**ACI-19764** against **NLRP3** (**out-licensed 2026-12-10 to Kiniksa as KPL-630**, all indications, ~$56M upfront; Kiniksa takes it into a focused cardiovascular indication, so AC Immune is now an alpha-synuclein pure play); **BMS acquired Halia (NEK7/NLRP3, $1.8B, 2026-12-10)**; **NLRP3 lane = Eli Lilly (agreed to acquire Ventyx Therapeutics for $1.2B earlier in 2026),
 Roche, NodThera, Insilico Medicine, Brenig**; **LRRK2 continues** at **Denali (now only in gene-variant carriers)**, **Brenig,
 Neuron23, Ionis**.
   - **READ ONE (Hemaka): NLRP3 in neurodegeneration is NOT white space, and the buyer who took it is LILLY** — ranked FIRST on the

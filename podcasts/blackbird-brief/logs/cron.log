@@ -5085,3 +5085,41 @@ I've written today's Portfolio Watch for Friday, December 11. `SKIP_TTS=1` was s
 
 I also added today's source-access notes to my memory file.
 === 2026-12-11T02:17:17-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-12-12T02:10:11-08:00 start blackbird-brief ===
+I wrote the script and its two stub files for today's Portfolio Watch (Saturday 2026-12-12). `SKIP_TTS=1` was set, so I didn't run TTS, publish, edit the feed or commit. The overnight batch job does those.
+
+**Files written** (`podcasts/blackbird-brief/`):
+- `scripts/2026-12-12-portfolio-watch.md`: about 1,630 spoken words, roughly 8–9 minutes.
+- `scripts/2026-12-12-portfolio-watch.rss-item.xml`: has the `__LENGTH__` and `__DURATION__` placeholders and parses as valid XML.
+- `scripts/2026-12-12-portfolio-watch.commit-msg`
+- `state/shipped.jsonl`: added one line for today's 6 sources (161 episodes now).
+- `memory/blackbird-portfolio.md`: I edited one line in place. ACI-19764 is now Kiniksa's KPL-630, and I added BMS buying Halia to the inflammasome list. I also moved the early-stage projects section's last-update date to 12-12.
+
+**Episode content:**
+1. **Lead: Kiniksa licenses AC Immune's oral inflammasome (NLRP3) inhibitor.** It pays about $56M up front plus up to about $750M more. On the same day, BMS paid $1.8B in cash for Halia, which had patient data. The read for Eddie is that first data in patients, not a clean Phase 1, is what moves the price. For the gout theme, this is the fourth inflammasome deal of the year and none of them targets gout. For the cardiac theme, Kiniksa is going into one narrow heart indication after Novo's ZEUS trial failed.
+2. **Niroda launches with $195M for two pain drugs that block sodium channels (Nav1.8 and Nav1.7).** That field is now crowded: Vertex, Lilly through SiteOne, Niroda and Navion. A Blackbird pain program should therefore not be another drug of this type. The item also repeats the placebo-response warning for chronic pain and says SereNeuro's different approach stands out more.
+3. **BioNTech and its founders' new company, Arife, dropped their planned deal.** The lesson for our spinouts is to agree license terms before announcing a company.
+
+**Things to check:**
+- **A correction I made:** the first draft said Navion raised its seed in October. The reference file says September, so I fixed it.
+- **One fact I didn't check:** the script says the FDA turned down Arcalyst for preventing gout flares in 2012, when Regeneron owned it. That comes from background knowledge, not from anything I fetched this run, so it's worth confirming before the batch run turns the script into audio.
+- **Old stub files:** there are leftover `2026-11-19-portfolio-watch.commit-msg` and `.rss-item.xml` files in `scripts/` that this run didn't create. The batch job may try to process them again, so they're worth a look.
+
+**Candidate funnel**
+- **Sources:**
+  - BioSpace news and press-release pages: worked (about 26 news items and 35 releases).
+  - STAT, pharmaphorum and BioPharma Dive RSS: worked (20, 10 and 10 items). BioPharma Dive article pages were readable through jina today.
+  - Endpoints homepage through jina: worked, about 65 headlines, but the articles are paywalled.
+  - Fierce Biotech: the Niroda article was readable through jina. The AC Immune URL I guessed got the "Just a moment…" bot-check page.
+  - GlobeNewswire: Kiniksa's release read in full.
+  - Google News RSS: used to find which outlets covered each story.
+- **Dedup:** 7 candidates went in and 6 came out fresh. The 7th was yesterday's Halia link, added as a test, and the filter correctly dropped it. Searching recent scripts by company name found no earlier coverage of Kiniksa, Niroda or Arife.
+- **Chosen:**
+  - ✅ Kiniksa–AC Immune, the lead. GlobeNewswire release and BioSpace article.
+  - ✅ Niroda. BioSpace press release, Fierce and BioPharma Dive.
+  - ✅ BioNTech–Arife. BioSpace article.
+- **Scanned, not selected:**
+  - Capsida CAP-002 death details: still paywalled. Carry forward for Aletira.
+  - Congress's stopgap funding bill and health package: STAT+ paywalled. Check next run whether it touches priority review vouchers.
+  - No line to a Blackbird program, so skipped: Takeda's orexin strategy, Gilead CAR-T at ASH, Disc Medicine, Artiva–Pinnacle merger, NIH long-COVID semaglutide study, Capricor, Moderna, Evolyra, Neion, Silexion.
+=== 2026-12-12T02:15:50-08:00 done  blackbird-brief (exit 0) ===
