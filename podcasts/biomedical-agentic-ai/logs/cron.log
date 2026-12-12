@@ -7282,3 +7282,39 @@ I checked every show's scripts for the system name, the code repo and the main c
 
 Sources: [Stanford Biomni](https://news.stanford.edu/stories/2026/07/biomni-ai-powered-biomedical-co-scientist), [AACR Eye on AI](https://www.aacr.org/blog/2026/06/18/eye-on-ai-agentic-ai-brings-bots-to-the-bench/), [MediaPost Amazon Bio Discovery](https://www.mediapost.com/publications/article/414299/amazon-biopharma-research-technology-debuts-with-a.html)
 === 2026-12-10T02:03:43-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-12-11T02:00:16-08:00 start biomedical-agentic-ai ===
+Today's script and its two stub files are written: the Sextant episode. `SKIP_TTS=1` was set, so I did not generate audio, publish, edit `feed.xml` or commit. The batch orchestrator handles those steps.
+
+**Episode:** `podcasts/biomedical-agentic-ai/scripts/2026-12-11-sextant-the-data-reviews-the-code.md` (1,092 spoken words, under the 1,150 cap), with matching `.rss-item.xml` and `.commit-msg` stubs. The RSS item parses as valid XML, and the bioRxiv details API confirms the paper link's DOI (v1, posted 12-03).
+
+**Pick:** Sextant, "Regenerable scientific software: an AI agent builds and validates a macromolecular crystallography suite" — https://www.biorxiv.org/content/10.64898/2026.11.24.768798v1
+- It was the top deferred item and became readable again once bioRxiv's Cloudflare wall lifted. I read the full 23-page PDF.
+- The main idea: when an agent can rewrite the code on demand, what deserves trust is the specification, the benchmark and the validation record, not the code. The script covers the NSP15 citrate-displacement detector, built from a one-sentence request; the reassessment of 88,101 PDB ligands; and the ligand-placement gains that reassessment produced.
+- Caveats in the script: the single author is also the vendor, and the paper doesn't say how many crystallographer assessments calibrated the ligand judge. The preprint's code and Zenodo links are still bracketed placeholders, though a public AGPL repo did appear on GitHub (asgodoy/sextant) the day after posting.
+- A web search for "Sextant" found no prior coverage. I also checked all shows' past scripts for "Sextant": no hits. The one related episode is 10-11 (an agent supervising Phenix and Coot), which the script calls back to.
+
+**Candidate funnel**
+- **bioRxiv:** sweep incomplete. The API was slow (about one page per minute), so at ship time I had 399 v1 records covering 12-07, part of 12-08 and part of 12-10. Five keyword hits, two of them on-brief:
+  - LLM knowledge-driven gene selection for cancer research: https://www.biorxiv.org/content/10.64898/2026.12.08.772165v1
+  - Agentic AI for herbarium specimen digitization: https://www.biorxiv.org/content/10.64898/2026.12.08.772182v1
+  - AOP-enriched phthalate knowledge graph (still unreadable, carried over): https://www.biorxiv.org/content/10.64898/2026.12.03.771099v1
+  - **CHOSEN:** Sextant (deferred, now readable): https://www.biorxiv.org/content/10.64898/2026.11.24.768798v1
+- **medRxiv:** 237 v1 records for 12-07..12-11, 19 keyword hits. Nothing better than the pick; the best were VERITUM, GraftScope, BioJudge-Stress and agentic 4Ms ontology engineering.
+- **arXiv:** shared cache, 500 entries covering 12-09..12-10, 133 keyword+biomedical hits.
+  - Runner-up, read in full: Knowledge-Context Protocol for Chemistry — https://arxiv.org/abs/2612.16751. On-brief (an ontology served to models as an MCP tool) but thin: a 4,000-word workshop paper whose questions are generated from the same ontology it tests.
+  - Also on-brief, not read: https://arxiv.org/abs/2612.14701 (agent-ready data sharing), https://arxiv.org/abs/2612.15769 (portable knowledge units for science agents), https://arxiv.org/abs/2612.17121 (WHO–MeSH term substitution audit), https://arxiv.org/abs/2612.15167 (adversarial evaluation of medical agents handling patient data)
+- **PubMed:** 5-day window, 42 hits. Cell Genomics pharmacogenomics skills (blocked), Nature Methods microscopy agent, JACS metabolite agent and EcoXAI (Bioinformatics). None beat the pick.
+- **ChemRxiv, news and funder pages:** not swept this run.
+
+I appended today's run notes to the show's deferral memory file, including the runner-up, the bracket-style placeholder trap and the slow-API note.
+
+Sextant remains today's pick. The second bioRxiv sweep, covering 12-10 and 12-11, finished after I wrote the episode and turned up nothing that would replace it.
+
+The bioRxiv data I have now totals 667 first-version records, with 12-10 and 12-11 complete; there was only one record dated 12-11. The 12-08 to 12-09 sweep was still running, so the funnel stays partial for those days. Two keyword hits beyond those already in my earlier funnel:
+- **Pinocchio**, a stateful agent for long-horizon scientific discovery (https://www.biorxiv.org/content/10.64898/2026.12.03.770563v1). It was already on the deferral list and stays there.
+- **Agent-based tumour-growth modelling** (https://www.biorxiv.org/content/10.64898/2026.12.09.772479v1). It's a false positive: "agent" here means a simulation cell, not an AI agent.
+
+Nothing in the episode or stubs changed.
+
+The full bioRxiv sweep for 12-07 to 12-11 has now finished: 800 first-version records, with no new keyword hits beyond those I already reported. Today's pick stays Sextant, and nothing in the episode script or its RSS and commit-message stubs needed to change. The funnel's bioRxiv line is now complete rather than partial.
+=== 2026-12-11T02:07:07-08:00 done  biomedical-agentic-ai (exit 0) ===
