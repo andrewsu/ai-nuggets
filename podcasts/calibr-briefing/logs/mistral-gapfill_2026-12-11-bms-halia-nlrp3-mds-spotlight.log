@@ -1,0 +1,7 @@
+Script body: 9629 chars; forced=mistral
+  [mistral:en_paul_neutral] chunk 1/4 429 rate-limited (hit 1/8); sleeping 60s
+  [mistral:en_paul_neutral] chunk 1/4 (2968 chars) -> 196.0s ✓
+  [mistral:en_paul_neutral] chunk 2/4 (2975 chars) -> 192.2s ✓
+  [mistral:en_paul_neutral] chunk 3/4 (2913 chars) -> 189.9s ✓
+  [mistral:en_paul_neutral] chunk 4/4 (770 chars) -> 52.9s ✓
+Done: /home/asu/Science/ai-nuggets/podcasts/calibr-briefing/episodes/2026-12-11-bms-halia-nlrp3-mds-spotlight.mp3 [mistral] 5,049,198 bytes, 631.0s

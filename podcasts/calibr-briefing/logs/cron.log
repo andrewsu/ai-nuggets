@@ -7733,3 +7733,47 @@ Both RSS items parse as valid XML once the itunes namespace is added.
 
 I added a dated note to the biotech news-source memory file on which routes worked and failed today.
 === 2026-12-10T02:27:53-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-12-11T02:20:17-08:00 start calibr-briefing ===
+I wrote today's two scripts and their stubs. Because `SKIP_TTS=1` was set, I didn't run TTS, publish anything, edit the feed or commit; the batch job does those later.
+
+**Files written** (all in `podcasts/calibr-briefing/scripts/`):
+- `2026-12-11-pharma-headlines.txt`: 1,105 words, about 6 minutes, plus its `.rss-item.xml` and `.commit-msg`.
+- `2026-12-11-bms-halia-nlrp3-mds-spotlight.txt`: 1,505 words, about 8 to 8.5 minutes, so at the top of the 5–8 minute target. It also has its `.rss-item.xml` and `.commit-msg`.
+
+Both RSS items parse as valid XML.
+
+**Candidate funnel**
+- **Endpoints feed:** 24 scanned, 11 on target. Article pages are paywalled, so I only used the headlines.
+- **STAT:** 20 scanned, 1 on target (Voyager). Bodies are paywalled.
+- **BioPharma Dive:** 10 scanned, 3 on target. I read the articles through jina.
+- **GEN:** 10 scanned, 2 on target. The full Halia article was readable, including William Blair's note.
+- **Clinical Trials Arena:** 10 scanned, 2 on target.
+- **Other feeds:** pharmaphorum 10 scanned, 3 on target; mugglehead 20 scanned, 4 on target; MedCity 30 scanned, 0 new.
+- **BioSpace RSS:** failed, 0 items. I skipped it.
+- **Fierce Biotech:** failed, 0 items, same as recent runs. I skipped it.
+- **Other routes that worked:** EDGAR's 8-K full-text search (Rani, Neumora, Aligos, Voyager), Google News RSS for date checks, and the Silicon Republic feed for Priothera. WebSearch returned older deals in place of the same-day news (Rani–Chugai, Priothera's 2020 Series A), so I didn't rely on it.
+
+**Shortlist**
+- ✅ **Spotlight and lead headline:** BMS buys Halia for $1.8B. Sources: [BioPharma Dive](https://www.biopharmadive.com/news/bristol-myers-halia-deal-acquire-myelodysplastic-syndromes-drug/876934/), [GEN](https://www.genengnews.com/topics/cancer/bms-to-acquire-halia-therapeutics-for-1-8b-expanding-blood-cancer-pipeline/), [pharmaphorum](https://pharmaphorum.com/news/bms-cuts-18bn-deal-buy-inflammasome-biotech-halia), and [OncLive's write-up of the final Phase 2a data](https://www.onclive.com/view/ofirnoflast-elicits-durable-transfusion-independence-hematologic-improvement-in-lower-risk-mds).
+- ✅ FDA approves J&J's Talvey with Darzalex Faspro, and Tecvayli on its own, after one prior line in myeloma. [Source](https://mugglehead.com/johnson-johnson-talvey-darzalex-faspro-fda-approval-early-line-myeloma/)
+- ✅ Voyager drops its tau antibody VY7523. [Clinical Trials Arena](https://www.clinicaltrialsarena.com/news/voyager-discontinues-vy7523-trial-outcome/), [BioPharma Dive](https://www.biopharmadive.com/news/voyager-discontinue-alzheimers-tau-antibody-gene-therapy/876965/)
+- ✅ Aligos cuts about 60% of staff, and Neumora raises $30M in a private placement. Both from their 8-Ks.
+- ✅ Vanda rejects Bausch's $7-a-share offer and adopts a poison pill. [Source](https://mugglehead.com/vanda-pharmaceuticals-rejects-bausch-health-proposal-rights-plan/)
+- ✅ Rani licenses Innovent's IL-23 antibody picankibart for its swallowable RaniPill. From Rani's 8-K.
+- ✅ Epicrispr plans to go public through a SPAC. [Source](https://pharmaphorum.com/news/epicrispr-charts-path-nasdaq-listing-spac-merger)
+- ✅ Priothera raises a $90M Series B. [Source](https://www.siliconrepublic.com/innovation/dublin-headquartered-priothera-raises-series-b-funding-round)
+- ✅ Tacit Labs raises $48M (the AI item). I couldn't open Fortune, so the round is credited to Fortune by name; the company description comes from [Tacit's site](https://tacit-labs.pages.dev/).
+- ✅ Alto gets FDA agreement on its ALTO-207 Phase 3 design. [Source](https://mugglehead.com/alto-neuroscience-alto-207-pace-2-phase-3-fda-feedback/)
+- ❌ Merck/Kelun's sac-TMT win in first-line triple-negative breast cancer: presented Dec 9 and passed over in yesterday's episode.
+- ❌ Sara Brenner as acting FDA commissioner, Shionogi buying F2G, Google's CellGemma: all from Dec 1–2, too old.
+- ❌ Cytokinetics–Medison: a Dec 9, ex-US commercial deal with little to it.
+- ❌ STAT's policy and opinion pieces: off-beat.
+
+**Things to check**
+- **Rani "up to $1.4B":** this figure is from the Endpoints headline only. Rani's filing confirms just $1M upfront, so the script credits the bigger number to Endpoints.
+- **"No Foresite news":** the headlines episode says I found no Foresite portfolio news. That rests on a Google News search plus my knowledge of the portfolio, not a full list of portfolio companies.
+- **Halia founder:** the spotlight names CEO David Bearss as Halia's founder. That's from my own knowledge rather than the sources I read, so it's worth confirming.
+- **Stray files:** the untracked 2026-11-19 stubs are still in `scripts/`. I didn't touch them.
+
+I added today's notes on which sources worked and failed to the news-source memory file.
+=== 2026-12-11T02:27:00-08:00 done  calibr-briefing (exit 0) ===
