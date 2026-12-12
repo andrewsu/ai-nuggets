@@ -7318,3 +7318,35 @@ Nothing in the episode or stubs changed.
 
 The full bioRxiv sweep for 12-07 to 12-11 has now finished: 800 first-version records, with no new keyword hits beyond those I already reported. Today's pick stays Sextant, and nothing in the episode script or its RSS and commit-message stubs needed to change. The funnel's bioRxiv line is now complete rather than partial.
 === 2026-12-11T02:07:07-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-12-12T02:00:10-08:00 start biomedical-agentic-ai ===
+I wrote today's Biomedical Agentic AI episode, on **PhosphoLink**. `SKIP_TTS=1` was set, so I only wrote the script and the two stub files. I didn't generate audio, upload it, edit `feed.xml` or commit; the orchestrator does those steps later.
+
+**Files written**
+- `podcasts/biomedical-agentic-ai/scripts/2026-12-12-phospholink-true-but-not-shown-here.md`: 996 spoken words, under the 1,150 cap. I read the full text (25-page PDF) before drafting.
+- The matching `.rss-item.xml` stub, which parses as valid XML with `__LENGTH__`/`__DURATION__` left as placeholders.
+- The matching `.commit-msg` stub: `Episode: PhosphoLink — an AI curation agent maps kinase and phosphatase substrates, and its hardest errors are facts that are true but not shown in the paper`
+
+**What the episode argues.** PhosphoLink is from the University of South Florida (posted to bioRxiv 12-11). It uses GPT-5 to build an open database of about 35,000 kinase- and phosphatase-substrate relationships, each traceable to its source paper.
+- A third of those relationships aren't in any of the seven existing resources it merged. For papers from 2025, 89% of what it found was new, so manual curation has largely stopped keeping up.
+- Most remaining errors are "background statements": things that are true but weren't shown in that paper. The model's confidence score can't catch them.
+- Residue-site mapping allows a five-residue fudge, and the scoring uses the same tolerance, so the benchmark can't see those mistakes. A manual check found 97% accuracy for direct matches and 70% for corrected sites.
+- The graph's links don't record whether one protein activates or inhibits the next.
+
+**How it was picked**
+- bioRxiv/medRxiv, 12-08 to 12-12, swept day by day: 1,240 new records, 104 keyword matches. Full text came through first try, so the Cloudflare block on bioRxiv is still gone.
+  - **PhosphoLink, chosen** — https://www.biorxiv.org/content/10.64898/2026.12.09.772746v1
+  - AgenticCRE (Biohub, multi-agent enhancer design, two validated in zebrafish), full text pulled — https://www.biorxiv.org/content/10.64898/2026.12.08.772396v1
+  - BioGPT workspace (Harbin; matched Claude Code and Codex on 31 benchmark questions at twice the runtime), full text pulled — https://www.biorxiv.org/content/10.64898/2026.12.05.771581v1
+  - Not opened: Studyflow (`…772174`), LeukoFlux (`…772087`), Pinocchio (`…770563`), OpenMS Skills (`…772098`), and medRxiv VERITUM (`…26369774`), GraftScope (`…26369688`).
+  - **Dropped for good:** "Autonomous de novo protein binder design with Claude" (`…770055`). It's the bioRxiv posting of Anthropic's August study, which two other shows covered on 08-19 and 08-20.
+- arXiv (shared cache): 500 entries covering only 12-09 and 12-10, because the cache is capped; 36 matches.
+  - Agent-written GPU molecular dynamics engine (2612.15283): too close to yesterday's Sextant episode, so I held it for a later day.
+  - Also considered: EpiParamAgent (2612.16120), PXR QSAR human-agent study (2612.15914), Portable Units of Knowledge (2612.15769), Knowledge-Context Protocol (2612.16751).
+- PubMed (entry date 12-07 to 12-12): 28 results.
+  - The Cell Genomics agentic pharmacogenomics paper is Cell Press, which can't be read from this host.
+  - The Nature Communications "agentic intelligent data engine" paper and EcoXAI weren't stronger picks.
+- ChemRxiv, news, and the funder pages: I only ran one general news search for December agent launches. It found nothing in the window. I didn't run the ChemRxiv site search or check the ARPA-H, NIH, NSF and HHS news pages this run.
+- No source failed.
+
+I also added today's notes and runners-up to the show's run log in memory.
+=== 2026-12-12T02:04:32-08:00 done  biomedical-agentic-ai (exit 0) ===
