@@ -5935,3 +5935,46 @@ Shortlist (★ = chosen):
 - Latent Space, "Web Time Travel" (Dec 8) — https://latent.space/p/time-travel/
 - Interconnects, "RSI's human factors" (Dec 7) — https://www.interconnects.ai/feed
 === 2026-12-10T02:36:34-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-12-11T02:30:18-08:00 start jinglin-ai-pulse ===
+I wrote today's episode, "rule, norm, canon." `SKIP_TTS=1` was set, so I made the script and the two stub files only. I didn't generate audio, publish, edit `feed.xml` or commit. The batch job will handle those.
+
+**Files written (in `podcasts/jinglin-ai-pulse/scripts/`):**
+- `2026-12-11-rule-norm-canon.md`: about 1,990 spoken words, roughly 12–13 minutes. No URLs in the spoken part.
+- `2026-12-11-rule-norm-canon.rss-item.xml`: has the `__LENGTH__` and `__DURATION__` placeholders; the XML parses.
+- `2026-12-11-rule-norm-canon.commit-msg`
+
+**What's in the episode:**
+- **Lead:** the TRACE Act, a House bill introduced Dec 9 that would require ID checks to download covered open models, compared with the viral posts about it. Two claims don't match the bill text:
+  - The $10,000 user fine applies only to knowingly giving false information, not to downloading without ID.
+  - Microsoft's Dec 8 proposal put the identity checks at cloud providers, not at downloads.
+
+  The clause that matters most for Ollie: fine-tunes of a Chinese base model like Qwen or DeepSeek are covered above a parameter threshold the Commerce Department sets later.
+- **Second topic:** Anthropic's study finding its teams of agents act like natural bureaucrats. They add rules far more often than they delete them.
+- **Third topic:** DeepMind's AlphaFold Kinome, which predicts which kinase phosphorylates a given site. I read the preprint, not just the blog post.
+- **Money:** Magic turned down a $10B valuation to become Longrun, an alignment lab, with Soumith Chintala's rebuttal and the founder's reply.
+- **Deep cut:** Ken Stanley on The Cognitive Revolution (Dec 10, published transcript) on why objectives block discovery.
+
+**Candidate funnel**
+
+Sources:
+- **X/Twitter:** read about 15 posts via fxtwitter (open-weight bills, Magic, Andy Hall, Gaberil). Search on X itself is still blocked.
+- **Hacker News:** 52 stories since Dec 9 with more than 120 points; 9 relevant to the show.
+- **Latent Space:** 11 feed items; the Dec 10 AINews issue was used to check which stories several accounts were discussing.
+- **Podcasts:** checked 9 feeds; Gradient Dissent's newest episode is from August, and Redpoint's feed returned nothing.
+- **Failed:** Politico (Cloudflare challenge page, also through jina), Reuters (captcha).
+
+Shortlist:
+- ✅ TRACE Act, Gottheimer's release plus bill text — https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools
+- ✅ Microsoft, "AI safety can't wait" — https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/
+- ✅ Anthropic multi-agent governance — https://www.anthropic.com/research/multi-agent-governance
+- ✅ AlphaFold Kinome — https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/
+- ✅ Magic → Longrun — https://www.ericsteinberger.org/alignment-pivot
+- ✅ Ken Stanley on The Cognitive Revolution — https://www.cognitiverevolution.ai/ai-am-make-me-a-million-frontier-models-1026-leopold-s-black-hole-the-rise-of-open-ended-ai/
+- ✗ Gaberil, "Claude hid its reasoning in a made-up language": it comes from the Anthropic post covered yesterday, and the passage isn't in that post's text — https://x.com/echinaceous/status/2130878499208724658
+- ✗ DeepSeek $250B IPO: Reuters is captcha-walled and the figure couldn't be confirmed; earlier reports said about $74B — https://news.ycombinator.com/item?id=50842707
+- ✗ Politico on Nvidia and Microsoft vs. open-weight rules: Cloudflare-blocked — https://www.politico.com/news/2026/12/10/nvidia-microsoft-tech-execs-against-new-ai-rules-01203888
+- ✗ GitLab prompt injection, Hendrycks reckless-self-improvement paper, Muse retention numbers, Amca $960M, Runlayer $90M: lower priority
+- ✗ Dwarkesh Kokotajlo/Erdil debate: already covered Nov 28
+
+I also updated the Reuters/captcha memory note: politico.com is blocked the same way, and viral tweets about a bill should be checked against the bill text first.
+=== 2026-12-11T02:38:21-08:00 done  jinglin-ai-pulse (exit 0) ===

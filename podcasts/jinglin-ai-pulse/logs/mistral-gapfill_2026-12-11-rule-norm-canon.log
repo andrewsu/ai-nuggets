@@ -1,0 +1,8 @@
+Script body: 12435 chars; forced=mistral
+  [mistral:en_paul_neutral] chunk 1/5 (2961 chars) -> 189.1s ✓
+  [mistral:en_paul_neutral] chunk 2/5 429 rate-limited (hit 1/8); sleeping 60s
+  [mistral:en_paul_neutral] chunk 2/5 (2956 chars) -> 188.0s ✓
+  [mistral:en_paul_neutral] chunk 3/5 (2827 chars) -> 183.1s ✓
+  [mistral:en_paul_neutral] chunk 4/5 (2991 chars) -> 191.4s ✓
+  [mistral:en_paul_neutral] chunk 5/5 (696 chars) -> 44.6s ✓
+Done: /home/asu/Science/ai-nuggets/podcasts/jinglin-ai-pulse/episodes/2026-12-11-rule-norm-canon.mp3 [mistral] 6,370,785 bytes, 796.3s
