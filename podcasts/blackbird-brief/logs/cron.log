@@ -5059,3 +5059,29 @@ I've written today's Portfolio Watch script and its two stub files. `SKIP_TTS=1`
 - **Not selected:** Capsida gene-therapy death (still paywalled, carry forward), Dianthus, Sobi–Ribo, Source Bio, Roche NLRP3 (already covered), Novartis CAR-T deaths (paywalled), Lilly–Khora, GSK–Oxford.
 - **Carry forward:** a primary source on the Capsida death, and Immunocore's ESMO-IO data on Dec 14, to cover Tuesday.
 === 2026-12-10T02:16:09-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-12-11T02:10:17-08:00 start blackbird-brief ===
+I've written today's Portfolio Watch for Friday, December 11. `SKIP_TTS=1` was set, so I made the script and the two stub files only; I didn't run TTS, publish anything, edit the feed or commit. The batch orchestrator does those steps.
+
+**Files written** (in `podcasts/blackbird-brief/`):
+- `scripts/2026-12-11-portfolio-watch.md`: the script, about 1,500 spoken words (roughly 8 minutes), plus show notes and the candidate funnel.
+- `scripts/2026-12-11-portfolio-watch.rss-item.xml`: the feed item with the length and duration placeholders. It parses as valid XML.
+- `scripts/2026-12-11-portfolio-watch.commit-msg`
+- `state/shipped.jsonl`: four new entries for today's items; the ledger now covers 160 episodes.
+- `memory/blackbird-portfolio.md`: I added one dated bullet each to the VEXAS theme, NuGate and the schizophrenia NewCo, and updated their `_Last update_` dates.
+
+**The episode** (window Dec 7–11; I read a full article or primary release for each item):
+1. **Lead: BMS buys Halia for $1.8B cash** plus one payment tied to a commercial milestone. Halia's drug, ofirnoflast, blocks the NLRP3 inflammasome through the protein NEK7 and is being developed for anemia in lower-risk myelodysplastic syndromes. It was bought on a single-arm Phase 2 in 37 patients: 67% had a blood-count improvement, and 10 of 18 transfusion-dependent patients stopped needing transfusions for at least 8 weeks.
+   - **VEXAS:** the same "inflammation is killing blood stem cells" argument now has a price.
+   - **Gout:** this is the third big-pharma move into this inflammasome pathway this year, so the inflammation approach to gout is crowded.
+   - **Parkinson's:** BMS's release didn't mention Halia's LRRK2 inhibitor, which could come up for license.
+2. **NuGate: Voyager dropped its tau antibody, VY7523.** It cut tau in spinal fluid by more than 70% but did not slow the build-up of tau in the brain on PET scans. The takeaway for NuGate's pre-IND plan is to pair the target-engagement marker with a downstream damage marker such as neurofilament, rather than leaning on how much the target was knocked down.
+3. **Schizophrenia NewCo: Lilly's DMT cheek film hit its Phase 2** in treatment-resistant depression. It doesn't compete with the GPR52 program, but it puts Lilly on the NewCo's list of psychiatry buyers.
+
+**Gaps and notes:**
+- **Capsida trial-death details:** dropped again. Both readable sources are paywalled, and this item has now been carried forward since December 6.
+- **Dedup filter missed a repeat:** the automated check passed a story we already shipped on December 9 under a different outlet's URL (Epana). I caught it by searching recent scripts for the topic, but the filter alone would have let it through.
+- **Failed sources:** Fierce Biotech returned only a stub page, and BioPharma Dive's article pages are blocked by Cloudflare.
+- **Leftover files:** there are untracked `2026-11-19-portfolio-watch` stub files from an earlier run in `scripts/`. I left them alone; they may need cleaning up.
+
+I also added today's source-access notes to my memory file.
+=== 2026-12-11T02:17:17-08:00 done  blackbird-brief (exit 0) ===
