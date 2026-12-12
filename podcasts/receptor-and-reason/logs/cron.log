@@ -7143,3 +7143,40 @@ The dedup pass is what shaped the day: the five medRxiv items I would have led w
 
 One editorial judgment worth flagging: the lead is an opioid-heteromer story one day after an opioid-heteromer lead. I kept it because the therapeutic sign is *opposite* — disrupting this pair raises intake, in mice and in rhesus — and wrote the contrast into the item explicitly rather than letting it read as repetition.
 === 2026-12-11T02:55:09-08:00 done  receptor-and-reason (exit 0) ===
+=== 2026-12-12T02:40:13-08:00 start receptor-and-reason ===
+I wrote the 12-12 Receptor & Reason episode. `SKIP_TTS=1` was set for this run, so I only wrote the script and the two stub files. I did not generate audio, publish, edit `feed.xml` or commit; `publish_pending.py` does those after the batch audio run.
+
+**Files written**
+- `podcasts/receptor-and-reason/scripts/2026-12-12-receptor-and-reason.md`: 12 items, about 2,650 words (roughly 14–15 minutes).
+- `.rss-item.xml` stub with `__LENGTH__` and `__DURATION__` placeholders. It parses as valid XML.
+- `.commit-msg` stub.
+- The 12 picks are appended to `state/shipped.jsonl` (now 196 episodes). I ran the final roster through the dedup check with yesterday's lead added as a control. The control was dropped and all 12 picks passed.
+
+**Theme:** a single number keeps hiding the shape of what matters. One item is a deliberate counterexample, where the shape really does collapse onto one number.
+
+**Candidate funnel**
+- **bioRxiv/medRxiv:** pulled day by day for 12-05 to 12-12. 2,197 records, 1,109 first versions in the window, 139 passed the relevance filter, 124 after dedup. All 11 full-text fetches worked on the first try.
+- **Journals (Crossref, 44 journals):** 722 items, 109 passed the relevance filter, 103 after dedup. *Neuropsychopharmacology* returned nothing again.
+- **arXiv:** this is a partial gap. The shared cache only covered 12-09 and 12-10 (171 hits). One live query for the q-bio categories added coverage back to 12-05, so nothing posted 12-11 or later was seen. 103 candidates were fresh after dedup.
+- **Wiley** pages hit a CAPTCHA even through the reader proxy, so the GPT-based popPK paper (`psp4.70381`) stayed abstract-only and is carried over again.
+
+**Chosen (all read in full)**
+1. **LEAD:** Sublocade→Buvidal transfer as profile matching, not dose conversion (Monash population PK simulation): https://www.medrxiv.org/content/10.64898/2026.12.09.26370039v1
+2. Heroin intake patterns in genetically diverse rats predict cue-induced seeking beyond total intake: https://www.biorxiv.org/content/10.64898/2026.12.09.772725v1
+3. Seven-behavior alcohol dependence in 1,024 genetically diverse rats: https://www.biorxiv.org/content/10.64898/2026.12.09.772723v1
+4. ENIGMA alcohol use disorder brain "subtypes" reduce to one severity axis: https://www.biorxiv.org/content/10.64898/2026.12.06.771389v1
+5. All of Us whole-genome alcohol use disorder meta-analysis, 1.3 million people: https://www.medrxiv.org/content/10.64898/2026.12.08.26369971v1
+6. CYP2D6 calls from sequencing agree 55–81% depending on the tool (Aldy, Stargazer, Cyrius): https://www.biorxiv.org/content/10.64898/2026.12.09.771191v1
+7. "Laundered deaths": a reported death risk after stopping GLP-1 drugs is reverse causation: https://www.medrxiv.org/content/10.64898/2026.12.08.26369977v1
+8. Cryo-EM structures of monoamine transporters bound to desvenlafaxine, ansofaxine and lumateperone: https://doi.org/10.1038/s41467-026-79777-y
+9. Anesthetic traveling waves in macaque EEG under propofol, sevoflurane and esketamine: https://www.biorxiv.org/content/10.64898/2026.12.08.772141v1
+10. Review of AI/ML prediction of human pharmacokinetics (CPT: Pharmacometrics & Systems Pharmacology): https://doi.org/10.1002/psp4.70386
+11. AI agents write a faster GPU molecular dynamics engine: https://arxiv.org/abs/2612.15283
+12. **Closer:** an LLM interviewer for presence hallucinations (EPFL): https://arxiv.org/abs/2612.09258
+
+**Read in full but cut for length:** 2026.12.09.772628 (juvenile isolation and accumbens dopamine), 2026.12.07.771932 (intranasal insulin, third carry-over), 2026.12.06.771753 (multi-channel heart-rhythm risk screening).
+
+**Dedup-clean, not fetched:** Trpv2 and cocaine self-administration (`s00213-026-07233-2`), cocaine-cue reconsolidation (*J Neurosci* 1379-26), ketamine EEG complexity (*NeuroImage*), the AJP piece on psychedelic trial placebo concerns, `arxiv:2612.10017`, `arxiv:2612.09095`.
+
+I updated the rolling deferral note in memory with today's state and refreshed its index line, which still said bioRxiv was blocked.
+=== 2026-12-12T02:50:40-08:00 done  receptor-and-reason (exit 0) ===
