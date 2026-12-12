@@ -7777,3 +7777,66 @@ Both RSS items parse as valid XML.
 
 I added today's notes on which sources worked and failed to the news-source memory file.
 === 2026-12-11T02:27:00-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-12-12T02:20:11-08:00 start calibr-briefing ===
+I've written both of today's scripts and their RSS and commit-message stub files. Because `SKIP_TTS=1` was set, I didn't run TTS, publish anything, edit the feed or commit. The batch job will handle audio, publishing and the commit.
+
+**Files written** (in `podcasts/calibr-briefing/scripts/`; each has a `.rss-item.xml` and a `.commit-msg` next to it, and both XML stubs parse):
+- `2026-12-12-pharma-headlines.txt` (about 1,150 words)
+- `2026-12-12-pinnacle-oral-tslp-reverse-merger-spotlight.txt` (about 1,500 words, the same length as yesterday's spotlight)
+
+**Spotlight: Pinnacle Medicines**
+- **The deal:** Pinnacle is going public through an all-stock merger into Artiva, with a $190M private placement led by RA Capital and General Atlantic. Foresite Capital is in that placement and co-led Pinnacle's $89M Series B in March, so it's a direct portfolio story.
+- **The drug:** The lead, PMC-1116, is a pill designed to block TSLP in asthma and COPD, the job Tezspire does as an injection.
+- **What the episode covers:**
+  - how the deal is built: Artiva returns about $240M to its own holders, so Pinnacle gains a listing but no cash from it
+  - why ring-shaped peptides can work as pills, with this year's Icotyde and Lipfendra approvals as precedent
+  - the competition, which is TSLP antibodies dosed as rarely as twice a year
+  - the biomarker bar the 2027 Phase 1 data will need to clear
+  - the questions for Foresite and Calibr
+
+**Headlines** (all from Friday unless noted):
+- Pinnacle and Artiva
+- BioNTech and its founders' new company, Arife, have called off their planned deal
+- Niroda launched with $195M to compete with Vertex's Journavx in pain
+- The FDA pushed Corcept's relacorilant decision back to March 17
+- Takeda's capital markets day (held Thursday)
+- An EU committee rejected Merck KGaA's pimicotinib because a rival already holds orphan exclusivity, not over efficacy
+- Sun Pharma closed its purchase of Organon
+- Congress passed a stopgap spending bill whose health package leaves out PBM reform
+- The look-ahead covers ASH, Vanda's decision due today, Gilead's anito-cel decision by December 23, and Hansa on December 19
+
+**Gaps and judgment calls:**
+- Fierce Biotech and Fierce Pharma were completely blocked: homepage, RSS feed and the jina proxy all hit Cloudflare. I used Endpoints, BioSpace, BioPharma Dive, STAT, GEN, BioWorld and the primary press releases instead.
+- ASH data won't be public until 7 a.m. Central, after this run, so ASH appears only in the look-ahead. Sunday's run should pick up the results.
+- I left out claims I couldn't confirm from a source I could read:
+  - which EU drugs got positive opinions (only the pimicotinib rejection is in)
+  - the details of AstraZeneca's Phase 3 breast cancer miss
+  - Medicare telehealth in the stopgap bill
+  - the companies that licensed Niroda's drugs (cited to Endpoints only)
+- No named sell-side analysts have commented on Pinnacle, and the spotlight says so. The 19% Artiva share move and the roughly $700M valuation come from aggregator sites and are worded as "reported."
+- Leftover 2026-11-19 stub files from an earlier run are still in `scripts/`. I didn't touch them, but the batch publisher may pick them up.
+
+I also added a dated note to the news-source memory file: Fierce was fully blocked, `grep -c` miscounts single-line RSS feeds, and ASH's embargo lifts after the Saturday cron.
+
+**Candidate funnel**
+- Endpoints feed: 24 items scanned, 10 from Friday, 8 used.
+- BioSpace all-news feed: 20 scanned, 4 from Friday, 3 used.
+- BioSpace press releases: 10 scanned, 1 used (Sun/Organon).
+- STAT: 20 scanned, 3 relevant.
+- GEN: 10 scanned, 0 new.
+- BioPharma Dive: 10 scanned, 3 relevant.
+- Fierce: failed (Cloudflare on the homepage, RSS and jina), skipped.
+
+Shortlist:
+- **Chosen, spotlight and headline 1:** Pinnacle/Artiva and the $190M placement (https://www.globenewswire.com/news-release/2026/12/11/3419805/0/en/artiva-biotherapeutics-and-pinnacle-medicines-announce-merger-agreement-to-advance-a-pipeline-of-oral-macrocyclic-peptide-medicines-for-chronic-diseases.html)
+- **Chosen:** BioNTech–Arife deal called off (https://www.biospace.com/business/trouble-in-the-biontech-family-as-newco-alliance-with-founders-falls-apart)
+- **Chosen:** Niroda's $195M launch (https://www.biopharmadive.com/news/niroda-pain-sodium-ion-channels-clive-meanwell/876987/)
+- **Chosen:** Corcept relacorilant delayed to March 17 (https://www.hcplive.com/view/fda-extends-relacorilant-review-for-hypercortisolism-to-march-2027)
+- **Chosen:** Takeda capital markets day (https://www.biospace.com/business/takedas-julie-kim-era-will-see-sharpened-focus-on-narcolepsy-i-i-and-oncology)
+- **Chosen:** EU committee rejects pimicotinib (https://www.bioworld.com/articles/735894-ten-yes-and-a-single-no-in-emas-chmp-opinion-rollout)
+- **Chosen:** Sun Pharma closes Organon (https://www.biospace.com/press-releases/sun-pharma-completes-acquisition-of-organon-creating-a-top-25-global-pharmaceutical-company)
+- **Chosen:** Stopgap bill's health package (https://www.statnews.com/2026/12/11/congress-stopgap-funding-bill-health-care/)
+- **Chosen, quick hits:** Novo Nordisk Foundation's new CEO; Zealand and Alumis medical chiefs stepping down
+- **Chosen, look-ahead:** ASH preview and anito-cel (https://www.biospace.com/drug-development/gilead-car-t-verdict-looms-over-ash-as-multiple-myeloma-showdown-shapes-up)
+- **Dropped:** AstraZeneca's Phase 3 breast cancer miss (couldn't confirm details); Lexicon (no new event); Kakkis (already covered 12-08); MBX (covered 12-10); NIH Ozempic study and Novartis CEO interview (paywalled or off-target)
+=== 2026-12-12T02:26:58-08:00 done  calibr-briefing (exit 0) ===
