@@ -7121,3 +7121,25 @@ Episode written. `SKIP_TTS=1`, so per PIPELINE.md I stopped at the script plus t
 
 **Deferred with full text already on disk:** opioid subjective-effects genetics (`2026.12.04.26369710`, cut only for length), geroscience trial endpoints + LLM validation (`2026.12.05.26369752`), cortico-habenular effective connectivity (`2026.12.03.771046`). Three preprints freed by the unwalling (`770525`, `770749`, `770591`) are now fetchable but ageing out of the 7-day window — next run or drop. Both memory notes updated.
 === 2026-12-10T02:55:41-08:00 done  receptor-and-reason (exit 0) ===
+=== 2026-12-11T02:40:19-08:00 start receptor-and-reason ===
+Episode written. `SKIP_TTS=1` was set, so I wrote the script plus the two stub files and stopped there — no TTS, no R2 publish, no feed edit, no commit.
+
+**Files written**
+- `podcasts/receptor-and-reason/scripts/2026-12-11-receptor-and-reason.md` — 3,179 spoken words (~17.5 min), 12 items
+- `…2026-12-11-receptor-and-reason.rss-item.xml` (placeholders intact, XML validated)
+- `…2026-12-11-receptor-and-reason.commit-msg`
+- Ledger appended: 12 keys, 195 episodes
+
+**Candidate funnel**
+
+- **bioRxiv + medRxiv** (details API, per-day cursor loop, 12-04→12-11): 1,487 v1 in-window records → 136 above keyword threshold 8 → **119 fresh** after dedup (17 already shipped).
+- **Crossref journals** (37 electronic ISSNs, from-created-date 12-04): 900 articles → 123 above threshold 9 → **53 fresh** (3 shipped, 1 title match — the supramammillary VGluT2 second-DOI trap, third run running). 8 ISSNs returned `Resource not found`; a second pass with their print ISSNs recovered Biological Psychiatry, PNPBP, Neuropharmacology, Neuron, Cell Systems, Drug Discovery Today, Schizophrenia Bulletin. *Neuropsychopharmacology* returned 0 for the 19th consecutive run.
+- **arXiv**: shared `/tmp` cache present but 500-capped to 12-09 + 12-10 only (2-day slice, logged, not retried) → 37 bio+agentic hits, all fresh.
+- **Retrieval**: bioRxiv Cloudflare wall still down — `curl` + Safari UA on `.full.pdf` + `mutool` went 14/14 at 20s spacing. Science Advances full text via Europe PMC `fullTextXML`.
+
+The dedup pass is what shaped the day: the five medRxiv items I would have led with (two ketamine imaging studies, the orexin/synucleinopathy pair, hippocampal E/I in schizophrenia, ibogaine reward circuit) had all shipped already.
+
+**Chosen (12):** GPR151–MOR heteromer *(lead)* · opioid subjective-response GWAS (n=169,268) · LHb fentanyl miniscope · LHb epoxide/GPR40 · insular brevican · striatal Patch-seq vs D1/D2 · human D1/D2 PET · astrocytic GlyT1 · anti-NMDAR1 IgM · HTR1B antagonist in AML · DMT vs breathwork · EEG foundation-model audit.
+
+One editorial judgment worth flagging: the lead is an opioid-heteromer story one day after an opioid-heteromer lead. I kept it because the therapeutic sign is *opposite* — disrupting this pair raises intake, in mice and in rhesus — and wrote the contrast into the item explicitly rather than letting it read as repetition.
+=== 2026-12-11T02:55:09-08:00 done  receptor-and-reason (exit 0) ===
