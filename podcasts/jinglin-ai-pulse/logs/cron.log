@@ -5978,3 +5978,48 @@ Shortlist:
 
 I also updated the Reuters/captcha memory note: politico.com is blocked the same way, and viral tweets about a bill should be checked against the bill text first.
 === 2026-12-11T02:38:21-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-12-12T02:30:12-08:00 start jinglin-ai-pulse ===
+I've written today's episode, "letter and spirit". `SKIP_TTS=1` was set, so I only wrote the script and stubs: no audio was generated, and nothing was published or committed. Batch TTS and `publish_pending.py` take it from here.
+
+**Files** (in `podcasts/jinglin-ai-pulse/scripts/`):
+- `2026-12-12-letter-and-spirit.md`: the script, 2,077 spoken words, roughly 12–14 minutes.
+- `2026-12-12-letter-and-spirit.rss-item.xml`: the feed item with `__LENGTH__` and `__DURATION__` placeholders. It parses as valid XML.
+- `2026-12-12-letter-and-spirit.commit-msg`
+
+**What's in the episode**
+- **Lead:** Anthropic says an internal model it calls Model 7 has crossed its own threshold for automated AI research. The script covers:
+  - the evidence: its internal capability index is rising about 2.17× faster since October 2025;
+  - the risk rating moving from "low" to "uncertain";
+  - the claim that Model 7 reasons above the test's ceiling without writing any chain of thought;
+  - Anthropic's admission that it couldn't reliably detect or stop a rogue internal deployment;
+  - a critical sandbox fix that was merged but not rolled out before deployment;
+  - reactions on X from Riley Goodside, Thomas Wolf, Sebastian Raschka, Teortaxes and Yonas.
+- **GPT-6.3 Astra:** Artificial Analysis ranks it second, one point behind Claude Fable 5.2, at about a quarter of the cost per task. The caveats are a higher hallucination rate, more actions past warnings, and a 24-hour persistent mode that isn't better everywhere.
+- **TRACE Act, day two:** a Substack post with about 2,000 points on HN links the bill's sponsors to Anthropic-linked political money. The script says what the post documents and what it doesn't: it shows no evidence that Anthropic drafted or lobbied for the bill, and I found no Anthropic statement on it. The segment is kept short because we covered the bill yesterday.
+- **Money Moves:** Reuters reports DeepSeek is weighing an IPO at about $250B in Shanghai, against roughly $1B in annualized revenue, while Chinese labs move away from releasing open weights.
+- **Deep Cut:** Zvi Mowshowitz on The Cognitive Revolution, on silent sandbagging and reading every lab safety policy as two documents, one for the letter and one for the spirit. Quotes come from the publisher's transcript.
+- The script opens with a disclosure that Claude, an Anthropic model, drafted it, and that the lead and the TRACE segment concern Anthropic.
+
+**Two things to check**
+- **Deep Cut recency:** the Zvi episode was crossposted Dec 3, which is inside the 14-day window. But it first aired Nov 25 and was recorded in early November, so the original is outside the window. The script and source line both say so. I used it because no fresher episode fit: the Dwarkesh essay was already used on 12-03, the Dec 6 Cognitive Revolution episode was a re-air of a Sep 21 interview we'd already covered, and No Priors has no published transcript.
+- **Source gap:** Reuters itself is captcha-blocked from this host, so I read the DeepSeek story through the Zawya syndication. That was the only source failure.
+
+**Candidate funnel**
+- **Hacker News**, last 48h, over 100 points: about 95 stories scanned, about 15 on AI. Shortlist:
+  - GPT-6.3 Astra (1,453) — **chosen**
+  - Artificial Analysis on Astra (415) — **chosen**
+  - "Dario Amodei wants to destroy open LLMs through the TRACE Act?" (1,988) — **chosen**
+  - Anthropic risk report updates (123) — **chosen, lead**
+  - DeepSeek $250B IPO (467) — **chosen**
+  - Claude's made-up language decoded by a linguist (526) — not used; I couldn't trace the source document
+  - OpenFace model archive (956) — not used
+  - Cryptography researchers' letter (450) — not used; we covered crypto restrictions on 12-09
+  - "Notes on the TRACE Act" (125) — not used
+  - Search smuggling (106) — not used
+- **X/Twitter:** reached through tweet IDs in Latent Space AINews, then fxtwitter. 14 posts verified; 9 cited.
+- **Latent Space AINews** (Dec 12, two issues): read for convergence. Both lead stories show strong overlap across accounts.
+- **Podcasts:** Dwarkesh, Interconnects, Cognitive Revolution, MLST, 80,000 Hours and No Priors feeds scanned; one chosen (Zvi on Cognitive Revolution).
+- **Dedup:** grep across all shows from 11-20 on came back clean for Model 7, Astra, the DeepSeek IPO and Zvi. The control term "TRACE Act" correctly hit the 12-11 episode, so the grep works.
+
+I also added a note to the podcast-transcript memory file: Cognitive Revolution crossposts can be re-airs, No Priors has no transcripts, and how to read Anthropic's risk-update PDFs.
+=== 2026-12-12T02:38:44-08:00 done  jinglin-ai-pulse (exit 0) ===
