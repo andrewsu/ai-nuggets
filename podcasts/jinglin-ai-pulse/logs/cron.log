@@ -6023,3 +6023,52 @@ I've written today's episode, "letter and spirit". `SKIP_TTS=1` was set, so I on
 
 I also added a note to the podcast-transcript memory file: Cognitive Revolution crossposts can be re-airs, No Priors has no transcripts, and how to read Anthropic's risk-update PDFs.
 === 2026-12-12T02:38:44-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-12-13T02:30:13-08:00 start jinglin-ai-pulse ===
+I wrote the Dec 13 episode script and its two stub files. `SKIP_TTS=1` was set, so I didn't run TTS, publish, edit `feed.xml` or commit; the batch orchestrator will do those.
+
+**Files** (in `podcasts/jinglin-ai-pulse/scripts/`):
+- `2026-12-13-the-checkable-part.md`: about 2,220 spoken words, roughly 14 minutes. That's slightly over the 2,200-word target.
+- `2026-12-13-the-checkable-part.rss-item.xml`: uses the `__LENGTH__` / `__DURATION__` placeholders; the XML parses.
+- `2026-12-13-the-checkable-part.commit-msg`
+
+**Theme: which part of the work did anyone actually check.**
+- **Lead:** OpenAI released a dozen claimed proofs, including Riemann (extended to every number field), abc and Schanuel, five days after Alpöge's Claude-assisted announcement, which gave statements without proofs. Andrew Sutherland at MIT re-ran the Lean proofs and every check passed. He notes that whether the formal statements match what the papers claim is a separate question.
+- **Twitter Pulse:** Dan Shapiro's "search smuggling" study, and AI-run audits of the research literature (Handmer's Alzheimer's image reuse; Elton and Blacklight's seed-42 data).
+- **Money:** Exa raised $500M at a $7B valuation. The WSJ reports OpenAI's business product ran 42% behind its Q4 goal in November.
+- **Deep Cut:** Lovable CTO Fabian Hedin on Latent Space × Syntax, quoted from the publisher's transcript.
+
+**Candidate funnel**
+- **Hacker News** (stories from the last 60 hours with more than 80 points): 87 scanned, 14 AI-relevant. Dropped as already covered: the TRACE Act, GPT-6.3 Astra, Anthropic's pretraining-misalignment post (12-10) and its risk-report update. Dropped for lack of substance: the Claude DRM shutdown and the made-up-language thread.
+- **X via fxtwitter:** read Roberts and Altman, the reply thread on Roberts's post, and Alpöge's Dec 7 thread. Zefan_Cai and other timelines can't be read from this host.
+- **Mastodon:** Tao's Dec 9 post was used. His "Math 2.0" thread was skipped because it already ran on 12-07.
+- **Unverified, not used:**
+  - A Hector Pasten quote that showed up only in aggregator writeups.
+  - A claim that Alpöge withheld a key definition.
+- **Money:** Exa ✔. Rogo ($400M at $3.75B) and Conduct were left out. The WSJ follow-up on OpenAI is in as a short item, since the $50B run-rate story already ran in early December.
+- **Podcasts** (9 feeds checked; WhynotTV skipped as stale): Latent Space Lovable ✔. Already used: Zvi, Ode, Artificial Analysis v5, Multiply, Interconnects #21, Avigad, Dwarkesh. No transcript: No Priors with Scott Wu. Outside the 14-day window: TWIML with Graepel.
+- **Shortlist:**
+  - ✔ OpenAI Dec 12 math drop — https://github.com/openai/math/blob/main/history.md#december-12-2026
+  - ✔ Sutherland's ERH verification — https://math.mit.edu/~drew/erh/
+  - ✔ Search smuggling — https://www.danshapiro.com/blog/2026/12/search-smuggling/
+  - ✔ Handmer, Alzheimer's images — https://science.caseyhandmer.com/alzheimers/
+  - ✔ Elton, RNG detection — https://moreisdifferent.blog/p/detecting-random-number-generator
+  - ✔ Exa Series D — https://exa.ai/blog/announcing-series-d
+  - ✔ OpenAI WSJ follow-up — https://stockanalysis.com/news/openai-misses-business-revenue-goal-42-percent/
+  - ✔ Latent Space Lovable — https://latent.space/p/lovable
+  - ✗ Seagate sells out its 2027 HDD supply — https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd (no room)
+  - ✗ Texas data centres without customers — FT (paywalled)
+
+Main sources:
+- [OpenAI math repo history](https://github.com/openai/math/blob/main/history.md#december-12-2026)
+- [Sutherland ERH check](https://math.mit.edu/~drew/erh/)
+- [Search smuggling](https://www.danshapiro.com/blog/2026/12/search-smuggling/)
+- [Exa Series D](https://exa.ai/blog/announcing-series-d)
+- [Menlo on Exa](https://menlovc.com/perspective/search-is-different-in-the-ai-era-our-investment-in-exa/)
+- [OpenAI revenue (WSJ via StockAnalysis)](https://stockanalysis.com/news/openai-misses-business-revenue-goal-42-percent/)
+- [Latent Space Lovable](https://latent.space/p/lovable)
+
+Writeups I used to find the primary sources (not cited in the script):
+- [officechai](https://officechai.com/ai/openai-releases-its-own-proofs-of-the-riemann-hypothesis-and-abc-conjecture-days-after-claude-assisted-claims/)
+- [cellcog](https://cellcog.ai/blog/openai-abc-riemann-proofs/)
+- [Fortune on OpenAI revenue](https://fortune.com/2026/12/04/openai-revenue-stagnates-report-gpt-6-2-model/)
+=== 2026-12-13T02:38:43-08:00 done  jinglin-ai-pulse (exit 0) ===
