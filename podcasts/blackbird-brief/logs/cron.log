@@ -5123,3 +5123,25 @@ I wrote the script and its two stub files for today's Portfolio Watch (Saturday 
   - Congress's stopgap funding bill and health package: STAT+ paywalled. Check next run whether it touches priority review vouchers.
   - No line to a Blackbird program, so skipped: Takeda's orexin strategy, Gilead CAR-T at ASH, Disc Medicine, Artiva–Pinnacle merger, NIH long-COVID semaglutide study, Capricor, Moderna, Evolyra, Neion, Silexion.
 === 2026-12-12T02:15:50-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-12-13T02:10:12-08:00 start blackbird-brief ===
+Both of today's episodes are written as scripts plus stubs. `SKIP_TTS=1`, so per PIPELINE.md I did not run `gen_tts.py`, `publish_episode.sh`, edit `feed.xml`, or commit — the orchestrator does that after batch TTS.
+
+**Files written**
+- `podcasts/blackbird-brief/scripts/2026-12-13-radar-gdf15-aged-tumor-immunity.md` (3,402 words) + `.rss-item.xml` + `.commit-msg`
+- `podcasts/blackbird-brief/scripts/2026-12-13-portfolio-watch.md` (3,076 words) + `.rss-item.xml` + `.commit-msg`
+- `state/shipped.jsonl`: two lines appended (163 episodes, 807 unique keys)
+- `memory/blackbird-portfolio.md`: edited in place — Adventris (+GDF-15 lead), Mao lab (+Azalea primate data vs the confinement claim), Aletira (+PRV economics, +Rhythm exit comparable), Crone BCI entry rewritten as a **closed** deferral
+
+**Sourcing Radar (Sunday) — picks**
+1. **LEAD** — *Targeting Aging-Associated GDF-15 Enhances Antitumor Immunity in Pancreatic Cancer*, bioRxiv 10.64898/2026.12.06.767341 (JHU Oncology; Zabransky corresponding, Jaffee/Zaidi/Yarchoan co-authors; the paper discloses Adventris's JHU license, and a CatalYm employee is a co-author). Host age, not antigen quality, may set the ceiling; the licensable object is the combination/selection biomarker, not the molecule.
+2. EGF-family proteins as *Borrelia* chemoattractants turned into complement-killing Fc fusions, 10.64898/2026.12.07.772002 (Hart lab, JHU Lyme Institute) — targeting ligand, not yet a drug.
+3. Astrocytic TGF-β in brain aging, 10.64898/2026.12.09.772592 — included as a filter illustration, explicitly not a build.
+- **Deferral closed:** the Crone micro-ECoG BCI preprint finally read in full (bioRxiv `.full.pdf` was open today). It's Precision Neuroscience's Layer 7 device with 12 stockholding authors — landscape, not a sourcing lead.
+
+**Portfolio Watch — items**
+1. **LEAD** — Azalea's ASH abstract 280: single IV dose, no lymphodepletion, complete circulating B-cell clearance in 4 cynomolgus and 9/10 rhesus by day 10, lymph-node and marrow clearance by day 14. Reads for Winnow (depth benchmark), Mao/VINCIT (third strike against the spatial-confinement claim), Aletira (promoterless cassette). Umoja's first human in vivo CAR-T data are tonight.
+2. AstraZeneca reportedly nearing ~$10B for Rhythm — flagged throughout as **reported, not confirmed**.
+3. PRVs now ~$200M average; Bennet–Moody permanence bill introduced 12-02.
+
+**Funnel:** bioRxiv+medRxiv day-by-day sweep Dec 5–12 → 2,299 records, 26 v1 partner-institution hits; news via BioSpace (26 news + 34 PRs), STAT/BioPharma Dive/Endpoints RSS, Google News topic queries, WebSearch. Fierce Biotech RSS 403'd and globenewswire 403'd on direct curl — both routed via r.jina.ai, no recall loss. Dedup: 12 candidates → 11 fresh, with the 12-12 Kiniksa URL as the control term, correctly dropped.
+=== 2026-12-13T02:25:03-08:00 done  blackbird-brief (exit 0) ===
