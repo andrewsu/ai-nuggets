@@ -7350,3 +7350,27 @@ I wrote today's Biomedical Agentic AI episode, on **PhosphoLink**. `SKIP_TTS=1` 
 
 I also added today's notes and runners-up to the show's run log in memory.
 === 2026-12-12T02:04:32-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-12-13T02:00:11-08:00 start biomedical-agentic-ai ===
+Episode written in SKIP_TTS stub mode (no TTS, no publish, no feed edit, no commit — per PIPELINE.md).
+
+**Shipped:** `podcasts/biomedical-agentic-ai/scripts/2026-12-13-agenticcre-graded-on-decisions-not-sequences.md` (1,036 spoken words, cap 1150), plus `.rss-item.xml` (XML-validated) and `.commit-msg` stubs.
+
+**Pick:** AgenticCRE — *Agentic framework for cis-regulatory element design* (bioRxiv `10.64898/2026.12.08.772396`, posted 2026-12-11, Yang Joon Kim / Loïc Royer, CZ Biohub SF). Full text read via direct Safari-UA curl on `.full.pdf` (27 pp, 15.8k words, no placeholders); bioRxiv Cloudflare wall still down. Novelty search clean.
+
+**Candidate funnel**
+- **bioRxiv + medRxiv** details API, 12-10→12-13, day-by-day cursor loop: 832 records scanned, 706 at version 1, 43 keyword hits. Day 1 ran ~1 page/min; no failures.
+  - AgenticCRE `…772396` — **CHOSEN**
+  - DuoSparse, dual-agent microbial cell factory design `…772503`
+  - KINGS-OWL browser-native RNA-seq suite `…773238`
+  - Agentic AI for herbarium specimen digitization `…772182`
+  - Knowledge-driven gene selection with LLMs for cancer `…772165`
+  - BioJudge-Stress, small LLM verifiers for biomedical QA (medRxiv `…26369979`)
+  - PhosphoLink `…772746` — already shipped 12-12
+- **arXiv** shared cache `/tmp/ai-nuggets-arxiv-cache.xml`: 500 entries, covering only 12-09/12-10 (the usual 500-entry cap). ~180 bio+agentic hits; nothing beating the pick. Runners-up still open: KCP for Chemistry (2612.16751), EpiParamAgent (2612.16120), Portable Units of Knowledge (2612.15769), From AI-ready to Agent-ready (2612.14701).
+- **PubMed** 5-day `edat` window, keyword-filtered: 224 records. Nearest on-brief: *Agentic intelligent data engine for scientific LLMs* (Nat Commun), *Embodied intelligence enables agentic automation in microscopy* (Nat Methods), *Authored skills improve accuracy in agentic pharmacogenomics* (Cell Genomics — Elsevier full text blocked from this host, and close to the 12-02 HPA-skill episode). None displaced the pick.
+- **ChemRxiv / news / funder pages**: no in-window agentic-biomedical item of comparable weight; AgenticCRE was decided before spending further budget there — noting it as a partial-coverage gap for this run.
+
+**Why it won:** dead-center for the brief (multi-agent + biomedical discovery + open atlases and tools), it has in-vivo validation rather than only benchmarks, and its real contribution is an evaluation design — grading the agent's reasoning trace against five human experts, then showing that the agent's worst scores land exactly where expert inter-rater agreement collapses, and that LLM grader personas are 34–37 points more lenient on precisely those items.
+
+Dedup: clean across all shows for AgenticCRE / Royer / enhancer design. Run log appended to the show's rolling memory file.
+=== 2026-12-13T02:04:05-08:00 done  biomedical-agentic-ai (exit 0) ===
