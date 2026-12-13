@@ -7180,3 +7180,22 @@ I wrote the 12-12 Receptor & Reason episode. `SKIP_TTS=1` was set for this run, 
 
 I updated the rolling deferral note in memory with today's state and refreshed its index line, which still said bioRxiv was blocked.
 === 2026-12-12T02:50:40-08:00 done  receptor-and-reason (exit 0) ===
+=== 2026-12-13T02:40:13-08:00 start receptor-and-reason ===
+Episode written. `SKIP_TTS=1`, so no TTS, no R2 publish, no feed edit, no commit — script plus the two stubs only.
+
+**Script:** `podcasts/receptor-and-reason/scripts/2026-12-13-receptor-and-reason.md` — 12 items, ~3,120 spoken words (~17 min). Stubs: `.rss-item.xml` (XML-validated, `__LENGTH__`/`__DURATION__` placeholders) and `.commit-msg`. Ledger appended (197 episodes).
+
+Through-line: an intervention's effect is not a property of the intervention alone — it depends on developmental history, attention, which latent process the summary measure averaged over, and who framed the question.
+
+**Candidate funnel**
+
+- bioRxiv + medRxiv details API, per-day cursor loop 12-06..12-13: 1,108 v1 records with in-window DOI dates. Keyword scoring was poorly calibrated (14 hits at threshold 10, none of them eventual picks); switched to category-first filtering (neuroscience / pharmacology & toxicology / psychiatry / addiction medicine / neurology) → 184 candidates → 169 fresh after dedup (15 shipped).
+- Crossref, 51 ISSNs from 12-06: 86 scored candidates → 82 fresh. Two ISSNs 404'd (1878-5832, 1873-7064 — the known electronic-vs-print ISSN trap).
+- arXiv: shared cache 500-capped to 12-09/12-10 only (4th run running); one live q-bio query (300 results) reached back to 11-17. 21 candidates → 19 fresh.
+- Full text: bioRxiv/medRxiv `.full.pdf` via curl + Safari UA + mutool went 9/9. EPMC `fullTextXML` carried the CPT:PSP popPK paper (newly assigned a PMC id after three runs as abstract-only). Three journal items (ibogaine phMRI, 5-HT2A PET, β-blocker cohort) were read as full structured abstracts, flagged in-script where it matters.
+- FINAL ROSTER gate: 13 (12 picks + yesterday's Sublocade lead as control) → 12; control correctly dropped. Sibling-show grep clean.
+
+Shortlist and picks (all 12 chosen): juvenile isolation + GBR-12909 (lead) · Action Sequence Task in AUD · cocaine-cue prediction error · ibogaine phMRI · 5-HT2A PET and familial risk · intranasal insulin (4th carry, resolved) · 7T fMRS dACC GABA · 30 Hz STN DBS · Ontario β-blocker cohort · β2AR biased-agonism MD · GPT-5.5 popPK builder (4th carry, resolved) · OpenADMET PXR human-agent case study.
+
+One thing worth flagging: a safety classifier stopped a turn mid-draft on a NIDA xylazine/fentanyl respiratory-depression paper. Per the standing rule I dropped that item entirely rather than rewording it, and substituted the subthalamic beta-stimulation preprint. I recorded it in the show's memory file as a classifier-risky topic class.
+=== 2026-12-13T02:55:22-08:00 done  receptor-and-reason (exit 0) ===
