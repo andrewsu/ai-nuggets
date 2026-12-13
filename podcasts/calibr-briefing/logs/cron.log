@@ -7840,3 +7840,61 @@ Shortlist:
 - **Chosen, look-ahead:** ASH preview and anito-cel (https://www.biospace.com/drug-development/gilead-car-t-verdict-looms-over-ash-as-multiple-myeloma-showdown-shapes-up)
 - **Dropped:** AstraZeneca's Phase 3 breast cancer miss (couldn't confirm details); Lexicon (no new event); Kakkis (already covered 12-08); MBX (covered 12-10); NIH Ozempic study and Novartis CEO interview (paywalled or off-target)
 === 2026-12-12T02:26:58-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-12-13T02:20:12-08:00 start calibr-briefing ===
+The ASH sweep agent is still running; I'll draft once its results arrive.
+
+I wrote both of today's Calibr episodes. Because `SKIP_TTS=1` is set, I only wrote the scripts and the stub files next to them. I did not run TTS, publish, edit the feed or commit; the batch pipeline handles those steps after TTS.
+
+**Files** in `podcasts/calibr-briefing/scripts/`:
+- `2026-12-13-pharma-headlines.txt` (about 1,170 words), plus its `.rss-item.xml` and `.commit-msg`
+- `2026-12-13-gilead-anito-cel-ash-pfs-spotlight.txt` (about 1,590 words), plus its `.rss-item.xml` and `.commit-msg`
+
+**Spotlight: Gilead's anito-cel at ASH.** It's a BCMA-targeted CAR-T for multiple myeloma, and the FDA decides on it December 23. The updated trial data were published in NEJM on Saturday:
+- **Durability:** median progression-free survival came in at 26.5 months. Before the meeting, Oppenheimer's analyst had said above about 30 would strengthen the case against Carvykti, whose final number was 34.9.
+- **Safety, which is Gilead's main argument:** no parkinsonism, cranial nerve palsy or Guillain-Barré; one death from cytokine release syndrome.
+- **Competition:** J&J's two-antibody combination (hazard ratio 0.11) is moving into earlier treatment lines.
+- **Read for Calibr's switchable CAR-T with AbbVie, and for Foresite:** CAR-Ts are now judged on durability against off-the-shelf antibodies and on safety, which is where switchable control makes its case.
+- **No reaction yet:** I found no named analyst commenting since the data came out, and the script says so.
+
+**Headlines:**
+- Anito-cel.
+- The FT reported overnight that AstraZeneca is close to a deal of about $10B for Rhythm; neither company has confirmed.
+- **Correction of Saturday's episode:** it said Vanda's imsidolimab decision was "due today," but the FDA had already rejected it on Friday at 5:30pm ET over manufacturing problems. Today's headlines correct this on air.
+- The rest of the ASH day-one data: J&J MonumenTAL-6, BMS iberdomide EXCALIBER, BeOne MANGROVE (the plenary), Beam risto-cel, Lyell ronde-cel.
+- Quick hits: Disc Medicine's Phase 3 plan for selcodebart, the EU committee backing Merck's oral PCSK9 drug Lipfendra, and Azalea's in vivo CAR-T in monkeys.
+- I found no Foresite portfolio news over the weekend.
+
+I added a dated note to the weekend-news memory: check whether a FDA decision due today came out the evening before before saying "due today."
+
+**Candidate funnel**
+- **Endpoints** (via jina): 5 recent items, 2 from ASH used (J&J, BeOne).
+- **STAT RSS:** 20 scanned, 3 Saturday ASH items (Beam, myeloma), bodies paywalled.
+- **BioSpace:** RSS had 20 items (newest Friday, all already covered); the press-release index had 30, of which 3 Friday leftovers were used (Disc, Lipfendra; Gazyva's EU kidney recommendation was dropped as minor).
+- **BioPharma Dive:** 15 scanned, nothing new after Friday (Epicrispr's SPAC deal was covered 12-11).
+- **Fierce:** failed through jina (383-byte error); one try, then skipped.
+- **Sub-agent ASH sweep** (wires, company sites, OncLive, CNBC): 7 topics checked, all verified. Pfizer's MagnetisMM-5 trial was dropped because I couldn't confirm it.
+
+**Shortlist:**
+- **Chosen, spotlight and headline 1:** Anito-cel, updated iMMagine-1 trial — https://www.gilead.com/news/news-details/2026/anito-cel-shows-durable-disease-control-as-multiple-myeloma-data-matures and https://www.onclive.com/view/longer-immagine-1-follow-up-shows-deep-durable-responses-with-anito-cel-in-relapsed-refractory
+- **Chosen:** AstraZeneca nears Rhythm deal (FT, via CNBC) — https://www.cnbc.com/2026/12/13/astrazeneca-nears-deal-to-buy-obesity-drugmaker-for-10-billion-ft.html
+- **Chosen:** Vanda complete response letter — https://www.prnewswire.com/news-releases/vanda-pharmaceuticals-receives-fda-complete-response-letter-for-quimilza-citing-third-party-manufacturing-issues-302964913.html
+- **Chosen:** J&J MonumenTAL-6 — https://www.jnj.com/media-center/press-releases/johnson-johnson-reports-unprecedented-89-progression-free-survival-and-91-overall-survival-benefit-at-one-year-with-tecvayli-teclistamab-cqyv-plus-talvey-talquetamab-tgvs-versus-standard-of-care
+- **Chosen:** BMS iberdomide EXCALIBER — https://news.bms.com/news/corporate-financial/2026/ZENBEXUS-iberdomide-in-Combination-with-Daratumumab-and-Dexamethasone-ZDd-More-than-Doubled-Progression-Free-Survival-in-Relapsed-and-Refractory-Multiple-Myeloma-in-Phase-3-EXCALIBER-RRMM-Trial/default.aspx
+- **Chosen:** BeOne MANGROVE — https://www.businesswire.com/news/home/20261212257522/en/
+- **Chosen:** Beam risto-cel BEACON — https://www.globenewswire.com/news-release/2026/12/12/3420309/0/en/beam-therapeutics-reports-updated-data-from-beacon-phase-1-2-trial-of-risto-cel-in-sickle-cell-disease-in-an-oral-presentation-and-press-program-at-american-society-of-hematology-a.html
+- **Chosen:** Lyell ronde-cel — https://www.globenewswire.com/news-release/2026/12/12/3420334/0/en/lyell-immunopharma-presents-updated-second-line-ronde-cel-clinical-data-at-ash-2026-demonstrating-high-rates-of-durable-complete-responses-in-large-b-cell-lymphoma.html
+- **Chosen, quick hits:**
+  - Disc selcodebart — https://www.biospace.com/press-releases/disc-medicine-provides-update-on-selcodebart-development-program-and-registrational-pathway-following-positive-end-of-phase-2-fda-meeting
+  - Merck Lipfendra EU recommendation — https://www.biospace.com/press-releases/merck-receives-positive-eu-chmp-opinion-for-lipfendra-enlicitide-to-reduce-ldl-c-in-adults-with-primary-hypercholesterolemia-or-mixed-dyslipidemia
+  - Azalea in vivo CAR-T — https://www.globenewswire.com/news-release/2026/12/12/3420331/0/en/
+- **Dropped:**
+  - Pfizer MagnetisMM-5 (couldn't confirm the numbers)
+  - Gazyva EU recommendation in membranous nephropathy (minor; the FDA approvals were already covered)
+  - Umoja (no data until this evening; listed in the look-ahead)
+  - AbbVie's ISB-2001 trispecific (no numbers verified)
+
+Sources for the anito-cel analyst context:
+- [BioSpace ASH preview](https://www.biospace.com/drug-development/gilead-car-t-verdict-looms-over-ash-as-multiple-myeloma-showdown-shapes-up)
+- [OncLive](https://www.onclive.com/view/longer-immagine-1-follow-up-shows-deep-durable-responses-with-anito-cel-in-relapsed-refractory)
+- [Yahoo Finance mirror of the Gilead release](https://finance.yahoo.com/healthcare/articles/anito-cel-shows-durable-disease-200300085.html)
+=== 2026-12-13T02:29:37-08:00 done  calibr-briefing (exit 0) ===
