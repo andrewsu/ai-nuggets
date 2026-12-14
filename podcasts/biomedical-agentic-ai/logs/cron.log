@@ -7374,3 +7374,32 @@ Episode written in SKIP_TTS stub mode (no TTS, no publish, no feed edit, no comm
 
 Dedup: clean across all shows for AgenticCRE / Royer / enhancer design. Run log appended to the show's rolling memory file.
 === 2026-12-13T02:04:05-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-12-14T02:00:11-08:00 start biomedical-agentic-ai ===
+Episode written in SKIP_TTS mode: script + `.rss-item.xml` + `.commit-msg` stubs only; no TTS, no R2 publish, no feed edit, no commit.
+
+**Published script:** `podcasts/biomedical-agentic-ai/scripts/2026-12-14-rna-probing-agent-the-agent-never-sees-the-answer.md` (937 words spoken body, cap 1150)
+**Pick:** "Autonomous LLM-Guided Search Translates 2D Chemical Probing into Accurate 3D RNA Tertiary Ensembles" — arXiv 2612.17689, posted 2026-12-10, Alisha Jones's lab (NYU Chemistry) + Polymathic AI + RNA Institute at Albany. Full text read via PDF→mutool (9,576 words, no "placeholder" hits); abs URL returns 200.
+
+**Candidate funnel**
+
+- **bioRxiv details API** — day-by-day sweep 12-11..12-14 (multi-day ranges truncate), 488 unique records, 39 keyword hits, 36 after discarding "gene transfer agent"/"antimicrobial agent" noise. Shortlist:
+  - Sustained human-AI collaboration on complex biomedical research projects with BioGPT — 10.64898/2026.12.05.771581
+  - DuoSparse: dual-agent-guided sparse multi-objective optimization for microbial cell factory design — 10.64898/2026.12.09.772503
+  - KINGS-OWL browser-native RNA-seq suite — 10.64898/2026.12.11.773238
+  - AgenticCRE — 10.64898/2026.12.08.772396 (**already shipped 12-13**, dedup control hit)
+  - PhosphoLink — 10.64898/2026.12.09.772746 (**already shipped 12-12**)
+  - 12-13/12-14 weekend posts: nothing on-target
+- **arXiv** — shared cache `/tmp/ai-nuggets-arxiv-cache.xml`, 500 entries, covering only 12-10 (270) and 12-11 (230) — the known 500-entry cap; 163 agent/LLM+biomed-ish hits. Shortlist:
+  - **Autonomous LLM-Guided Search → 3D RNA Tertiary Ensembles — 2612.17689 ← CHOSEN**
+  - Benchmarking Agentic Protein Design (PDBench) — 2612.18048
+  - PolyCoSci recurrent agent harness for polymer discovery — 2612.19022
+  - From Patient Journeys to Medical Evidence Graphs — 2612.17673
+  - Owl-AuraID 2.0 closed-loop instrumentation — 2612.17965
+  - CHARMED agentic medication recommendation — 2612.17860
+- **PubMed** — E-utilities, reldate=5, 75 PMIDs. Shortlist: Nature Methods "Embodied intelligence enables agentic automation in microscopy"; JACS "Agentic AI for Structural Elucidation of Drug Metabolites"; Cell Genomics "Authored skills ... agentic pharmacogenomics"; Bioinformatics "EcoXAI" (**already covered 07-16 and 07-26 as a preprint**). The OUP/Elsevier/AAAS items are full-text-blocked from this host, so ineligible under the full-text gate.
+- **ChemRxiv** — WebSearch returned no in-window agent preprint (site: operator not honored; only secondary mentions).
+- **News / product launches** — WebSearch surfaced nothing dated in the 3-day window; hits were July–November items.
+- **Funders** — NIH news releases: latest 12-11 (teen drug-use survey), nothing AI-related. ARPA-H `/news` 302s to `/news-and-events`; not re-fetched. NSF/HHS not checked — low-yield, and the pick was settled.
+
+Why it beat the others: PDBench and the AgenticCRE-shaped benchmark papers would have been the fourth benchmark-of-an-agent episode in five days, and protein-design harnesses were covered on 10-23 and 12-05. The RNA paper is a different shape — the agent is not predicting structure, it's doing combinatorial restraint selection that was previously human trial and error, scored on an experimentally derived self-consistency criterion while blinded to the coordinates and the target PDB. The take centers on that blinding design and on the error-attribution failure (the agent read crashed simulations as refuted hypotheses until corrected), with the abstract's oversell flagged: 148 RNAs is the library, accuracy is three held-out single-hairpin targets, 3.18 Å is one of them post-refinement.
+=== 2026-12-14T02:04:58-08:00 done  biomedical-agentic-ai (exit 0) ===
