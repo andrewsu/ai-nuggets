@@ -6072,3 +6072,43 @@ Writeups I used to find the primary sources (not cited in the script):
 - [cellcog](https://cellcog.ai/blog/openai-abc-riemann-proofs/)
 - [Fortune on OpenAI revenue](https://fortune.com/2026/12/04/openai-revenue-stagnates-report-gpt-6-2-model/)
 === 2026-12-13T02:38:43-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-12-14T02:30:13-08:00 start jinglin-ai-pulse ===
+I've written today's episode, "the front door" (about 2,160 spoken words, roughly 12 minutes). I wrote stubs only, because `SKIP_TTS=1` was set: no audio, no `feed.xml` edit and no commit. The batch job (`publish_pending.py`) generates the audio, publishes and commits it. The RSS item stub parses as valid XML.
+
+**Files:**
+- `podcasts/jinglin-ai-pulse/scripts/2026-12-14-the-front-door.md`
+- `2026-12-14-the-front-door.rss-item.xml` (with `__LENGTH__` and `__DURATION__` placeholders)
+- `2026-12-14-the-front-door.commit-msg`
+
+**One thing to look at:** two stub files from 2026-11-19 are still in this show's `scripts/` folder (`the-experience-of-being-wrong.commit-msg` and `.rss-item.xml`). The other shows have the same leftovers from that date. I left them alone; the batch job may try to publish them again.
+
+**What's in the episode:**
+1. **Lead story:** a Binary Ninja researcher had an AI agent go through 814 public monitor firmware images and pull out 12 working HDMI encryption (HDCP 2.x) keys. The agent then got the one remaining secret off a rooted phone and built a receiver on a development board that decrypts protected video. The standard's list for cancelling leaked keys has never been used.
+2. **Second story:** SID's claim that AI writes "the equivalent of the public internet every 15 days", plus swyx's criticism of where its numbers come from.
+3. **Money Moves:** Forbes, via TechCrunch, reports Google paused work with Mercor. Background is micro1's "American data moat" brief and the public fight over selling training data to China.
+4. **Podcast Deep Cut:** Interconnects #21 (Dec 2, publisher's transcript). Nathan Lambert says up front that he advises Mercor, then argues data sales are the easiest export knob to turn and that US-commissioned datasets get resold to Chinese labs months later at a discount.
+
+**Candidate funnel**
+- **Hacker News** (stories over 120 points, last 48h): 52 scanned, 7 on-topic for AI, 2 chosen. Dropped as off-topic or stale:
+  - "Young viewers losing interest in AI content": the linked article is from May 2026.
+  - "Opus & Sonnet break skill rules": a thin, second-hand blog post.
+  - Pirate Face BitTorrent spec: the repo dates from October, so it isn't new.
+- **TechCrunch AI feed:** 15 scanned, 4 relevant, 1 chosen (Mercor).
+- **Podcast feeds** (Latent Space, Cognitive Revolution, Interconnects, Dwarkesh, plus one feed that turned out to be a news-recap show): about 30 scanned, 3 in the 14-day window not yet used, 1 chosen. The Dwarkesh Dec 2 post is an essay, not an episode.
+- **WebSearch for funding news:** came back thin, with nothing from the last few days.
+- **X/Twitter:** not read directly (this machine can't read it); I used the reported quotes instead.
+- **mlq.ai:** the link HN pointed to returned a 404, so I found the original post through a link in the HN comments.
+- **Duplicate check:** Mercor was covered on 11-11 (its funding round), so I used it as a callback, not a repeat. A grep for a term from yesterday's episode ("Handmer") came back positive, so the duplicate grep was working.
+
+**Shortlist**
+- ✅ Breaking HDCP 2.x, Part 1: https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html
+- ✅ SID, "AI is writing the equivalent of the public internet every 15 days": https://www.sid.ai/research/llm-output-vs-human-text
+- ✅ Google may have paused its work with Mercor: https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/
+- ✅ micro1, "Protecting the American data moat": https://www.micro1.ai/blog/protecting-the-american-data-moat
+- ✅ Interconnects Podcast #21: https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model
+- Opus & Sonnet keep breaking written rules in skills: https://ajaychavda.com/blog/turn-off-superpowers-frontier-models
+- Deterministic BitTorrent infohashes for open-weight models: https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md
+- Claude users' biggest request is AI safety: https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/
+- Tetris can hinder AI cyberattacks: https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/
+- Heat-pump startup raises $320M to cool data centers: https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/
+=== 2026-12-14T02:35:22-08:00 done  jinglin-ai-pulse (exit 0) ===
