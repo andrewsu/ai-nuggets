@@ -5145,3 +5145,21 @@ Both of today's episodes are written as scripts plus stubs. `SKIP_TTS=1`, so per
 
 **Funnel:** bioRxiv+medRxiv day-by-day sweep Dec 5–12 → 2,299 records, 26 v1 partner-institution hits; news via BioSpace (26 news + 34 PRs), STAT/BioPharma Dive/Endpoints RSS, Google News topic queries, WebSearch. Fierce Biotech RSS 403'd and globenewswire 403'd on direct curl — both routed via r.jina.ai, no recall loss. Dedup: 12 candidates → 11 fresh, with the 12-12 Kiniksa URL as the control term, correctly dropped.
 === 2026-12-13T02:25:03-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-12-14T02:10:12-08:00 start blackbird-brief ===
+Episode written and staged as stubs. `SKIP_TTS=1` was set, so I ran no TTS, no R2 publish, no `feed.xml` edit, and no commit — the orchestrator does those after batch TTS.
+
+**Published artifacts (uncommitted, by design):**
+- `podcasts/blackbird-brief/scripts/2026-12-14-portfolio-watch.md` — 1,339 spoken words, ~7.4 min
+- `…-portfolio-watch.rss-item.xml` (validated as XML; `__LENGTH__` / `__DURATION__` placeholders)
+- `…-portfolio-watch.commit-msg`
+- `state/shipped.jsonl` — 4 keys appended (164 episodes)
+- `memory/blackbird-portfolio.md` — Mao-lab and Winnow entries revised in place, Winnow `_Last update:_` bumped
+
+**Candidate funnel**
+
+- Sources swept: RSS from Endpoints (24), BioSpace all-news (20) + press-releases (10), STAT (20), GEN (10), BioPharma Dive (10), MedCity (30), pharmaphorum (10), Mugglehead (20). **Fierce Biotech `/rss/xml` = 5.2 KB Cloudflare stub, 0 items — dark again, routed around, no retry loop.** Plus Google News RSS topic queries (ASH in vivo CAR-T, autoimmune TCE, health extenders, Capsida, Maryland biotech, JHU spinout, GPR52, antisense ALS, TCR-mimic bispecific, AAV hearing loss, cfDNA), PR Newswire company search, WebSearch.
+- Dedup: 6 candidates (incl. control) → 5 fresh against 877 ledger keys. Control term = yesterday's Azalea GlobeNewswire URL, correctly dropped. Topic greps clean across all shows.
+- Chosen: **Umoja UB-VV400 + IASO208** (lead, paired) and **Lakefront gamgertamig + Climb Bio budoprutug** (item 2, paired).
+
+**One caveat I flagged on air and in the reference:** Lakefront's 12-13 GlobeNewswire release was not readable from this host (GN keyword search returns the nav shell via jina; the Google News redirect hit a jina abuse block on `news.google.com` until 03:01 PST). Those numbers come from trade coverage cross-checked against Lakefront's own 11-04 poster-acceptance release, and the script says so explicitly. Climb Bio, Umoja and IASO were all read in full from primary releases.
+=== 2026-12-14T02:19:32-08:00 done  blackbird-brief (exit 0) ===
