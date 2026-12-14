@@ -7199,3 +7199,28 @@ Shortlist and picks (all 12 chosen): juvenile isolation + GBR-12909 (lead) · Ac
 
 One thing worth flagging: a safety classifier stopped a turn mid-draft on a NIDA xylazine/fentanyl respiratory-depression paper. Per the standing rule I dropped that item entirely rather than rewording it, and substituted the subthalamic beta-stimulation preprint. I recorded it in the show's memory file as a classifier-risky topic class.
 === 2026-12-13T02:55:22-08:00 done  receptor-and-reason (exit 0) ===
+=== 2026-12-14T02:40:13-08:00 start receptor-and-reason ===
+Episode written. SKIP_TTS=1 was set, so per PIPELINE.md this run produced the script plus the two stub files only — no TTS, no R2 publish, no feed edit, no commit.
+
+**Published artifacts** (`podcasts/receptor-and-reason/scripts/`):
+- `2026-12-14-receptor-and-reason.md` — 2,944 spoken words, 12 items, ~16 min
+- `2026-12-14-receptor-and-reason.rss-item.xml` (validated XML, `__LENGTH__`/`__DURATION__` placeholders)
+- `2026-12-14-receptor-and-reason.commit-msg`
+
+Ledger appended: 12 keys, 198 episodes.
+
+**Editorial spine:** the readout decides what you are allowed to claim.
+
+**Candidate funnel**
+
+- **bioRxiv/medRxiv** — day-by-day cursor sweep 12-07..12-14, 2,106 v1 in-window records → 192 after category filter → 28 shortlisted → 25 fresh. A second keyword pass over *excluded* categories added 4 more (one became pick 3).
+- **Crossref, 51 ISSNs** from 12-07 — 864 items → 48 scored → 44 fresh. Two key collisions caught typographic title variants of items shipped 12-13.
+- **arXiv** — shared cache again 500-capped to a 2-day slice (12-10/12-11); one live q-bio query (300 results, no 429) reached back to 11-30. 161 relevance hits → 6 shortlisted → 6 fresh.
+- **Web/news** — no in-window psychiatric trial or psychedelic readout surfaced; nothing selected.
+- **Failures:** bioRxiv PDF route open but now 429s on first attempt routinely — 2 of 11 docs needed retries; none lost.
+- **Final roster gate:** 13 (12 picks + 12-13 lead as control) → 12; control correctly dropped.
+
+**Chosen:** TfR-shuttled anti-amyloid antibody (LEAD) · Brain TRAIL BBB reporter · MFSD2A lithium inhibition · adversity-stratified orbitofrontal cortex · microglial CRHR1 × early-life adversity · fear-system calibration in 578 people · cholinergic wake-like states in brain organoids · antipsychotic Homer1a connectivity · galantamine × feeding history · GLP-1 and alcohol-related events · registered-analysis trial benchmark · OpenMS Skills.
+
+**Deferred with full text on disk:** PDBench agentic protein design (`arxiv:2612.18048`) — cut for length, strong next run. Two 4th-carry items (Trpv2/cocaine, LAI-vs-clozapine) should ship or be dropped tomorrow.
+=== 2026-12-14T02:51:52-08:00 done  receptor-and-reason (exit 0) ===
