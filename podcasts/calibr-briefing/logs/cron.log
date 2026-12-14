@@ -7898,3 +7898,47 @@ Sources for the anito-cel analyst context:
 - [OncLive](https://www.onclive.com/view/longer-immagine-1-follow-up-shows-deep-durable-responses-with-anito-cel-in-relapsed-refractory)
 - [Yahoo Finance mirror of the Gilead release](https://finance.yahoo.com/healthcare/articles/anito-cel-shows-durable-disease-200300085.html)
 === 2026-12-13T02:29:37-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-12-14T02:20:12-08:00 start calibr-briefing ===
+Both of today's scripts are written, along with their RSS-item and commit-message stubs. `SKIP_TTS=1` was set, so I did not run TTS, publish to R2, edit `feed.xml` or commit; the batch orchestrator handles those.
+
+**Files** (all in `podcasts/calibr-briefing/scripts/`):
+- `2026-12-14-pharma-headlines.txt` (about 1,140 words) plus its `.rss-item.xml` and `.commit-msg`
+- `2026-12-14-incyte-989-mutcalr-myelofibrosis-spotlight.txt` (about 1,210 words) plus its `.rss-item.xml` and `.commit-msg`
+- Both RSS items parse as valid XML, with `__LENGTH__` and `__DURATION__` placeholders. Both link to pages I fetched; I caught and replaced one URL I had guessed in the headlines stub.
+
+**Editorial choices:**
+- **Spotlight:** Incyte's '989, an antibody against mutant CALR, in first-line myelofibrosis. The show had never spotlighted it, and it ties to Incyte's Jakafi patent cliff. My first idea was the first clinical in vivo CAR-T data, but the show has already run about ten in vivo CAR-T spotlights, including Legend in June, so that became a headline item.
+- **Dropped claims:** I cut a subcutaneous-formulation detail and a few other figures that appeared only on finexus.net and that no primary source supports.
+- **AstraZeneca–Rhythm:** still unconfirmed as of this run. The WSJ and Bloomberg report it could top $10.5B, and the script says an announcement could come as early as this morning. Re-check before air if timing allows.
+- **Foresite:** I found no portfolio news this weekend, and the script says so.
+
+**Candidate funnel**
+- Endpoints feed: 24 items scanned, 1 new since last run (Pfizer Elrexfio)
+- BioPharma Dive feed: 10 scanned, 0 new (Monday items were sponsored)
+- BioSpace RSS: 20 scanned, 1 new (Ainnocence; it's a company piece dated Dec 3, so dropped)
+- BioSpace press-release index: about 38 ASH press releases; 6 read in full
+- STAT: 20 scanned, 2 new (paywalled, used the lede only); GEN: 10 scanned, 1 new (Inventiva recap, already covered); Clinical Trials Arena: 10 scanned, 1 new
+- Google News RSS: about 20 targeted queries
+- Fierce Biotech and Fierce Pharma: RSS returned a 5.2 KB stub, no retry, skipped
+- Not readable: Nasdaq returned Akamai 403; STAT+ bodies are paywalled
+
+**Shortlist** (★ = picked):
+- ★ SPOTLIGHT: Incyte '989 first-line myelofibrosis data — https://www.biospace.com/press-releases/incyte-announces-new-data-demonstrating-robust-and-sustained-clinical-and-molecular-activity-of-inca033989-in-patients-with-myelofibrosis-in-the-first-line-setting
+- ★ Pfizer Elrexfio, MagnetisMM-5 trial — https://markets.financialcontent.com/stocks/article/bizwire-2026-12-12-pfizers-elrexfio-reduces-progression-risk-versus-daratumumab-based-triplet-in-earlier-line-multiple-myeloma
+- ★ HOVON150 ivosidenib plenary — https://www.onclive.com/view/hovon150-data-support-adding-ivosidenib-to-intensive-chemo-in-newly-diagnosed-idh1-mutated-aml
+- ★ Umoja UB-VV400 — https://www.biospace.com/press-releases/umoja-biopharma-reports-initial-clinical-data-for-ub-vv400-an-in-vivo-cd22-directed-car-t-cell-therapy-candidate-in-oral-presentation-at-the-68th-ash-annual-meeting
+- ★ Legend LB2501 — https://www.biospace.com/press-releases/legend-biotech-presents-expanded-lb2501-data-at-ash-2026-showing-early-clinical-activity-of-cd19-cd20-dual-targeting-in-vivo-car-t-in-relapsed-or-refractory-b-cell-non-hodgkin-lymphoma
+- ★ FDA approves Lilly's Foundayo for type 2 diabetes — https://www.cnbc.com/2026/12/11/fda-approves-foundayo-for-type-2-diabetes.html
+- ★ FDA approves Saol's Kindosys — https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-primary-pyruvate-dehydrogenase-complex-deficiency
+- ★ AstraZeneca–Rhythm update (WSJ and Bloomberg via Google News headlines; unconfirmed)
+- ★ Fred Hutch fecal microbiota transplant for GVHD — https://www.fredhutch.org/en/news/releases/2026/12/fecal-microbiota-transplant-prevent-gvhd-ASH.html
+- ★ Quick hits: J&J's Imaavy and Novartis's pelabresib (pelabresib is also the spotlight's benchmark)
+- Not picked:
+  - IASO208 in vivo CAR-T: no primary source read
+  - Ainnocence AI antibody: stale and self-reported
+  - BostonGene $90M Series B-2: not opened
+  - Inventiva: already covered 12-09
+  - Gilead anito-cel comparisons: no readout found
+
+I added today's source-access notes to memory: WebSearch said Kindosys was unapproved three days after approval, so the fda.gov press index is the check for approvals. I also noted a working mirror for Pfizer press releases and flagged finexus as unreliable.
+=== 2026-12-14T02:28:04-08:00 done  calibr-briefing (exit 0) ===
