@@ -5163,3 +5163,41 @@ Episode written and staged as stubs. `SKIP_TTS=1` was set, so I ran no TTS, no R
 
 **One caveat I flagged on air and in the reference:** Lakefront's 12-13 GlobeNewswire release was not readable from this host (GN keyword search returns the nav shell via jina; the Google News redirect hit a jina abuse block on `news.google.com` until 03:01 PST). Those numbers come from trade coverage cross-checked against Lakefront's own 11-04 poster-acceptance release, and the script says so explicitly. Climb Bio, Umoja and IASO were all read in full from primary releases.
 === 2026-12-14T02:19:32-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-12-15T02:10:22-08:00 start blackbird-brief ===
+I wrote today's Blackbird Brief Portfolio Watch (Tuesday 2026-12-15), about 1,260 spoken words. Because `SKIP_TTS=1`, I wrote only the script and the two stub files. No audio was generated, nothing was published, and nothing was committed; the batch orchestrator does those later.
+
+A safety classifier stopped the run once, partway through research and before any script existed. It fired while I was pulling up past coverage of autoimmune CAR-T trial deaths for the Cabaletta item, which I had planned as the lead. Following the standing rule, I dropped that subject entirely rather than rewording it and rebuilt the episode around other fully-read items. Cabaletta is listed in the show notes as "carry to the next run".
+
+**Episode: three items, all read in full**
+1. **Lead, for Aletira:** AstraZeneca has signed its deal for Rhythm: $128 a share in cash (about $10.1B), plus a contingent payment of about $1.1B due at the first regulatory milestone. The premium is 48% over the price before the first leak. The approved drug is paid in cash, while the next-generation molecules sit in the deferred payment. That is the structure an Aletira exit should expect. This follows up Sunday's item, which was only a press report at the time.
+2. **For the Mao lab lead and Winnow:** Lilly plans a Phase 3 next year for its in vivo CAR T from the Kelonia acquisition. Lilly is pitching the approach on access (no cell manufacturing or weeks of waiting), not on safety.
+3. **For Biolinco, with a footnote for Clasp:** Biocytogen licensed Sanofi the right to pick antibody sequences off the shelf from a library of over a million. Supplying binders is becoming a commodity, so the value moves to selecting them, which is Biolinco's pitch.
+
+**Files**
+- `podcasts/blackbird-brief/scripts/2026-12-15-portfolio-watch.md`, plus its `.rss-item.xml` (validated as XML) and `.commit-msg` stubs.
+- `state/shipped.jsonl`: 3 keys appended (now 165 episodes).
+- `memory/blackbird-portfolio.md`: the existing Aletira/Rhythm entry was edited in place to the signed terms and its date bumped; nothing appended.
+
+**Candidate funnel**
+- **Feeds scanned:**
+  - Endpoints 24, BioSpace 20 news + 10 releases, STAT 20, GEN 10, BioPharma Dive 10, MedCity 30, pharmaphorum 10.
+  - Fierce Biotech returned a Cloudflare block page with no items, so I skipped it.
+  - I also ran 14 Google News searches on portfolio topics.
+- **Fetch failures:**
+  - BioPharma Dive article pages returned a lock page.
+  - Legend Biotech's release pages returned HTTP 403, so its expanded in vivo CAR-T data couldn't be read in full and wasn't eligible.
+- **Dedup:** 4 candidates → 3 fresh against 881 ledger keys. The control item (the 12-11 Voyager URL) was correctly dropped. My first pass used a cut-off control URL that wrongly came back fresh, so I reran it with the full URL.
+- **Scanned, not selected:**
+  - Cabaletta: dropped after the classifier stop.
+  - Ainnocence: BioSpace marked it as sponsored content.
+  - Also passed over: milvexian, Oruka, Capricor, Vanda, Sarepta, Relay, Beam, TEDCO's SereNeuro investment, the Lurie hearing gene-therapy clinic launch, and a paywalled Nature in vivo T-cell paper.
+- **Chosen:** AstraZeneca–Rhythm (lead), Lilly/Kelonia, Biocytogen–Sanofi.
+
+I also added a dated note to my memory file on classifier stops: this one fired during research rather than while drafting, and roll-ups of trial deaths across several companies are the pattern to avoid.
+
+Web searches used:
+- [Legend LB2501 proof-of-concept (Legend investor site)](https://investors.legendbiotech.com/news-releases/news-release-details/legend-biotech-establishes-clinical-proof-concept-lb2501)
+- [BioPharma Dive, LB2501 at EHA](https://biopharmadive.com/news/legend-in-vivo-car-t-LB2501-lymphoma-data-eha/821882)
+- [PharmExec, Sanofi–Biocytogen](https://www.pharmexec.com/view/sanofi-biocytogen-enter-multi-antibody-binder-license-agreement)
+- [Biocytogen release (Ritzau mirror)](https://via.ritzau.dk/pressemeddelelse/15344757/biocytogen-enters-into-a-multi-antibody-binder-license-agreement-with-sanofi?publisherId=90456)
+=== 2026-12-15T02:15:40-08:00 done  blackbird-brief (exit 0) ===
