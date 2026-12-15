@@ -7942,3 +7942,63 @@ Both of today's scripts are written, along with their RSS-item and commit-messag
 
 I added today's source-access notes to memory: WebSearch said Kindosys was unapproved three days after approval, so the fda.gov press index is the check for approvals. I also noted a working mirror for Pfizer press releases and flagged finexus as unreliable.
 === 2026-12-14T02:28:04-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-12-15T02:20:23-08:00 start calibr-briefing ===
+Both of today's Calibr scripts are written, each with its RSS stub and commit message. Because `SKIP_TTS=1` is set, I didn't run TTS, publish, edit the feed or commit; the batch orchestrator does those.
+
+**Files** (all in `podcasts/calibr-briefing/scripts/`)
+- `2026-12-15-pharma-headlines.txt` (about 1,090 words)
+- `2026-12-15-astrazeneca-rhythm-mc4r-spotlight.txt` (about 1,350 words)
+- A `.rss-item.xml` and `.commit-msg` for each. Both items parse as valid XML, use the `__LENGTH__` / `__DURATION__` placeholders, and link to Rhythm's own release page, which I read in full.
+
+**Editorial choices**
+- **Spotlight:** AstraZeneca's deal for Rhythm, announced at 2 a.m. ET today: $128 a share in cash (about $10.1B) plus a $14 contingent payment (about $1.1B). The show had only covered it as a rumor in headlines, never as a spotlight.
+  - The spotlight draws on the deal release, Rhythm's Q3 results, the abstract of the TRANSCEND trial paper in the New England Journal, and William Blair's commentary via BioSpace and pharmaphorum.
+  - Rhythm itself is not a Foresite company.
+- **Not used as the spotlight:** the milvexian stroke failure, because the show spotlighted factor XIa drugs on 11-10.
+- **Cut for being already covered:** Beam (12-13) and FDA's Kindosys approval (12-14).
+- **Foresite:** I found no portfolio news on the wires, and the script says so.
+- **Unconfirmed from text:**
+  - I named Vanda's rejected drug as an IL-36 receptor antibody based on my own background knowledge; BioSpace didn't state the mechanism.
+  - Sarepta's siRNAs coming from its Arrowhead deal is also my background knowledge, not something today's sources stated.
+- **Wording I changed:** I removed a claim that RM-718 is "more selective" for its target. The source only says it is meant to avoid skin darkening.
+
+**Candidate funnel**
+- Endpoints feed: 24 scanned, 11 new
+- BioPharma Dive: 10 scanned, 4 new (2 were sponsored posts)
+- BioSpace all-news and press-release feeds: 30 scanned, about 12 relevant
+- STAT: 20 scanned (paywalled, ledes only)
+- GEN: 10 scanned, 0 new on target
+- Clinical Trials Arena: 10 scanned, 4 new
+- pharmaphorum: 10 scanned, 4 new
+- MedCity: 30 scanned, 1 new
+- mugglehead: 20 scanned, 3 biotech items
+- FDA press index: nothing new since Kindosys
+- Google News RSS: about 8 targeted queries
+- Fierce Biotech and Fierce Pharma: the feed returned a 5.2 KB stub with no items, skipped
+- AstraZeneca site: the release URL I guessed returned a 404
+- GlobeNewswire: blocked (433-byte reply)
+- Endpoints article pages: no readable body, so I used the companies' own releases instead
+
+**Shortlist** (★ = picked)
+- ★ SPOTLIGHT: AstraZeneca to acquire Rhythm — https://ir.rhythmtx.com/news-releases/news-release-details/astrazeneca-acquire-rhythm-pharmaceuticals-expanding-its-rare
+- ★ Milvexian fails LIBREXIA Stroke — https://www.biospace.com/drug-development/bms-milvexian-suffers-stunning-stroke-failure-clouding-growth-picture
+- ★ Cabaletta pauses rese-cel after a patient death — https://www.biospace.com/drug-development/cabaletta-crashes-on-report-of-patient-death-in-car-t-cell-autoimmune-trial
+- ★ Oruka's ORKA-001 one-year data — https://www.biopharmadive.com/news/oruka-psoriasis-drug-long-term-results-everlast-skyrizi/877202/
+- ★ Chugai–Frontier covalent drug discovery deal — https://www.biospace.com/press-releases/chugai-and-frontier-medicines-enter-into-a-license-agreement-for-covalent-drug-discovery-in-oncology
+- ★ Sarepta siRNA data — https://www.biospace.com/drug-development/sareptas-sirna-hopes-remain-alive-after-mixed-mid-stage-data-in-fshd1-dm1
+- ★ Capricor CEO resigns — https://www.biospace.com/business/ceo-marban-out-as-capricor-cuts-45-of-employees-but-vows-to-keep-fighting-for-duchenne-therapy
+- ★ Relay's zovegalisib at ASH — https://www.biospace.com/press-releases/relay-therapeutics-announces-updated-interim-clinical-data-for-zovegalisib-in-patients-with-pik3ca-driven-vascular-anomalies-at-the-68th-ash-annual-meeting
+- ★ Quick hits:
+  - Vanda's Quimilza rejected — https://www.biospace.com/fda/vanda-shares-falter-after-fda-rejects-psoriasis-drug-over-manufacturing-concerns
+  - Arrowhead sells a priority review voucher for $210M — https://mugglehead.com/arrowhead-pharmaceuticals-priority-review-voucher-210m-sale/
+  - Gilead/Merck weekly HIV tablet decision date — https://mugglehead.com/gilead-merck-islatravir-lenacapavir-fda-acceptance-july-2027/
+  - J&J's ramantamig — https://www.biospace.com/drug-development/j-js-trispecific-drives-100-overall-response-rate-in-multiple-myeloma
+- Not picked:
+  - Beam risto-cel: covered 12-13
+  - Kindosys approval: covered 12-14
+  - BMS R&D chief profile and Sanofi–Insmed negotiation: features, not news
+  - AstraZeneca oral SERD failure: Dec 11 news, already reported
+  - Ainnocence: stale and self-reported
+
+I also added two notes to memory. Rhythm's own investor-relations page was the fastest readable source for an overnight deal release. Endpoints article pages no longer show any teaser text.
+=== 2026-12-15T02:27:37-08:00 done  calibr-briefing (exit 0) ===
