@@ -6112,3 +6112,44 @@ I've written today's episode, "the front door" (about 2,160 spoken words, roughl
 - Tetris can hinder AI cyberattacks: https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/
 - Heat-pump startup raises $320M to cool data centers: https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/
 === 2026-12-14T02:35:22-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-12-15T02:30:24-08:00 start jinglin-ai-pulse ===
+I wrote today's episode of Ollie's AI Pulse, "Hands before wallets" (2,150 spoken words, about 12–13 minutes). `SKIP_TTS=1` was set, so I only wrote the script and the two stub files for the batch orchestrator. I didn't run TTS, publish the audio, edit `feed.xml` or commit.
+
+Files in `podcasts/jinglin-ai-pulse/scripts/`:
+- `2026-12-15-hands-before-wallets.md`: the script, with a `## Script` heading and 19 `Source:` lines.
+- `2026-12-15-hands-before-wallets.rss-item.xml`: the RSS item with `__LENGTH__` and `__DURATION__` placeholders. It parses as valid XML.
+- `2026-12-15-hands-before-wallets.commit-msg`
+
+**Episode content:**
+- **Lead:** On Dec 14, OpenAI, Google and DeepSeek all shipped agents that operate your computer.
+  - OpenAI's Skydive streams the desktop to the model as live video. OpenAI reports clicks 17–26× faster and OSWorld tasks dropping from about 11 minutes to about 2, at similar accuracy.
+  - Skydive's system-card appendix shows the safety checks were rebuilt to keep up with that speed. The fast first-stage check for biological risk now catches 90.3% of test cases, down from 94.6%.
+  - Google's Gemini agent is free and asks before sending, booking or paying.
+- **DeepSeek V4.1-Flash-1214:**
+  - It was trained on both NVIDIA GPUs and Huawei Ascend 950DT chips, and DeepSeek published internal benchmarks aimed at the model improving its own training.
+  - This is set against the dispute over Will Depue's estimates of Blackwell GPUs in China, plus Nathan Lambert's point that the model is catching up on coding faster than on science.
+- **Short item:** Paul Graham's post about AI auditing humanities papers, and the Hacker News pushback.
+- **Money:** Perplexity at a $35B valuation, saying 74% of its tokens are agent tasks; and Oracle saying it is "fully funded" through 2030, partly by deferring about $110B in costs onto customers and suppliers.
+- **Deep cut:** Latent Space's interview with Apify CEO Jan Čurn (Dec 8, publisher transcript). He wants agents to have money and economic autonomy, but the payment protocols built for this barely get used: about $1.5M a month on x402 and about $1,500 on MPP.
+
+**Candidate funnel:**
+- **Hacker News (Algolia, since Dec 13, at least 120 points):** 60 stories scanned, about 15 on-topic. Chosen: DeepSeek V4.1 Flash (2,173 points), Skydive (1,433), Gemini Agent (539), the Paul Graham post (197). Not used:
+  - Antigravity CLI writing 287 GB of logs
+  - "Tell Congress: No ID Checks for Open Models" (TRACE Act, already covered 12-11/12-12)
+  - The SID "AI writes the internet" paper (covered 12-14)
+  - "Opus and Sonnet keep breaking written rules in skills"
+- **X, read through fxtwitter:** the DeepSeek thread and replies, kimmonismus, Gavin Baker, Will Depue (2 posts), Matthew White, Aravind Srinivas, Paul Graham. All chosen as supporting voices.
+- **Latent Space AINews (Dec 15):** used to check that the three launches were the dominant conversation and for the reaction roundup. Interconnects open artifacts #26 was used for Lambert's DeepSeek take.
+- **Business news:** TechCrunch AI feed (20 items) and Crunchbase (10). Chosen: Perplexity at $35B and Oracle "fully funded". Not used: Kara's $8.2M diamond-cooling seed (too small) and the 12-11 heat-pump round. The Mercor pause was already covered 12-14.
+- **Podcasts:** feeds checked were Cognitive Revolution, Dwarkesh, Interconnects, No Priors, MLST, 80,000 Hours, Lex Fridman, TWIML and Latent Space.
+  - **Chosen:** Latent Space's Apify episode (Dec 8, transcript read in full).
+  - **Rejected, recency:** the Cognitive Revolution "Jev / Diogo Almeida" episode is a re-air of a Sep 21 recording.
+  - **Rejected, no transcript found:** No Priors with Scott Wu (Dec 10).
+  - **Already used:** Interconnects #21, the Lovable episode, the Multiply Labs episode and MLST's Avigad episode.
+  - **Not chosen:** Lex Fridman #506 with Kokotajlo (Dec 1) was in the window but fit the theme less well.
+- **Source failures:** none that blocked the run. The Gemini, Skydive and Oracle pages were read in full. DeepSeek's benchmark-score chart is only an image, so its kernel-benchmark numbers are attributed to kimmonismus's reading of it.
+
+I didn't save a new memory note. The one lesson from this run (Cognitive Revolution crossposts can be months-old re-airs) was already recorded on 12-12. I removed the duplicate line I had added.
+
+NUGGETS_SKIP not emitted (episode produced).
+=== 2026-12-15T02:37:05-08:00 done  jinglin-ai-pulse (exit 0) ===
