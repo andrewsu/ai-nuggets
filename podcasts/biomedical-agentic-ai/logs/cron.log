@@ -7403,3 +7403,32 @@ Episode written in SKIP_TTS mode: script + `.rss-item.xml` + `.commit-msg` stubs
 
 Why it beat the others: PDBench and the AgenticCRE-shaped benchmark papers would have been the fourth benchmark-of-an-agent episode in five days, and protein-design harnesses were covered on 10-23 and 12-05. The RNA paper is a different shape — the agent is not predicting structure, it's doing combinatorial restraint selection that was previously human trial and error, scored on an experimentally derived self-consistency criterion while blinded to the coordinates and the target PDB. The take centers on that blinding design and on the error-attribution failure (the agent read crashed simulations as refuted hypotheses until corrected), with the abstract's oversell flagged: 148 RNAs is the library, accuracy is three held-out single-hairpin targets, 3.18 Å is one of them post-refinement.
 === 2026-12-14T02:04:58-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-12-15T02:00:22-08:00 start biomedical-agentic-ai ===
+I wrote today's episode in stub mode (`SKIP_TTS=1`): a script plus `.rss-item.xml` and `.commit-msg` stubs. I didn't run TTS, publish to R2, edit the feed or commit; the batch orchestrator does those.
+
+**Script:** `podcasts/biomedical-agentic-ai/scripts/2026-12-15-connectome-agents-the-fix-passed-the-test-not-the-fault.md` (1,061 spoken words; the cap is 1,150). The RSS stub parses as valid XML, and the bioRxiv details API confirms the DOI in the paper link exists.
+
+**Pick:** "AI agents can edit a simulated biological brain connectome", bioRxiv `10.64898/2026.12.08.772413`, posted 2026-12-14 by two physicians at Johns Hopkins.
+- **What it does:** LLM agents rewire a whole-fruit-fly-brain simulation from a goal written in plain English and a handful of test runs.
+- **Full text:** I read all 16 pages. The direct PDF download hit bioRxiv's rate limit once and worked on the retry 25 seconds later.
+- **Novelty:** a web search found nothing else on it.
+- **Dedup:** no other show has covered it.
+- **The angle:** the eight repair edits split into two strategies. Four broke the feedback loop that caused the fault. The other four only cut its output. Both kinds passed the stated test, but the fault stayed in place under touch and escape-command stimuli. The paper's own caveats are in the script.
+
+**Candidate funnel**
+- **bioRxiv details API:** I swept 12-14 in full (333 records, 11 keyword hits, 2 on target) and 12-15 (3 records, none relevant). The background sweep of 12-12 and 12-13 had fetched only one page when I wrote this summary because the API was very slow. The last two runs had already swept those two days.
+  - **CHOSEN:** AI agents can edit a simulated biological brain connectome, https://www.biorxiv.org/content/10.64898/2026.12.08.772413v1
+  - FusePert, a perturbation-response model built on prior knowledge graphs, `10.64898/2026.12.13.773655`
+- **arXiv shared cache:** 500 entries covering 12-12 to 12-14; 111 agent-plus-biomedical hits.
+  - BioScout, an agent for biomedical knowledge-graph link prediction, https://arxiv.org/abs/2612.20542. I read the full text and it was the runner-up. It cites your lab's DBR-X paper, so I logged it as the top deferral to pick up by 12-17.
+  - RxMAS (2612.22478), DxSkill (2612.20113), RSI-ICD (2612.21618), dMRI-Agent (2612.22002), The Epistemological Ladder (2612.19727), multi-vendor LLM panels auditing medical benchmark labels (2612.20284)
+- **PubMed:** 27 records entered 12-10 to 12-15.
+  - Nearest on-brief items: VirtualTrialHarness (PMID 43180533), a knowledge-graph-grounded mechanistic explanation framework for drug repurposing (PMID 43186569, but the Elsevier full text is blocked from this host), and a patent-augmented knowledge graph for Duchenne repurposing (PMID 43173477). None beat the pick.
+- **News:** one web search found no agentic-biomedical launch dated in the window.
+- **Not checked this run:** ChemRxiv and the ARPA-H, NIH, NSF and HHS news pages.
+- **No source failed outright.** The bioRxiv API was slow, which is why the 12-12 and 12-13 sweep didn't finish.
+
+I added today's run notes and the BioScout deferral to the show's rolling memory file.
+
+The background bioRxiv sweep of 12-12 to 12-15 hit its time limit and was stopped before finishing. I'm not restarting it: the episode is already written, I swept 12-14 and 12-15 separately, and the previous two runs had already swept 12-12 and 12-13. The funnel in my summary above lists the incomplete 12-12/12-13 pass as a gap, so the run record still holds.
+=== 2026-12-15T02:10:54-08:00 done  biomedical-agentic-ai (exit 0) ===
