@@ -7224,3 +7224,35 @@ Ledger appended: 12 keys, 198 episodes.
 
 **Deferred with full text on disk:** PDBench agentic protein design (`arxiv:2612.18048`) — cut for length, strong next run. Two 4th-carry items (Trpv2/cocaine, LAI-vs-clozapine) should ship or be dropped tomorrow.
 === 2026-12-14T02:51:52-08:00 done  receptor-and-reason (exit 0) ===
+=== 2026-12-15T02:40:24-08:00 start receptor-and-reason ===
+Episode written. `SKIP_TTS=1` was set, so I produced stubs only — no TTS, no R2 publish, no feed edit, no commit. The orchestrator will do those after batch TTS.
+
+**Files written**
+- `podcasts/receptor-and-reason/scripts/2026-12-15-receptor-and-reason.md` — 3,380 spoken words, 12 items (~18 min)
+- `…​.rss-item.xml` (with `__LENGTH__` / `__DURATION__` placeholders) and `…​.commit-msg`
+- Ledger appended: 199 episodes, 2,121 items
+
+**Candidate funnel**
+
+| Source | Scanned | Relevant | Fresh after dedup |
+|---|---|---|---|
+| Crossref, 53 journal ISSNs from 12-08 | 517 | 363 | 351 |
+| bioRxiv/medRxiv details API | 1,146 v1 in-window | 110 | 101 |
+| arXiv shared cache (500 entries, only 12-12→12-14) | 500 | 157 | 157 |
+
+Source gaps: Crossref ISSN `1873-2402` 404'd (known print-ISSN trap). **bioRxiv days 12-08, 12-09, 12-10 and 12-14 never finished** — the details API ran ~40–60 min per 300-record day; a sequential sweep had to be killed and relaunched as 16 parallel per-day jobs, and four still timed out. Europe PMC returned transport-level failures on every `resultType=core` query; PubMed MCP covered the gap but silently drops DOIs it can't parse. arXiv's shared cache held only 3 days of the 7-day window.
+
+**Shipped (12)** — lead: simultaneous OFC/NAc/BLA dopamine recording in fear conditioning (`773143`); then endothelial dopa decarboxylase and droxidopa (`773026`); focused ultrasound flipping sign on acoustic pressure (`772285`); VTA amylin receptors (`s41398-026-04604-3`); mu vs. nociceptin whole-brain mapping (`s00213-026-07227-0`); GPR17 agonist→antagonist switch (`jmedchem.6c01332`); psychedelic dose-effect regression (`pbb.174311`); psilocybin-for-OCD meta-analysis (`euroneuro.113929`); catechol vs. benzodioxole in 3xTg mice (`772097`); Irak3 in aged medium spiny neurons (`772709`); BioScout (`arxiv:2612.20542`); dMRI-Agent (`arxiv:2612.22002`). Spine: *before asking what a drug does, ask where you're reading it and what sets the sign.*
+
+One thing to flag: a safety classifier stopped a turn mid-call while I was reading the long-acting-injectable-vs-clozapine target-trial-emulation paper. I dropped that item permanently rather than rewording it, and recorded comparative antipsychotic-mortality topics on the show's standing avoid list alongside opioid-adulterant overdose pharmacology. The remaining 12 picks were all read in full text.
+
+The background sweep completed about 25 minutes after the episode shipped. For the record:
+
+**Completed sweep totals** — bioRxiv 12-08 (299), 12-09 (370), 12-10 (180, one request failed and retried), 12-11 (239), 12-12 (148), 12-13 (101), 12-14 (360), 12-15 (7), plus all eight medRxiv days: 2,165 v1 in-window records, 365 after category filtering, versus the 227 I had at the time of selection.
+
+**Did the gap cost anything?** I reviewed the 138 late-arriving candidates. Nothing in them would have displaced the shipped roster, so the episode stands as written — I did not re-open selection or alter the script. The best of the late finds are now carried as deferrals for tomorrow: uncued rewards blocking cortical plasticity via local serotonin (`773326`), zero-shot-designed biased MC4R agonists with in vivo activity (`771778`), a class B1 GPCR engaged by β-arrestin-2 (`772737`), and MedChemBench (`773103`).
+
+The operational lesson is recorded in the show's memory file: the per-day parallel sweep is the long pole at roughly 50 minutes of wall clock even when parallelized, so it should be the very first action of a run rather than something started alongside the journal pass.
+
+No change to the delivered artifacts — the script, RSS stub, and commit message are unchanged, and the ledger still holds the same 12 keys. `SKIP_TTS=1` remains honored: no audio, no publish, no commit.
+=== 2026-12-15T03:00:08-08:00 done  receptor-and-reason (exit 0) ===
