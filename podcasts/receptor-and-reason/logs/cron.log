@@ -7256,3 +7256,39 @@ The operational lesson is recorded in the show's memory file: the per-day parall
 
 No change to the delivered artifacts — the script, RSS stub, and commit message are unchanged, and the ledger still holds the same 12 keys. `SKIP_TTS=1` remains honored: no audio, no publish, no commit.
 === 2026-12-15T03:00:08-08:00 done  receptor-and-reason (exit 0) ===
+=== 2026-12-16T02:40:12-08:00 start receptor-and-reason ===
+Episode written. `SKIP_TTS=1`, so per PIPELINE.md I wrote stubs only — no TTS, no R2 publish, no feed edit, no commit.
+
+**Files written**
+- `podcasts/receptor-and-reason/scripts/2026-12-16-receptor-and-reason.md` — 3,335 spoken words, 12 items
+- `...rss-item.xml` (with `__LENGTH__` / `__DURATION__` placeholders) and `...commit-msg`
+- Ledger appended: 200 episodes, 2,133 items
+
+**Candidate funnel**
+
+Sources scanned → relevant → fresh after dedup:
+- bioRxiv + medRxiv details API, 12-09..12-16, 16 per-day cursor jobs in parallel: 1,840 v1 in-window records → 504 after category filtering → **475 fresh** (29 already shipped)
+- Crossref, 52 neuro/psych/pharm ISSNs from 12-09: 1,594 items → 1,461 with titles → **1,443 fresh**. Two ISSNs failed (1873-7649, 1932-7420 — the known print-ISSN trap)
+- arXiv: shared cache was 500-capped to 12-14/12-15 only, so one live `export.arxiv.org` q-bio query backfilled to 12-04; merged 374 → **372 fresh**
+- No source outages otherwise; bioRxiv `.full.pdf` via curl + Safari UA went 7/7 first try, Frontiers curled clean, Nature OA came via r.jina.ai
+
+Final roster gated again with a shipped control item (yesterday's lead) — 13 in, 12 out, control correctly dropped. Sibling-show grep clean.
+
+Shortlist and picks (★ = shipped today):
+- ★ SN→amygdala ITCav dopamine permits fear extinction; MDMA amplifies it — biorxiv 773828 **(lead)**
+- ★ Caudate dopamine separates self-generated failures from external errors — biorxiv 773658
+- ★ vBNST sickness-responsive neurons set one component of pain — biorxiv 774030
+- ★ Sigma-2/TMEM97 KO and bladder pain — biorxiv 773409
+- ★ GRK2/3 inhibition in amphetamine sensitization — 10.3389/fphar.2026.1869117
+- ★ Centanafadine pharmacology/occupancy review — 10.3389/fphar.2026.2023043
+- ★ Oxtr transcript architecture; reporter alleles alter the receptor — biorxiv 773456
+- ★ Lithium-response methylation, blood + iPSC neurons — biorxiv 773943
+- ★ Psilocybin EEG microstates/entropy — biorxiv 773293
+- ★ Edge-centric brain entropy in anhedonia — 10.1038/s41398-026-04698-9
+- ★ PhysDock, CB1-vs-CB2 selectivity — 10.1038/s41467-026-80211-6
+- ★ Agentic trial-eligibility optimization — arXiv 2612.23428
+- Not picked: NAc-vs-PFC dopamine in social competition (772647); cholinergic BLA→dmPFC control (773362); multiscale geometry under psilocybin (773181); methylphenidate and alcohol craving (26370265); 12-LOX in mood disorders (773589); LHb-targeted tFUS (pnpbp.2026.112040); TCR-pMHC dry-wet agent loop (arXiv 2612.19276, full text fetched, cut for length)
+- Dropped under the full-text gate: prenatal-stress GalR2 in Molecular Psychiatry (s41380-026-03989-3) — paywalled even via jina; Cell mGluR cryo-EM — Elsevier/Cell route blocked
+
+Two notes worth flagging: a turn was stopped by a safety classifier when I dumped ~4,000 words of *yesterday's own episode script* into tool output — bulk long-form dumps trip it regardless of content, and I've recorded that in memory. And zsh's lack of word splitting silently passed a 52-ISSN list as a single argument, costing one Crossref call; also recorded.
+=== 2026-12-16T02:56:25-08:00 done  receptor-and-reason (exit 0) ===
