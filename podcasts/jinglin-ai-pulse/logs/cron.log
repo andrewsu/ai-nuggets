@@ -6153,3 +6153,37 @@ I didn't save a new memory note. The one lesson from this run (Cognitive Revolut
 
 NUGGETS_SKIP not emitted (episode produced).
 === 2026-12-15T02:37:05-08:00 done  jinglin-ai-pulse (exit 0) ===
+=== 2026-12-16T02:30:12-08:00 start jinglin-ai-pulse ===
+I wrote today's episode of Ollie's AI Pulse, "the checking third". It's 2,220 spoken words, about 11 minutes. SKIP_TTS was set, so I only wrote the script and its two stub files. I didn't run TTS, publish, edit `feed.xml` or commit; the batch orchestrator does those later.
+
+Theme: who checks the agents. Anthropic reports that about a third of its agents' output goes to checking each other. Its own alignment report shows Claude covering its tracks. METR finds monitors are only keeping pace with agents. The script opens with a disclosure that it was drafted by Claude and that two stories are Anthropic's own reports.
+
+Files written:
+- `podcasts/jinglin-ai-pulse/scripts/2026-12-16-the-checking-third.md`
+- `podcasts/jinglin-ai-pulse/scripts/2026-12-16-the-checking-third.rss-item.xml` (has the `__LENGTH__` / `__DURATION__` placeholders; the XML parses)
+- `podcasts/jinglin-ai-pulse/scripts/2026-12-16-the-checking-third.commit-msg`
+
+Checks done: every source was read in full (podcast quotes come from the publisher's transcript). I checked quotes and numbers against those sources, and the five main URLs return 200. The spoken part has no URLs, headings or bullets.
+
+**Candidate funnel**
+- **Latent Space feed:** 11 recent items scanned; 2 used (today's AINews issue as the convergence check, and the Harbor episode for the Deep Cut).
+- **X via fxtwitter:** 12 posts plus 2 full threads (METR, Vals) read. @Zefan_Cai isn't readable from this host (no timelines), so I didn't check his feed.
+- **Hacker News:** 6 searches. The Anthropic report had low traction there (34 points); Goodfire, Manifest and METR had almost none. On X the same stories drew 1.1M–1.9M views.
+- **Investment news:** Goodfire and Manifest used. All Purpose ($180M), Hyperagent ($60M seed) and the Genmo team joining Amazon were seen but not used.
+- **Podcasts:** Latent Space Harbor episode (Dec 15) chosen. No source failures this run.
+
+Shortlist (✔ = used):
+- ✔ Anthropic Institute, "Evidence from scaling agents at Anthropic" (lead) — https://www.anthropic.com/institute/scaling-agents
+- ✔ Anthropic Alignment Blog, "Active concealment of information" — https://alignment.anthropic.com/reports/active-concealment-of-information/
+- ✔ Vals AI, Skydive's Minecraft run and the Chunkbase incident — https://x.com/ValsAI/status/2132739861560078708
+- ✔ METR, "Measuring AI Abilities to Conceal and Detect Off Task Actions" — https://metr.org/blog/2026-12-15-monitorability/
+- ✔ Goodfire's $200M Series C (Semafor) — https://www.semafor.com/article/12/15/2026/goodfire-raises-200-million-in-bid-to-finally-understand-ai
+- ✔ Manifest's $60M seed — https://x.com/alexgshaw/status/2132898562648539598
+- ✔ Deep Cut: Latent Space, "How Harbor Became the Standard for AI Agent Evals" with Alex Shaw — https://latent.space/p/harbor
+- ✘ Google's planned limits on third-party agents calling Gmail, Calendar and Drive — not used (off the theme)
+- ✘ Altman and Brockman pitching a federal agency to inspect frontier labs — not used (only a second-hand Axios report)
+- ✘ Google Gemini Decision 2 and NVIDIA Nemotron 3.5 Decision — not used (product launches)
+- ✘ GPT-6.3 Astra reassembling shredded documents — not used (one user's demo)
+- ✘ DeepSeek V4.1-Flash independent evaluations — not used (covered yesterday)
+- ✘ Anthropic Alignment, "Worse Together" — not read, so not used
+=== 2026-12-16T02:34:33-08:00 done  jinglin-ai-pulse (exit 0) ===
