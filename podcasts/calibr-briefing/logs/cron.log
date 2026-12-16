@@ -8002,3 +8002,58 @@ Both of today's Calibr scripts are written, each with its RSS stub and commit me
 
 I also added two notes to memory. Rhythm's own investor-relations page was the fastest readable source for an overnight deal release. Endpoints article pages no longer show any teaser text.
 === 2026-12-15T02:27:37-08:00 done  calibr-briefing (exit 0) ===
+=== 2026-12-16T02:20:11-08:00 start calibr-briefing ===
+Waiting on the helper's four items (Praxis, Bayer-Ribo, Kodiak, Baker-lab audit). The spotlight is done, and the headlines go next.
+
+Both of today's Calibr scripts and their stub files are written. SKIP_TTS=1 was set, so I didn't generate audio, publish, edit the feed or commit; the batch orchestrator handles those.
+
+- **Headlines** (about 1,150 words): `podcasts/calibr-briefing/scripts/2026-12-16-pharma-headlines.txt`
+- **Spotlight** (about 1,180 words): `podcasts/calibr-briefing/scripts/2026-12-16-grail-galleri-fda-approval-spotlight.txt`
+- Each script has its `.rss-item.xml` (with the `__LENGTH__` and `__DURATION__` placeholders) and its `.commit-msg`. Both RSS items parse as valid XML.
+
+The spotlight is the FDA approving Grail's Galleri, the first approved blood test that screens for many cancers at once. Grail is a Foresite alumni company. The episode covers:
+- **The label:** it never uses the word "early," and says the test misses about two of every three cancers.
+- **The evidence:** the PATHFINDER 2 and NHS-Galleri studies.
+- **The 11% stock drop:** a price cut from $949 to $799 and a guidance trim that implies a slower fourth quarter.
+- **Payment:** Medicare can't cover it before 2028.
+- **The bar for rivals:** Abbott, Guardant, Caris and Foresite's Freenome.
+
+The helper I sent to check four headline items found two wrong assumptions in my brief, and the script uses its corrected versions:
+- **Kodiak:** the Phase 3 win was Keyzelody (KSI-101) in macular edema caused by eye inflammation, not tarcocimab in retinal vein occlusion.
+- **David Baker's lab:** the scan that flagged his paper came from Blacklight Science, not Casey Handmer. The script attributes it that way and separates what the lab has admitted (random-number-generated values got into one paper) from claims nobody has confirmed.
+
+I also left out an unconfirmed figure that Ribo's shares jumped 15%.
+
+**Candidate funnel**
+- **Sources:**
+  - **Readable feeds:** BioSpace (20 items), Endpoints (24; headlines only, articles paywalled), BioPharma Dive (10), STAT (20), Clinical Trials Arena (10), GEN (10).
+  - **Blocked or empty:** Fierce Biotech and Fierce Pharma returned 0 items from RSS and were blocked through the reader proxy on 3 tries.
+  - **Stale:** WebSearch missed every December 15 item.
+  - **Workarounds:** the primary releases came from the FDA, grail.com, Absci and Erasca SEC filings, ir.kodiak.com, and the StockTitan and PR Newswire copies of the Praxis and Ribo releases.
+- **Dropped as already covered on 12-15:** AstraZeneca–Rhythm, milvexian, Cabaletta, Capricor, Sarepta, Chugai–Frontier, Relay, Vanda.
+- **Chosen for the spotlight:** Grail Galleri approval — https://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older
+- **Chosen for headlines:**
+  - Novartis Khondaya — https://www.biospace.com/fda/novartis-wins-fda-nod-for-1st-targeted-sjogrens-drug-but-narrow-label-could-limit-uptake
+  - Merck tulisokibart — https://www.biopharmadive.com/news/merck-tl1a-tulisokibart-ulcerative-colitis-atlas-study-results/877349/
+  - Praxis relutrigine rejection — https://www.stocktitan.net/news/PRAX/praxis-precision-medicines-provides-regulatory-and-clinical-gp8acjm5rl1p.html
+  - Absci ABS-201 — https://www.sec.gov/Archives/edgar/data/1672688/000167268826000156/exhibit991-26x12x15pr.htm
+  - Erasca–Apeiron PRMT5 deal — https://www.sec.gov/Archives/edgar/data/1761918/000119312526495901/eras-ex99_1.htm
+  - Bayer–Ribo — https://www.prnewswire.com/news-releases/ribo-and-bayer-launch-strategic-heart-directed-sirna-collaboration-302968603.html
+  - Kodiak Keyzelody — https://ir.kodiak.com/news-releases/news-release-details/keyzelodytm-ksi-101-meets-primary-and-key-secondary-endpoints
+  - Pfizer 2027 guidance — https://www.biospace.com/business/patent-cliff-replaces-covid-19-as-pfizers-biggest-drag-with-5b-hit-due-in-2027
+  - Baker lab data probe — https://www.ipd.uw.edu/2026/12/statement-on-this-weeks-blacklight-findings/
+  - NeurIPS AI limits (STAT) — https://www.statnews.com/2026/12/16/ai-biology-scientists-find-limits-in-biological-research/
+  - Medicare GLP-1 pilot (STAT) — https://www.statnews.com/2026/12/15/medicare-50-dollar-weight-loss-drug-program-tops-1-million-enrollees/
+  - Oruka offering (Endpoints headline only)
+- **Not used:** Lytix melanoma data, Grail's Shine fusion-isotope raise ($310M), J&J's CALR drug and Immunome (Endpoints roundup, unread), Novartis stock piece, Sanofi–Insmed deal backstory, Grail's Medicare-coverage op-ed.
+
+I added a dated note to the news-source memory file on what worked today: searching SEC filings by drug code for same-day releases, and the StockTitan mirror for GlobeNewswire.
+
+Nothing left to do. This was the scheduled check-in, and the verification agent had already reported, so the headlines and stubs were finished before it fired.
+
+All six files for 2026-12-16 are in `podcasts/calibr-briefing/scripts/`:
+- `2026-12-16-pharma-headlines.txt`, `.rss-item.xml` and `.commit-msg`
+- `2026-12-16-grail-galleri-fda-approval-spotlight.txt`, `.rss-item.xml` and `.commit-msg`
+
+SKIP_TTS=1 is set, so I haven't generated audio, published, edited the feed or committed. The batch orchestrator will do those steps. The candidate funnel is in my previous message.
+=== 2026-12-16T02:48:06-08:00 done  calibr-briefing (exit 0) ===
