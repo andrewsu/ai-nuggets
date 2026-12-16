@@ -7432,3 +7432,40 @@ I added today's run notes and the BioScout deferral to the show's rolling memory
 
 The background bioRxiv sweep of 12-12 to 12-15 hit its time limit and was stopped before finishing. I'm not restarting it: the episode is already written, I swept 12-14 and 12-15 separately, and the previous two runs had already swept 12-12 and 12-13. The funnel in my summary above lists the incomplete 12-12/12-13 pass as a gap, so the run record still holds.
 === 2026-12-15T02:10:54-08:00 done  biomedical-agentic-ai (exit 0) ===
+=== 2026-12-16T02:00:10-08:00 start biomedical-agentic-ai ===
+I wrote today's episode, on DiME, plus the two stub files. `SKIP_TTS=1` was set, so I didn't run TTS, publish, edit the feed or commit; the orchestrator does those after batch TTS.
+
+The bioRxiv sweep was incomplete when I picked. bioRxiv's API was slow: Dec 13–14 came back in full, Dec 15 was still paging (about 240 records in) when I chose, and Dec 16 and medRxiv were never reached. I stopped the background job afterward. What it did return had nothing that beat DiME, but a strong preprint posted Dec 15–16 could have been missed.
+
+**Files** (in `podcasts/biomedical-agentic-ai/scripts/`):
+- `2026-12-16-dime-the-memory-only-helps-when-curated.md` — 972 spoken words, under the 1,150 cap.
+- `2026-12-16-dime-the-memory-only-helps-when-curated.rss-item.xml` — has the `__LENGTH__`/`__DURATION__` placeholders; the XML parses.
+- `2026-12-16-dime-the-memory-only-helps-when-curated.commit-msg` — `Episode: DiME — a label-free memory that lets a bioinformatics agent accumulate methodology, and only helps when it is curated`
+
+**The pick:** "Memory-Enabled AI Agents Achieve Continual Improvement in Biomedical Science", posted to arXiv on Dec 15 by AstraZeneca with Oxford and UCL (https://arxiv.org/abs/2612.24873; the link returns 200). I read the whole paper, supplement included.
+- **What it does:** a fixed agent learns short method rules ("principles") from its own work, with no answer labels. Each rule stays linked to the runs it came from.
+- **Headline:** Claude Opus 5.5 goes from 79.3% to 85.6% on BioMysteryBench, a set of 90 open-ended bioinformatics problems.
+- **The angle the episode takes:** keeping every lesson unfiltered gives no gain at all, and the store grows 27 times larger. But no single curation step carries the effect either. Shuffling the reliability scores costs about 0.5 points, within noise. So the value comes from pruning and keeping each rule tied to its source, not from how much is stored.
+- **Crohn's disease case study:** the agent was checked in a separate patient cohort. Target agreement was 93% with a matched reference tissue versus 17% with a plausible but mismatched one, and the statistics looked fine either way.
+
+**Why not BioScout (yesterday's top deferral):** Receptor & Reason covered it on Dec 15, and DiME was the stronger item anyway. Its window closes Dec 17.
+
+**Candidate funnel**
+- **arXiv cache** (Dec 14–15, 500 entries): DiME **[CHOSEN]**. Readable runners-up:
+  - Audited Discovery (2612.23740, Cornell): agents' reported claims were 18–66% false, cut to 1.3% or less by a holdout audit. PDF already pulled; best pick for tomorrow.
+  - TraceCoach (2612.23640)
+  - OWL-to-Wikibase migration (2612.21995)
+  - Expert elicitation to knowledge graph (2612.23398)
+  - SciHelix (2612.24405)
+  - Agentic trial eligibility (2612.23428)
+- **bioRxiv** (partial, about 480 v1 records): 15 keyword hits; the relevant ones are FusePert (…773655) and BioSecBench-Structure (…771521).
+- **PubMed** (5 days): 41 hits; nothing on-brief beat DiME. Examples are ActiveMel-KG and VirtualTrialHarness.
+- **News, funders, ChemRxiv:** one general web search found no in-window agentic-biomedical launch (results only went up to November). I didn't separately check the ARPA-H, NIH, NSF or HHS press pages or ChemRxiv.
+
+I logged the run, the BioScout skip and the Audited Discovery runner-up in the show's memory file and updated the index line.
+
+Sources:
+- [Stanford Biomni](https://news.stanford.edu/stories/2026/07/biomni-ai-powered-biomedical-co-scientist)
+- [AACR Eye on AI](https://www.aacr.org/blog/2026/06/18/eye-on-ai-agentic-ai-brings-bots-to-the-bench/)
+- [BioWorld](https://www.bioworld.com/articles/731327-artificial-intelligence-agents-get-ready-to-take-on-the-scientific-method)
+=== 2026-12-16T02:04:16-08:00 done  biomedical-agentic-ai (exit 0) ===
