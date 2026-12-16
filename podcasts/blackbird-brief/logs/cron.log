@@ -5201,3 +5201,37 @@ Web searches used:
 - [PharmExec, Sanofi–Biocytogen](https://www.pharmexec.com/view/sanofi-biocytogen-enter-multi-antibody-binder-license-agreement)
 - [Biocytogen release (Ritzau mirror)](https://via.ritzau.dk/pressemeddelelse/15344757/biocytogen-enters-into-a-multi-antibody-binder-license-agreement-with-sanofi?publisherId=90456)
 === 2026-12-15T02:15:40-08:00 done  blackbird-brief (exit 0) ===
+=== 2026-12-16T02:10:10-08:00 start blackbird-brief ===
+Today's Blackbird Brief Portfolio Watch for 2026-12-16 is written, but not published yet. `SKIP_TTS=1` was set for this run, so I wrote only the script and the two stub files. I didn't generate audio, edit `feed.xml` or commit; the nightly batch job does those after TTS.
+
+**Files written:**
+- `podcasts/blackbird-brief/scripts/2026-12-16-portfolio-watch.md` — about 1,270 spoken words, roughly 7 minutes.
+- `2026-12-16-portfolio-watch.rss-item.xml` — the feed entry, with placeholders where the audio's size and duration go. It parses as valid XML.
+- `2026-12-16-portfolio-watch.commit-msg` — the commit message for the batch job to use.
+- `state/shipped.jsonl` — 4 source keys appended for today's two items.
+- `memory/blackbird-portfolio.md` — I updated the DELFI entry in place with the Galleri approval and moved its last-update date to 12-16.
+
+**The episode (two items):**
+1. **Lead, for DELFI with a note for Artemyx:** the FDA approved Grail's Galleri on 12-15, the first approved multi-cancer blood test.
+   - It catches about a third of cancers over a year (35% in PATHFINDER 2, 31.6% in NHS-Galleri). But only 0.15% of results are false positives, and about 77% of positive results turn out to be real cancer.
+   - The FDA calls it a "multi-cancer detection" test and leaves out the word "early."
+   - It is now the only test that meets the FDA-approval condition for the 2028 Medicare multi-cancer screening benefit.
+   - The script says plainly that DELFI's FirstLook Lung is a single-cancer test, so whether that benefit even applies to it still needs to be checked.
+2. **Item 2, for Winnow:** the FDA approved Novartis's Khondaya (ianalumab) for Sjögren's disease, but only for severe disease. The trials also enrolled moderate patients, and the effect was modest (2.8 points over placebo at week 48). The script frames this as a benchmark, since Sjögren's is mainly B-cell-driven and Winnow targets T-cell disease.
+
+Every source was read in full: both FDA releases, Grail's release, MedCity News and BioSpace.
+
+**Candidate funnel:**
+- **Sources swept:** RSS from Endpoints (24), BioSpace (30), STAT (20), GEN (10), BioPharma Dive (10), MedCity (30), pharmaphorum (10) and BioBuzz (1), plus the fda.gov press index and 16 Google News queries.
+- **Source failure:** the Fierce Biotech feed returned a 5.2 KB Cloudflare block page with no items, as it has every run since 12-10. I skipped it.
+- **Dedup:** 5 candidates went through the filter and 4 came back fresh. The deliberate repeat (yesterday's AstraZeneca–Rhythm link) was correctly dropped, which shows the filter is working. Galleri and ianalumab don't appear in any December script on any show.
+- **Considered and dropped:**
+  - Lakefront's autoimmune engager data: already covered 12-14.
+  - Cabaletta's autoimmune CAR-T pause: drafting it hit a classifier stop on 12-15, and Calibr covered it.
+  - The NCAC opening at Blackbird BioHub: Blackbird's own 12-03 event, which the team attended.
+  - The AI audit allegations against David Baker's lab: paywalled, and they are allegations against a named scientist.
+  - Also passed over: Absci, the Praxis rejection, Merck's TL1A drug, Bayer–Ribo, Erasca and Luye's paliperidone approval.
+- **Chosen:** Galleri (lead) and Khondaya (item 2).
+
+Separately, two old stub files from 2026-11-19 (`2026-11-19-portfolio-watch.rss-item.xml` and `.commit-msg`) are still sitting untracked in the show's `scripts/` folder. I left them alone.
+=== 2026-12-16T02:14:32-08:00 done  blackbird-brief (exit 0) ===
