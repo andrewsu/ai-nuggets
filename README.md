@@ -18,6 +18,10 @@ is a separate feed for a separate audience.
 After cloning, run `git config core.hooksPath .githooks` once to activate the
 pre-commit feed-XML validator.
 
+- **Want your own podcast without running a server?** Install the
+  [Claude Code plugin](plugin/): `/plugin install ai-nuggets --marketplace andrewsu/ai-nuggets`,
+  then say "set up AI Nuggets". It walks you through text-to-speech and
+  Cloudflare hosting on your own accounts.
 - **Adding a new show to this deployment?** See [ADDING_A_SHOW.md](ADDING_A_SHOW.md).
 - **Running your own ai-nuggets** (your own Cloudflare account, cron, API
   keys)? See [SETUP.md](SETUP.md).

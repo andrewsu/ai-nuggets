@@ -1,0 +1,17 @@
+{
+  "name": "ai-nuggets",
+  "owner": {
+    "name": "Su Lab, Scripps Research"
+  },
+  "metadata": {
+    "description": "AI Nuggets: personal AI-curated literature podcasts, run on your own accounts."
+  },
+  "plugins": [
+    {
+      "name": "ai-nuggets",
+      "source": "./plugin",
+      "description": "Your own AI-curated literature podcast, made on your own accounts.",
+      "version": "0.1.0"
+    }
+  ]
+}

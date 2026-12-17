@@ -1,0 +1,12 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "ai-nuggets",
+  "version": "0.1.0",
+  "description": "Your own AI-curated literature podcast: Claude finds and reads new papers for your interests daily, writes an audio script, voices it with a text-to-speech service and publishes a private podcast feed on your Cloudflare account.",
+  "author": {
+    "name": "Su Lab, Scripps Research"
+  },
+  "homepage": "https://github.com/andrewsu/ai-nuggets/tree/main/plugin",
+  "repository": "https://github.com/andrewsu/ai-nuggets",
+  "keywords": ["podcast", "literature", "research", "text-to-speech", "biorxiv", "arxiv", "pubmed"]
+}
