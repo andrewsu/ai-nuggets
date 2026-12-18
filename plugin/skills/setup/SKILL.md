@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Guided first-time setup for AI Nuggets, a personal AI-written literature podcast. Walks the user through prerequisites, choosing a text-to-speech service and API key, Cloudflare R2 hosting for the audio and RSS feed, creating the first show, making a first episode, subscribing in a podcast app and scheduling daily runs. Use when the user wants to set up, install, configure or start AI Nuggets or "my own research podcast", or when another ai-nuggets skill finds setup incomplete.
+description: Guided first-time setup for AI Nuggets, a personal AI-written literature podcast. Walks the user through prerequisites, choosing a text-to-speech service (free and paid options, with cost estimates) and API key, Cloudflare R2 hosting for the audio and RSS feed, creating the first show, making a first episode, subscribing in a podcast app and scheduling daily runs. Use when the user wants to set up, install, configure or start AI Nuggets or "my own research podcast", or when another ai-nuggets skill finds setup incomplete.
 ---
 
 # Set up AI Nuggets
@@ -26,10 +26,10 @@ Tell the user what they are getting and what it costs:
 - Each day Claude scans new papers/news for their interests, reads the best
   item, and writes a script. That uses their own Claude plan; research-heavy
   runs are not small.
-- A text-to-speech service turns the script into audio. Mistral,
-  ElevenLabs and OpenAI all charge per character; a 5-minute daily episode
-  (~5,000 characters) usually fits a free or entry tier, but check current
-  pricing on the provider's site.
+- A text-to-speech service turns the script into audio. Free options exist
+  (Google Cloud's monthly allowance, or a model on their own computer); paid
+  ones cost roughly $2–15 a month for a daily 5-minute episode. Step 3 covers
+  the choice.
 - Cloudflare R2 hosts the mp3s and the RSS feed. R2's free tier (10 GB
   storage, no download fees) covers years of daily episodes.
 - The feed lives at a public but unguessable URL. Anyone with the link can
@@ -50,35 +50,35 @@ in their shell profile first; default is simplest.
 
 ## Step 3: Text-to-speech
 
-Help them pick a provider (ask with options):
+Read [references/tts-options.md](references/tts-options.md) first. It lists
+the free and paid options as of its date, with costs and trade-offs.
 
-- **Mistral (recommended default)**: good quality, inexpensive; the voice
-  the original AI Nuggets shows use. Key: console.mistral.ai → API Keys.
-- **ElevenLabs**: most natural voices, more expensive. Key: elevenlabs.io
-  → profile → API Keys.
-- **OpenAI**: good quality, flexible style instructions. Key:
-  platform.openai.com → API keys.
-- **Local server (advanced)**: free, private, runs an open model such as
-  Kokoro on their own computer via any OpenAI-compatible speech server.
-  Only offer it to users comfortable running Docker or Python services.
-
-Then:
-
-1. Ask them to open `~/nuggets/.env` in a text editor (give the exact
+1. Ask how long and how often they want episodes (if they don't know yet:
+   5 minutes, daily). Run
+   `nuggets.py tts-costs --minutes <N> --per-week <N>` and show the result.
+2. Summarize the options in a few lines each: free (Google Chirp 3 HD,
+   Kokoro locally, Voxtral on a GPU) and paid (Mistral, ElevenLabs). Cover
+   what each costs for *their* schedule, how natural it sounds, how much
+   control it gives (voice choice, cloning, style), and how much setup it
+   takes. Recommend one using the guide's "How to recommend" section.
+3. Say the guide is dated, and offer to check current prices and newer
+   models with a web search before they decide. If they accept, follow the
+   guide's "Checking for newer options" section.
+4. Once they choose, walk them through getting a key ("Getting a key" in the
+   guide). Ask them to open `~/nuggets/.env` in a text editor (give the exact
    command for their OS, e.g. `open -e ~/nuggets/.env` on macOS), paste the
    key after the matching `=`, and save. Wait for them to confirm.
-2. `nuggets.py config set tts.provider <provider>`.
-3. `nuggets.py doctor --online` to confirm the key is accepted.
-4. Voices: `nuggets.py voices` lists options (ElevenLabs lists the
-   account's voices). Make a sample with
+   Local models need no key: set `tts.url`, `tts.model` and `tts.voice`
+   instead, as the guide describes.
+5. `nuggets.py config set tts.provider <provider>`, then
+   `nuggets.py doctor --online` to confirm the key is accepted.
+6. Voices: `nuggets.py voices` lists options. Make a sample with
    `nuggets.py tts-sample --voice <id>` (add `--speed 1.1` etc. to try
    pacing) and have them play `~/nuggets/.scratch/sample.mp3`. Iterate
    until they like it, then save with `config set tts.voice <id>` and
    `config set tts.speed <n>`.
 
-For a local server: `config set tts.provider local`,
-`config set tts.url http://localhost:8880/v1/audio/speech` (their server's
-URL), and the model/voice names their server uses.
+They can change provider or voice later, or give each show its own voice.
 
 ## Step 4: Cloudflare R2 hosting
 

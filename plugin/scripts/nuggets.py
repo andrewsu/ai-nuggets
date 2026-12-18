@@ -18,6 +18,7 @@ Commands (run with -h for details):
   new-show SLUG ...       create a show
   list-shows              list shows and their feed URLs
   voices [--provider P]   list voices for a TTS provider
+  tts-costs               estimate monthly TTS cost for each provider
   tts-sample              synthesize a short test clip
   tts SHOW SCRIPT         synthesize an episode script to mp3
   check-links SCRIPT      verify the links in an episode script
@@ -73,6 +74,7 @@ ENV_TEMPLATE = """\
 
 # Text-to-speech: fill in the one(s) you use.
 MISTRAL_API_KEY=
+GOOGLE_TTS_API_KEY=
 ELEVENLABS_API_KEY=
 OPENAI_API_KEY=
 
@@ -482,6 +484,10 @@ def cmd_doctor(a):
             ok = True if not var else bool(env.get(var))
             msg = "local server" if not var else (f"{var} present" if ok else f"{var} missing from .env")
         results.append(_check(ok, f"TTS provider {p}", msg))
+        if p == "openai":
+            _check(None, "OpenAI speech models",
+                   f"OpenAI has announced they shut down on {tts.OPENAI_SHUTDOWN}; switch providers "
+                   "(see `tts-costs` and the setup skill)")
     pub = cfg.get("publish", {})
     if pub.get("backend") == "local":
         results.append(_check(None, "Publishing", "backend=local (files go to ./public, not the internet)"))
@@ -621,6 +627,16 @@ def cmd_voices(a):
     provider = a.provider or tts.resolve(cfg.get("tts"))["provider"]
     for vid, desc in tts.list_voices(provider, load_env()):
         print(f"{vid}\t{desc}")
+
+
+def cmd_tts_costs(a):
+    chars, rows = tts.cost_table(a.minutes, a.per_week)
+    print(f"Episodes: {a.minutes:g} min, {a.per_week:g} per week  ->  about {chars:,.0f} characters a month")
+    print(f"(estimate: ~1,000 characters of script per spoken minute; prices as of {tts.PRICES_AS_OF},")
+    print(" list prices in US dollars; check the provider's pricing page before relying on them)\n")
+    for provider, tier, cost, note in rows:
+        c = "free" if cost == 0 else f"${cost:,.2f}/mo"
+        print(f"  {provider:<10} {tier:<42} {c:>11}" + (f"   {note}" if note else ""))
 
 
 def _tts_cfg_from_args(base, a):
@@ -999,6 +1015,11 @@ def main():
     p.add_argument("--provider", choices=sorted(tts.PROVIDER_DEFAULTS))
     p.set_defaults(fn=cmd_voices)
 
+    p = sub.add_parser("tts-costs", help="estimate monthly text-to-speech cost per provider")
+    p.add_argument("--minutes", type=float, default=5, help="episode length in minutes")
+    p.add_argument("--per-week", type=float, default=7, help="episodes per week")
+    p.set_defaults(fn=cmd_tts_costs)
+
     p = sub.add_parser("tts-sample", help="synthesize a short test clip")
     p.add_argument("--show")
     p.add_argument("--provider", choices=sorted(tts.PROVIDER_DEFAULTS))
@@ -1052,7 +1073,10 @@ def main():
     p.set_defaults(fn=cmd_schedule)
 
     a = ap.parse_args()
-    a.fn(a)
+    try:
+        a.fn(a)
+    except (RuntimeError, ValueError) as e:
+        die(str(e))
 
 
 if __name__ == "__main__":

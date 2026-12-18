@@ -6,8 +6,10 @@ Needs `ffmpeg` and `ffprobe` on PATH.
 Providers (set `tts.provider` in config.json or a show's show.json):
 
   mistral     Mistral Voxtral API         key: MISTRAL_API_KEY
+  google      Google Cloud Text-to-Speech key: GOOGLE_TTS_API_KEY (free monthly allowance)
   elevenlabs  ElevenLabs API              key: ELEVENLABS_API_KEY
   openai      OpenAI speech API           key: OPENAI_API_KEY
+              (OpenAI has announced these models shut down on 2027-01-06)
   local       any OpenAI-compatible /v1/audio/speech server you run yourself
               (for example Kokoro-FastAPI or a vLLM Voxtral server); no key
 
@@ -30,12 +32,30 @@ import urllib.request
 
 PROVIDER_DEFAULTS = {
     "mistral": {"model": "voxtral-mini-tts-2603", "voice": "en_paul_neutral", "chunk": 3000},
+    "google": {"model": "chirp3-hd", "voice": "en-US-Chirp3-HD-Charon", "chunk": 3000},
     "elevenlabs": {"model": "eleven_multilingual_v2", "voice": "JBFqnCBsd6RMkjVDRZzb", "chunk": 2500},
     "openai": {"model": "gpt-4o-mini-tts", "voice": "coral", "chunk": 3500},
     "local": {"model": "kokoro", "voice": "af_heart", "chunk": 1000,
               "url": "http://localhost:8880/v1/audio/speech"},
 }
-KEY_ENV = {"mistral": "MISTRAL_API_KEY", "elevenlabs": "ELEVENLABS_API_KEY", "openai": "OPENAI_API_KEY"}
+KEY_ENV = {"mistral": "MISTRAL_API_KEY", "google": "GOOGLE_TTS_API_KEY",
+           "elevenlabs": "ELEVENLABS_API_KEY", "openai": "OPENAI_API_KEY"}
+GOOGLE_TTS = "https://texttospeech.googleapis.com/v1"
+OPENAI_SHUTDOWN = "2027-01-06"
+
+# Approximate list prices in US dollars per million characters, for cost
+# estimates only (`nuggets.py tts-costs`). Prices change: check the provider.
+PRICES_AS_OF = "December 2026"
+PRICES = [
+    # (provider, model/tier, $ per 1M chars, free chars per month, note)
+    ("google", "Chirp 3 HD voices", 30.0, 1_000_000, "needs a Google Cloud billing account"),
+    ("google", "WaveNet / Standard voices", 4.0, 4_000_000, "older, more synthetic voices"),
+    ("mistral", "voxtral-mini-tts-2603 (default)", 16.0, 0, ""),
+    ("mistral", "voxtral-mini-tts-3-0 (newer)", 13.0, 0, "test a clip before switching"),
+    ("elevenlabs", "Flash / Turbo (API rate)", 50.0, 10_000, "API rates $40-50/1M; free plan is 10,000 credits"),
+    ("elevenlabs", "Multilingual v2 / v3 (API rate)", 100.0, 10_000, "or a plan: Creator $22/mo for 121,000 credits"),
+    ("local", "Kokoro, Voxtral, etc. on your own machine", 0.0, None, "free; needs your own hardware"),
+]
 OPENAI_VOICES = ["alloy", "ash", "ballad", "coral", "echo", "fable", "nova", "onyx", "sage", "shimmer", "verse"]
 
 CHUNK_RETRIES = 2
@@ -216,7 +236,20 @@ def _synth_fn(cfg, env):
     if p in KEY_ENV and not key:
         raise RuntimeError(f"{KEY_ENV[p]} is not set. Add it to the .env file in your AI Nuggets folder.")
     model, voice = cfg["model"], cfg["voice"]
-    if p == "mistral":
+    if p == "google":
+        voice_name = voice
+        lang = "-".join(voice_name.split("-")[:2]) if voice_name.count("-") >= 2 else "en-US"
+
+        def fn(text):
+            data = json.loads(_request(
+                f"{GOOGLE_TTS}/text:synthesize",
+                {"input": {"text": text}, "voice": {"languageCode": lang, "name": voice_name},
+                 "audioConfig": {"audioEncoding": "MP3"}},
+                {"X-Goog-Api-Key": key}))
+            if not data.get("audioContent"):
+                raise RuntimeError(f"Google response had no audio; keys={list(data)}")
+            return base64.b64decode(data["audioContent"])
+    elif p == "mistral":
         def fn(text):
             data = json.loads(_request(
                 "https://api.mistral.ai/v1/audio/speech",
@@ -269,8 +302,8 @@ def _synthesize_chunks(chunks, fn, label, log):
                     time.sleep(wait)
                     attempt -= 1
                     continue
-                if resp is not None and resp.status_code in (401, 403):
-                    raise RuntimeError(f"{label}: the API key was rejected ({e})") from e
+                if resp is not None and (resp.status_code in (401, 403) or "API_KEY_INVALID" in resp.text):
+                    raise RuntimeError(f"the API key was rejected ({str(e)[:200]})") from e
                 last_err = str(e)
                 log(f"  [{label}] chunk {i+1}/{len(chunks)} attempt {attempt} error: {e}")
                 continue
@@ -323,6 +356,7 @@ def check_key(provider, env):
         "mistral": ("https://api.mistral.ai/v1/models", {"Authorization": f"Bearer {key}"}),
         "openai": ("https://api.openai.com/v1/models", {"Authorization": f"Bearer {key}"}),
         "elevenlabs": ("https://api.elevenlabs.io/v1/voices", {"xi-api-key": key}),
+        "google": (f"{GOOGLE_TTS}/voices?languageCode=en-US", {"X-Goog-Api-Key": key}),
     }[provider]
     try:
         _request(url, headers=headers, timeout=30)
@@ -349,6 +383,31 @@ def list_voices(provider, env):
                                                labels.get("description") or labels.get("descriptive")) if x)
             out.append((v.get("voice_id"), f"{v.get('name')}" + (f" ({desc})" if desc else "")))
         return out
+    if provider == "google":
+        key = env.get("GOOGLE_TTS_API_KEY")
+        if not key:
+            raise RuntimeError("GOOGLE_TTS_API_KEY is not set")
+        data = json.loads(_request(f"{GOOGLE_TTS}/voices?languageCode=en-US", headers={"X-Goog-Api-Key": key}))
+        voices = [v for v in data.get("voices", []) if "Chirp3-HD" in v.get("name", "")] or data.get("voices", [])
+        return [(v["name"], v.get("ssmlGender", "").lower()) for v in voices]
     if provider == "mistral":
-        return [("en_paul_neutral", "Paul, neutral (used by the original AI Nuggets shows)")]
-    return [("af_heart", "Kokoro default; depends on your local server")]
+        return [("en_paul_neutral", "Paul, neutral (used by the original AI Nuggets shows); "
+                 "more voices are listed in Mistral's console")]
+    return [("af_heart", "Kokoro default; ask your server: GET <server>/v1/audio/voices")]
+
+
+def monthly_chars(minutes, per_week, chars_per_minute=1000):
+    """Characters of script per month for episodes of `minutes` length."""
+    return minutes * chars_per_minute * per_week * 52 / 12
+
+
+def cost_table(minutes, per_week):
+    chars = monthly_chars(minutes, per_week)
+    rows = []
+    for provider, tier, per_m, free, note in PRICES:
+        if free is None:
+            cost = 0.0
+        else:
+            cost = max(0.0, chars - free) * per_m / 1_000_000
+        rows.append((provider, tier, cost, note))
+    return chars, rows
