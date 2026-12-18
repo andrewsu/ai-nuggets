@@ -60,7 +60,8 @@ the free and paid options as of its date, with costs and trade-offs.
    Kokoro locally, Voxtral on a GPU) and paid (Mistral, ElevenLabs). Cover
    what each costs for *their* schedule, how natural it sounds, how much
    control it gives (voice choice, cloning, style), and how much setup it
-   takes. Recommend one using the guide's "How to recommend" section.
+   takes. Recommend Google Chirp 3 HD (the default) unless the guide's
+   "How to recommend" section points elsewhere for them.
 3. Say the guide is dated, and offer to check current prices and newer
    models with a web search before they decide. If they accept, follow the
    guide's "Checking for newer options" section.

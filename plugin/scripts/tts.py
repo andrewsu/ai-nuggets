@@ -5,8 +5,8 @@ Needs `ffmpeg` and `ffprobe` on PATH.
 
 Providers (set `tts.provider` in config.json or a show's show.json):
 
+  google      Google Cloud Text-to-Speech key: GOOGLE_TTS_API_KEY (default; free monthly allowance)
   mistral     Mistral Voxtral API         key: MISTRAL_API_KEY
-  google      Google Cloud Text-to-Speech key: GOOGLE_TTS_API_KEY (free monthly allowance)
   elevenlabs  ElevenLabs API              key: ELEVENLABS_API_KEY
   openai      OpenAI speech API           key: OPENAI_API_KEY
               (OpenAI has announced these models shut down on 2027-01-06)
@@ -48,9 +48,9 @@ OPENAI_SHUTDOWN = "2027-01-06"
 PRICES_AS_OF = "December 2026"
 PRICES = [
     # (provider, model/tier, $ per 1M chars, free chars per month, note)
-    ("google", "Chirp 3 HD voices", 30.0, 1_000_000, "needs a Google Cloud billing account"),
+    ("google", "Chirp 3 HD voices (default)", 30.0, 1_000_000, "needs a Google Cloud billing account"),
     ("google", "WaveNet / Standard voices", 4.0, 4_000_000, "older, more synthetic voices"),
-    ("mistral", "voxtral-mini-tts-2603 (default)", 16.0, 0, ""),
+    ("mistral", "voxtral-mini-tts-2603", 16.0, 0, ""),
     ("mistral", "voxtral-mini-tts-3-0 (newer)", 13.0, 0, "test a clip before switching"),
     ("elevenlabs", "Flash / Turbo (API rate)", 50.0, 10_000, "API rates $40-50/1M; free plan is 10,000 credits"),
     ("elevenlabs", "Multilingual v2 / v3 (API rate)", 100.0, 10_000, "or a plan: Creator $22/mo for 121,000 credits"),
@@ -221,7 +221,7 @@ def stitch(parts, output, speed=1.0):
 def resolve(cfg):
     """Fill in provider defaults for a tts config dict."""
     cfg = dict(cfg or {})
-    provider = cfg.get("provider") or "mistral"
+    provider = cfg.get("provider") or "google"
     if provider not in PROVIDER_DEFAULTS:
         raise ValueError(f"unknown TTS provider {provider!r}; choose one of {sorted(PROVIDER_DEFAULTS)}")
     out = dict(PROVIDER_DEFAULTS[provider])

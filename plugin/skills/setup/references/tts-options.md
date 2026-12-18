@@ -23,7 +23,7 @@ schedule; it prints a cost estimate for every option below.
 
 | Option | Plugin setting | What it takes | Quality and control |
 |---|---|---|---|
-| **Google Cloud Chirp 3 HD** (recommended free option) | `google` | A Google Cloud account with billing turned on (a card on file), the Text-to-Speech API enabled, and an API key. About 15 minutes of clicking. | Natural, modern voices (around 30 English voices, many languages). Little style control beyond picking the voice and speed. **1 million free characters a month** covers a daily episode of up to ~30 minutes. |
+| **Google Cloud Chirp 3 HD** (the default) | `google` | A Google Cloud account with billing turned on (a card on file), the Text-to-Speech API enabled, and an API key. About 15 minutes of clicking. | Natural, modern voices (around 30 English voices, many languages). Little style control beyond picking the voice and speed. **1 million free characters a month** covers a daily episode of up to ~30 minutes. |
 | **Google Cloud WaveNet / Standard** | `google` with a WaveNet voice | Same as above | Older, noticeably more synthetic. 4 million free characters a month. Only worth it for very long or frequent episodes. |
 | **Kokoro on your own computer** | `local` | Docker, plus a small always-on server (`docker run -d --restart unless-stopped -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-cpu:latest`). Runs on an ordinary CPU, including Macs. | Pleasant but a little flat over long passages. About 50 preset voices, no cloning. Fully private, no account, no cost. The server must be running when scheduled episodes are made. |
 | **Voxtral on your own GPU** | `local` | An NVIDIA GPU with at least 16 GB of memory, and vLLM. This is what the original AI Nuggets server uses. | Very natural. Preset voices. Licensed for **non-commercial use only** (CC BY-NC 4.0). |
@@ -50,9 +50,13 @@ up new users on it.
 
 Ask how long and how often they want episodes, then run `tts-costs`. Then:
 
-- **"I don't want to pay anything"** → Google Chirp 3 HD, if they are willing
-  to put a card on file with Google; otherwise Kokoro, if they can run Docker.
-- **"Easiest setup, a couple of dollars is fine"** → Mistral.
+**Google Chirp 3 HD is the default** and the right choice for most people:
+the voices are among the most natural available, and the free allowance
+covers almost any personal schedule. Recommend something else only when:
+
+- **They won't put a card on file with Google, or find Google Cloud's setup
+  too much** → Mistral (a few dollars a month, 5-minute setup), or Kokoro if
+  they can run Docker and want it free.
 - **"I want it to sound as good as possible"** → ElevenLabs. Mention the cost.
 - **Privacy matters, or they have a GPU** → a local model.
 

@@ -63,7 +63,7 @@ DEFAULT_CONFIG = {
         "bucket": "",
         "public_base_url": "",    # e.g. https://pub-xxxx.r2.dev, no trailing slash
     },
-    "tts": {"provider": "mistral"},
+    "tts": {"provider": "google"},
     "author": "",
     "timezone_note": "",
 }
@@ -72,9 +72,9 @@ ENV_TEMPLATE = """\
 # AI Nuggets secrets. Keep this file private (it is chmod 600).
 # Paste each key after the = sign. Do not paste keys into a chat.
 
-# Text-to-speech: fill in the one(s) you use.
-MISTRAL_API_KEY=
+# Text-to-speech: fill in the one(s) you use. Google is the default.
 GOOGLE_TTS_API_KEY=
+MISTRAL_API_KEY=
 ELEVENLABS_API_KEY=
 OPENAI_API_KEY=
 

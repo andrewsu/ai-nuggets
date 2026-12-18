@@ -38,7 +38,7 @@ you through everything below.
 | Step | What you need | Cost |
 |---|---|---|
 | Prerequisites | Python 3.8+, ffmpeg, Node.js 18+ | free |
-| Text-to-speech | Free: Google Cloud's monthly allowance, or a model on your own computer (Kokoro, Voxtral). Paid: Mistral or ElevenLabs. Setup compares them for your schedule (`nuggets.py tts-costs`) and can look up current prices | free, or about $2–15 a month for a daily 5-minute episode |
+| Text-to-speech | Default: Google Cloud Chirp 3 HD voices, free within Google's monthly allowance (a card on file is required). Other free options: a model on your own computer (Kokoro, Voxtral). Paid: Mistral or ElevenLabs. Setup compares them for your schedule (`nuggets.py tts-costs`) and can look up current prices | free, or about $2–15 a month for a daily 5-minute episode |
 | Hosting | A Cloudflare account with R2 enabled; Claude creates the bucket and turns on public access | R2 free tier (10 GB, no download fees) |
 | Writing | Your Claude plan | research-heavy runs use a fair amount of usage |
 | Schedule | systemd timer (Linux), launchd (macOS) or cron; a missed time is caught up once; optional long-lived login via `claude setup-token` | free |
