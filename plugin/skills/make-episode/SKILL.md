@@ -1,6 +1,6 @@
 ---
 name: make-episode
-description: Produce today's AI Nuggets podcast episode for one of the user's shows. Finds fresh literature/news per the show's brief, reads the full text, writes an audio script, synthesizes speech and publishes it to the show's podcast feed. Use when the user says "make today's episode", "run my podcast", "do an episode of <show>", or when a scheduled run asks for an episode.
+description: Produce today's AI Nuggets podcast episode for one of the user's shows. Finds fresh literature/news per the show's brief, reads the full text, writes an audio script, synthesizes speech and publishes it to the show's podcast feed. Use when the user says "make today's episode", "run my podcast", "do an episode of my show", or when a scheduled run asks for an episode.
 argument-hint: "[show-slug]"
 ---
 
