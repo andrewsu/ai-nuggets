@@ -30,7 +30,7 @@ Or install from a zip: build it from the repo root with
 (the zip's top level must hold `.claude-plugin/plugin.json`), then upload it, or
 try it locally with `claude --plugin-dir dist/ai-nuggets-plugin.zip`.
 
-Then say **"set up AI Nuggets" (or run `/ai-nuggets:setup`). Claude walks
+Then say **"set up AI Nuggets"** (or run `/ai-nuggets:setup`). Claude walks
 you through everything below.
 
 ## What setup involves
