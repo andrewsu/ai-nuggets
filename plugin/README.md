@@ -25,7 +25,12 @@ On older Claude Code versions:
 /plugin install ai-nuggets@ai-nuggets
 ```
 
-Then say **"set up AI Nuggets"** (or run `/ai-nuggets:setup`). Claude walks
+Or install from a zip: build it from the repo root with
+`(cd plugin && zip -rq -X ../dist/ai-nuggets-plugin.zip . -x '*__pycache__*')`
+(the zip's top level must hold `.claude-plugin/plugin.json`), then upload it, or
+try it locally with `claude --plugin-dir dist/ai-nuggets-plugin.zip`.
+
+Then say **"set up AI Nuggets" (or run `/ai-nuggets:setup`). Claude walks
 you through everything below.
 
 ## What setup involves
