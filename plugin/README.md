@@ -18,6 +18,14 @@ In Claude Code:
 /plugin install ai-nuggets --marketplace andrewsu/ai-nuggets
 ```
 
+While the plugin is still on its test branch (not yet on `main`), add the
+marketplace from that branch instead; this needs no git or GitHub account:
+
+```
+/plugin marketplace add andrewsu/ai-nuggets#claude/confident-shannon-3ihmny
+/plugin install ai-nuggets@ai-nuggets
+```
+
 On older Claude Code versions:
 
 ```
@@ -32,6 +40,26 @@ try it locally with `claude --plugin-dir dist/ai-nuggets-plugin.zip`.
 
 Then say **"set up AI Nuggets"** (or run `/ai-nuggets:setup`). Claude walks
 you through everything below.
+
+## Updating
+
+Claude Code only installs a new copy when the plugin's version number
+changes. To get the latest version on demand, run in a terminal:
+
+```
+claude plugin marketplace update ai-nuggets
+claude plugin update ai-nuggets@ai-nuggets
+```
+
+then restart Claude Code. Your shows in `~/nuggets` are not touched. To
+update automatically instead, open `/plugin` in Claude Code, go to the
+ai-nuggets marketplace and turn on auto-update.
+
+**Maintainers:** bump `version` in both `plugin/.claude-plugin/plugin.json`
+and the plugin's entry in `.claude-plugin/marketplace.json` with every change
+you want users to receive. Without a bump, `claude plugin update` reports
+"already at the latest version" and users keep the old copy.
+`claude plugin tag plugin` checks that the two agree and tags the release.
 
 ## What setup involves
 

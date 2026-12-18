@@ -11,7 +11,7 @@
       "name": "ai-nuggets",
       "source": "./plugin",
       "description": "Your own AI-curated literature podcast, made on your own accounts.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }
