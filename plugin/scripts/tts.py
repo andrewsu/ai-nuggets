@@ -49,7 +49,7 @@ PRICES_AS_OF = "December 2026"
 PRICES = [
     # (provider, model/tier, $ per 1M chars, free chars per month, note)
     ("google", "Chirp 3 HD voices (default)", 30.0, 1_000_000, "needs a Google Cloud billing account"),
-    ("google", "WaveNet / Standard voices", 4.0, 4_000_000, "older, more synthetic voices"),
+    ("google", "Standard voices", 4.0, 4_000_000, "older, more synthetic voices"),
     ("mistral", "voxtral-mini-tts-2603", 16.0, 0, ""),
     ("mistral", "voxtral-mini-tts-3-0 (newer)", 13.0, 0, "test a clip before switching"),
     ("elevenlabs", "Flash / Turbo (API rate)", 50.0, 10_000, "API rates $40-50/1M; free plan is 10,000 credits"),
@@ -279,7 +279,7 @@ def _synth_fn(cfg, env):
     return fn
 
 
-def _synthesize_chunks(chunks, fn, label, log):
+def _synthesize_chunks(chunks, fn, label, log, billed=None):
     parts = []
     for i, chunk in enumerate(chunks):
         floor = len(chunk) / MAX_CHARS_PER_SECOND
@@ -288,6 +288,8 @@ def _synthesize_chunks(chunks, fn, label, log):
             attempt += 1
             try:
                 audio = fn(chunk)
+                if billed:
+                    billed(len(chunk))  # providers bill every successful request, retries included
             except HTTPError as e:
                 resp = e.response
                 if resp is not None and resp.status_code == 429:
@@ -324,8 +326,13 @@ def _synthesize_chunks(chunks, fn, label, log):
     return parts
 
 
-def synthesize(text, output, cfg, env, log=print):
-    """Synthesize `text` to `output` (mp3). Tries cfg, then cfg['fallback']."""
+def synthesize(text, output, cfg, env, log=print, guard=None, record=None):
+    """Synthesize `text` to `output` (mp3). Tries cfg, then cfg['fallback'].
+
+    guard(cfg, n_chars) may raise to refuse a provider (e.g. a monthly limit);
+    the fallback is then tried. record(cfg, n_chars) is called for every
+    billed request.
+    """
     attempts = [resolve(cfg)]
     if cfg.get("fallback"):
         attempts.append(resolve(cfg["fallback"]))
@@ -333,9 +340,12 @@ def synthesize(text, output, cfg, env, log=print):
     for c in attempts:
         label = f"{c['provider']}:{c['voice']}"
         try:
+            if guard:
+                guard(c, len(text))
             chunks = chunk_text(text, int(c["chunk"]))
             log(f"Synthesizing {len(text)} chars in {len(chunks)} chunk(s) with {label}")
-            parts = _synthesize_chunks(chunks, _synth_fn(c, env), label, log)
+            billed = (lambda n, c=c: record(c, n)) if record else None
+            parts = _synthesize_chunks(chunks, _synth_fn(c, env), label, log, billed)
             stitch(parts, output, speed=float(c.get("speed", 1.0)))
             return c["provider"]
         except Exception as e:
@@ -394,6 +404,32 @@ def list_voices(provider, env):
         return [("en_paul_neutral", "Paul, neutral (used by the original AI Nuggets shows); "
                  "more voices are listed in Mistral's console")]
     return [("af_heart", "Kokoro default; ask your server: GET <server>/v1/audio/voices")]
+
+
+# Free characters per month, by billing pool, as of PRICES_AS_OF. Google
+# counts each voice family separately; ElevenLabs' free plan is in credits
+# (about one per character). Used as default limits by the usage guard.
+FREE_ALLOWANCE = {
+    "google:chirp3-hd": 1_000_000,
+    "google:neural2": 1_000_000,
+    "google:wavenet": 1_000_000,
+    "google:standard": 4_000_000,
+    "elevenlabs": 10_000,
+}
+
+
+def usage_pool(cfg):
+    """The billing pool a resolved tts config draws from (None = not billed)."""
+    p = cfg["provider"]
+    if p == "local":
+        return None
+    if p == "google":
+        v = cfg.get("voice", "").lower()
+        for family in ("chirp3-hd", "neural2", "wavenet", "standard", "studio"):
+            if family in v:
+                return f"google:{family}"
+        return "google:other"
+    return p
 
 
 def monthly_chars(minutes, per_week, chars_per_minute=1000):

@@ -19,6 +19,7 @@ Commands (run with -h for details):
   list-shows              list shows and their feed URLs
   voices [--provider P]   list voices for a TTS provider
   tts-costs               estimate monthly TTS cost for each provider
+  usage                   this month's TTS usage; warn/stop near a limit
   tts-sample              synthesize a short test clip
   tts SHOW SCRIPT         synthesize an episode script to mp3
   check-links SCRIPT      verify the links in an episode script
@@ -66,6 +67,9 @@ DEFAULT_CONFIG = {
     "tts": {"provider": "google"},
     "author": "",
     "timezone_note": "",
+    # Monthly text-to-speech usage guard (usage is always recorded in
+    # usage.json; this only decides whether to warn or stop).
+    "usage_guard": {"enabled": False, "action": "stop", "warn_at": 0.8, "limits": {}},
 }
 
 ENV_TEMPLATE = """\
@@ -524,6 +528,14 @@ def cmd_doctor(a):
         else:
             _check(None, "Claude login for scheduled runs",
                    "not checked; for scheduled runs add a `claude setup-token` token to .env")
+    g = cfg.get("usage_guard") or {}
+    for pool, used in sorted((read_json(usage_path(), {}).get(month_key(), {})).items()):
+        limit = pool_limit(cfg, pool)
+        if limit:
+            frac = used / limit
+            ok = True if frac < float(g.get("warn_at", 0.8)) else (None if frac <= 1 else False)
+            guard_note = "" if g.get("enabled") else "; guard off (`nuggets.py usage --enable`)"
+            _check(ok, f"TTS usage {pool}", f"{used:,} of {limit:,} characters this month ({frac:.0%}){guard_note}")
     failed = [r for r in results if r is False]
     print(f"\n{len(failed)} problem(s) found." if failed else "\nAll required checks passed.")
     sys.exit(1 if failed else 0)
@@ -639,6 +651,101 @@ def cmd_tts_costs(a):
         print(f"  {provider:<10} {tier:<42} {c:>11}" + (f"   {note}" if note else ""))
 
 
+# ------------------------------------------------------------------ usage
+
+USAGE_MARGIN = 1.1  # allow for retried chunks when projecting an episode's cost
+
+
+def month_key():
+    return dt.date.today().strftime("%Y-%m")
+
+
+def usage_path():
+    return home() / "usage.json"
+
+
+def usage_this_month(pool):
+    return int((read_json(usage_path(), {}).get(month_key(), {})).get(pool, 0))
+
+
+def record_usage(c, n):
+    pool = tts.usage_pool(c)
+    if not pool:
+        return
+    data = read_json(usage_path(), {})
+    month = data.setdefault(month_key(), {})
+    month[pool] = int(month.get(pool, 0)) + int(n)
+    write_json(usage_path(), data)
+
+
+def pool_limit(cfg, pool):
+    g = cfg.get("usage_guard") or {}
+    return (g.get("limits") or {}).get(pool) or tts.FREE_ALLOWANCE.get(pool)
+
+
+def make_guard(cfg):
+    g = cfg.get("usage_guard") or {}
+
+    def guard(c, n):
+        if not g.get("enabled"):
+            return
+        pool = tts.usage_pool(c)
+        limit = pool and pool_limit(cfg, pool)
+        if not limit:
+            return
+        used = usage_this_month(pool)
+        projected = used + int(n * USAGE_MARGIN)
+        status = (f"{pool} this month: {used:,} of {limit:,} characters used ({used / limit:.0%}); "
+                  f"this episode needs about {n:,}")
+        if projected > limit:
+            if g.get("action", "stop") == "stop":
+                raise RuntimeError(
+                    f"USAGE LIMIT: {status}. Not synthesizing, to stay within the limit. Options: wait for "
+                    f"next month, raise the limit (`nuggets.py usage --limit {pool}=N`), switch provider, "
+                    f"or turn the guard off (`nuggets.py usage --disable`).")
+            print(f"USAGE WARNING: {status}; this will go past the limit and may be billed.")
+        elif projected >= limit * float(g.get("warn_at", 0.8)):
+            print(f"USAGE WARNING: {status}; nearing the limit.")
+
+    return guard
+
+
+def cmd_usage(a):
+    cfg = load_config()
+    g = cfg.setdefault("usage_guard", dict(DEFAULT_CONFIG["usage_guard"]))
+    changed = False
+    if a.enable or a.disable:
+        g["enabled"] = bool(a.enable)
+        changed = True
+    if a.action:
+        g["action"], changed = a.action, True
+    if a.warn_at is not None:
+        if not 0 < a.warn_at <= 1:
+            die("--warn-at must be between 0 and 1 (e.g. 0.8)")
+        g["warn_at"], changed = a.warn_at, True
+    for item in a.limit or []:
+        pool, _, num = item.partition("=")
+        if not num.replace(",", "").replace("_", "").isdigit():
+            die("--limit takes POOL=CHARACTERS, e.g. google:chirp3-hd=1000000")
+        g.setdefault("limits", {})[pool] = int(num.replace(",", "").replace("_", ""))
+        changed = True
+    if changed:
+        write_json(home() / "config.json", cfg)
+    pools = {tts.usage_pool(tts.resolve(cfg.get("tts")))}
+    for slug in list_slugs():
+        pools.add(tts.usage_pool(tts.resolve(merged_tts(cfg, load_show(slug)))))
+    pools |= set(read_json(usage_path(), {}).get(month_key(), {}))
+    pools.discard(None)
+    state = "on" if g.get("enabled") else "off"
+    print(f"Usage guard: {state}" + (f" (action: {g.get('action', 'stop')}, warn at "
+                                      f"{float(g.get('warn_at', 0.8)):.0%})" if g.get("enabled") else ""))
+    print(f"Month {month_key()} (counted from this workspace only):")
+    for pool in sorted(pools):
+        used, limit = usage_this_month(pool), pool_limit(cfg, pool)
+        lim = f"{limit:,} ({used / limit:.0%})" if limit else "no limit set"
+        print(f"  {pool:<20} {used:>11,} characters used   limit {lim}")
+
+
 def _tts_cfg_from_args(base, a):
     c = dict(base)
     if a.provider and a.provider != c.get("provider"):
@@ -657,7 +764,7 @@ def cmd_tts_sample(a):
     out = Path(a.out or (home() / ".scratch" / "sample.mp3")).expanduser()
     text = a.text or ("Hi, this is a test of your AI Nuggets voice. If this sounds right, "
                       "we're ready to make your first episode.")
-    used = tts.synthesize(text, str(out), c, load_env())
+    used = tts.synthesize(text, str(out), c, load_env(), guard=make_guard(cfg), record=record_usage)
     print(f"Wrote {out} ({tts.duration_seconds(str(out)):.1f}s, provider {used})")
 
 
@@ -667,7 +774,8 @@ def do_tts(cfg, slug, show, script: Path, out: Path = None):
     text = tts.spoken_text(ep["script"], show.get("pronunciations"))
     words = len(text.split())
     print(f"Spoken text: {words} words (~{words / 150:.1f} min at a typical pace)")
-    used = tts.synthesize(text, str(out), merged_tts(cfg, show), load_env())
+    used = tts.synthesize(text, str(out), merged_tts(cfg, show), load_env(),
+                          guard=make_guard(cfg), record=record_usage)
     print(f"Wrote {out} ({out.stat().st_size:,} bytes, {tts.duration_seconds(str(out)):.0f}s, provider {used})")
     return out
 
@@ -1014,6 +1122,15 @@ def main():
     p = sub.add_parser("voices")
     p.add_argument("--provider", choices=sorted(tts.PROVIDER_DEFAULTS))
     p.set_defaults(fn=cmd_voices)
+
+    p = sub.add_parser("usage", help="show this month's TTS usage; set the warn/stop guard")
+    p.add_argument("--enable", action="store_true", help="turn the monthly limit guard on")
+    p.add_argument("--disable", action="store_true", help="turn it off (usage is still recorded)")
+    p.add_argument("--action", choices=["stop", "warn"], help="at the limit: stop synthesizing, or only warn")
+    p.add_argument("--warn-at", type=float, help="warn from this fraction of the limit (default 0.8)")
+    p.add_argument("--limit", action="append", metavar="POOL=CHARS",
+                   help="set a monthly limit, e.g. google:chirp3-hd=1000000 or mistral=300000")
+    p.set_defaults(fn=cmd_usage)
 
     p = sub.add_parser("tts-costs", help="estimate monthly text-to-speech cost per provider")
     p.add_argument("--minutes", type=float, default=5, help="episode length in minutes")

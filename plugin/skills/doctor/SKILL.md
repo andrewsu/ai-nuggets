@@ -24,6 +24,7 @@ Tool: `python3 <scripts>/nuggets.py`. Workspace: `$AI_NUGGETS_HOME`, default
 | No run today, `logs/state/<show>.attempted` has today's date | Today's one attempt already happened (and failed) | Read that day's log, fix the cause, then `~/nuggets/run-daily.sh --force` |
 | Run ended with a skip note | Nothing fresh cleared the bar (normal) | Nothing; if it happens often, widen sources/keywords with the `new-show` skill |
 | "permission" / tool denied in log | Unattended run needed a tool not in `.claude/settings.json` | Add the narrowest rule that covers it, with the user's OK |
+| Log shows `USAGE LIMIT` / doctor shows TTS usage near or over 100% | Monthly text-to-speech limit reached | `nuggets.py usage`; wait for next month, raise the limit (`--limit pool=N`), or switch provider; then `nuggets.py produce` the stopped script |
 | TTS key rejected | Wrong or revoked key, or no credit left | User updates `.env`; check the provider's billing page |
 | Upload failed (auth) | wrangler login expired | `npx wrangler login`, or a `CLOUDFLARE_API_TOKEN` in `.env` |
 | Feed URL returns 404 | No episode published yet, or wrong `public_base_url` | `nuggets.py upload-test`; fix `publish.public_base_url` |

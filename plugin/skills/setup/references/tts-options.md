@@ -24,13 +24,18 @@ schedule; it prints a cost estimate for every option below.
 | Option | Plugin setting | What it takes | Quality and control |
 |---|---|---|---|
 | **Google Cloud Chirp 3 HD** (the default) | `google` | A Google Cloud account with billing turned on (a card on file), the Text-to-Speech API enabled, and an API key. About 15 minutes of clicking. | Natural, modern voices (around 30 English voices, many languages). Little style control beyond picking the voice and speed. **1 million free characters a month** covers a daily episode of up to ~30 minutes. |
-| **Google Cloud WaveNet / Standard** | `google` with a WaveNet voice | Same as above | Older, noticeably more synthetic. 4 million free characters a month. Only worth it for very long or frequent episodes. |
+| **Google Cloud Standard / WaveNet** | `google` with a Standard or WaveNet voice | Same as above | Older, noticeably more synthetic. 4 million free characters a month for Standard voices (1–4 million for WaveNet; sources differ). Only worth it for very long or frequent episodes. |
 | **Kokoro on your own computer** | `local` | Docker, plus a small always-on server (`docker run -d --restart unless-stopped -p 8880:8880 ghcr.io/remsky/kokoro-fastapi-cpu:latest`). Runs on an ordinary CPU, including Macs. | Pleasant but a little flat over long passages. About 50 preset voices, no cloning. Fully private, no account, no cost. The server must be running when scheduled episodes are made. |
 | **Voxtral on your own GPU** | `local` | An NVIDIA GPU with at least 16 GB of memory, and vLLM. This is what the original AI Nuggets server uses. | Very natural. Preset voices. Licensed for **non-commercial use only** (CC BY-NC 4.0). |
 | **Other open models** (Chatterbox, Qwen3-TTS) | `local` | A GPU, and a server that offers an OpenAI-compatible `/v1/audio/speech` endpoint. | Expressive, and can clone a voice from a short sample. Only for users comfortable running model servers. |
 
 Google's free allowance resets monthly and Google bills automatically past
-it, so suggest a budget alert in the Google Cloud console.
+it. The plugin can track usage and stop before the allowance runs out
+(`nuggets.py usage --enable`; setup offers it), but it only sees this
+workspace's usage, so also suggest a budget alert in the Google Cloud console.
+Each Google voice family has its own allowance: Chirp 3 HD 1 million
+characters a month, Neural2 1 million, WaveNet 1–4 million (sources differ;
+the plugin assumes 1 million), Standard 4 million.
 
 ## Paid options
 

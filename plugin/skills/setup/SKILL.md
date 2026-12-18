@@ -79,6 +79,19 @@ the free and paid options as of its date, with costs and trade-offs.
    until they like it, then save with `config set tts.voice <id>` and
    `config set tts.speed <n>`.
 
+7. **Offer usage tracking.** The plugin counts every character it sends to
+   a provider, month by month (`nuggets.py usage`). Offer to turn on the
+   guard, which warns from 80% of the monthly free allowance and stops
+   before going over it:
+   `nuggets.py usage --enable` (add `--action warn` to only warn, or
+   `--limit <pool>=<characters>` for a different limit, e.g. a budget on a
+   paid provider: `--limit mistral=300000`). Recommend it for Google and the
+   ElevenLabs free plan. Explain two limits of it: it only counts usage from
+   this workspace (Google's allowance is shared across everything on the
+   same Google Cloud billing account), and allowances are as of the options
+   guide's date. Suggest a budget alert in the Google Cloud console as a
+   backstop. A stopped episode keeps its script and can be voiced later.
+
 They can change provider or voice later, or give each show its own voice.
 
 ## Step 4: Cloudflare R2 hosting

@@ -96,7 +96,15 @@ the foreground and wait, don't background and poll), uploads the mp3, and
 updates and uploads the feed.
 
 - Broken link: fix the URL in the script (find the real one) and re-run.
-- TTS failure: read the error. A rejected key or missing provider config
+- `USAGE LIMIT`: the monthly text-to-speech limit would be exceeded, so no
+  audio was made. Don't retry. Add a dated line to `notes.md`, and tell the
+  user (unattended: say it in the final summary) what `nuggets.py usage`
+  shows and their options: wait for next month, raise the limit, or switch
+  provider. Once resolved, `nuggets.py produce` on the same script finishes
+  the episode.
+- `USAGE WARNING` lines: the episode was made; repeat the warning in your
+  final summary so the user sees it.
+- Other TTS failures: read the error. A rejected key or missing provider config
   means setup is incomplete; tell the user to run the `doctor` skill. For
   transient errors, re-run once.
 - Upload failure: usually Cloudflare login. Tell the user to run
@@ -107,7 +115,8 @@ updates and uploads the feed.
 
 ## 5. Report
 
-End with a short summary: the episode title, its length, the feed URL, and
+End with a short summary: the episode title, its length, the feed URL, this
+month's text-to-speech usage (`nuggets.py usage`, one line), and
 a terse candidate funnel: per source, how many items were scanned and how
 many survived filtering; the shortlist (title + URL, one line each) with the
 pick(s) marked; and any source that failed and how. In an interactive
