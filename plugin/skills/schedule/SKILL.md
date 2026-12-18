@@ -1,6 +1,6 @@
 ---
 name: schedule
-description: Set up, change or remove the daily automatic run that makes new AI Nuggets podcast episodes, using cron (Linux) or launchd (macOS) on the user's computer. Use when the user wants episodes made automatically every morning, wants to change the time or which shows run, or wants to stop the schedule.
+description: Set up, change or remove the daily automatic run that makes new AI Nuggets podcast episodes on the user's computer (a systemd timer on Linux, launchd on macOS, cron as a fallback), including one catch-up run when the computer was off at the scheduled time. Use when the user wants episodes made automatically every morning, wants to change the time or which shows run, or wants to stop the schedule.
 ---
 
 # Schedule daily episodes
@@ -9,17 +9,25 @@ Plugin scripts folder: `${CLAUDE_PLUGIN_ROOT}/scripts` (called `<scripts>` below
 Tool: `python3 <scripts>/nuggets.py`. Workspace: `$AI_NUGGETS_HOME`, default
 `~/nuggets`.
 
-## Explain the trade-offs first
+## How the schedule behaves
 
-- The run happens on this computer, so it must be on (macOS launchd runs a
-  missed job at the next wake; cron on Linux just skips it).
+Explain this briefly before installing:
+
+- Episodes are made on this computer at the chosen time. Pick a time a few
+  hours before the user usually listens; runs take 10–30 minutes per show.
+- **Missed times are caught up once.** If the computer is off or asleep at
+  the scheduled time, one run happens when it next starts, wakes or logs in.
+  However many days were missed, that is still one episode, not one per day.
+  The sources look back 3–5 days, so little is lost.
+- **Never two episodes for one day.** The runner makes at most one attempt
+  per show per day, and skips any show that already has an episode today
+  (for example, one the user made by hand).
+- After boot or wake it waits up to 5 minutes for the network before giving up
+  until the next trigger.
 - Each run is a headless Claude Code session (`claude -p`) in the workspace.
-  Permissions come from the workspace's `.claude/settings.json`, which
-  `init` wrote: web search/fetch, editing files under `shows/`, and running
-  `python3` and `curl`. Show them that file so they know what an unattended
-  run may do.
-- Pick a time a few hours before they usually listen; runs take 10–30
-  minutes per show.
+  Permissions come from the workspace's `.claude/settings.json`: web
+  search/fetch, editing files under `shows/`, and running `python3` and `curl`.
+  Show the user that file so they know what an unattended run may do.
 
 ## Claude login for unattended runs
 
@@ -43,21 +51,35 @@ Storage: Edit") plus `CLOUDFLARE_ACCOUNT_ID` in `.env`.
 ## Install
 
 1. `python3 <scripts>/nuggets.py schedule --time HH:MM [--shows a b]`
-   writes `~/nuggets/run-daily.sh` and prints the install command for this
-   OS (a crontab line, or a launchd plist to copy and load).
-2. Show the user the command and ask before running it, since it changes
-   their system scheduler. Then run it.
-3. Offer a test: run `~/nuggets/run-daily.sh` now in the background and
-   check `~/nuggets/logs/<date>.log` afterwards. It does a real run, so
-   it makes and publishes an episode (if today already has one, the run
-   treats it as a bonus episode or skips).
+   writes `~/nuggets/run-daily.sh` plus the scheduler files in
+   `~/nuggets/scheduler/`, and prints the install and removal commands.
+   It picks the scheduler automatically:
+   - **Linux with systemd:** a user timer with `Persistent=true`.
+   - **macOS:** a launchd agent that also runs at login (`RunAtLoad`), so a
+     Mac that was shut down catches up too.
+   - **Otherwise (no systemd, e.g. some WSL setups):** cron, started at boot
+     and every 30 minutes. The runner's own checks keep it to one run a day.
+   Override with `--scheduler systemd|launchd|cron` if needed.
+2. Show the user the install command and ask before running it, since it
+   changes their scheduler. Then run it.
+3. **systemd only:** a user timer runs only while the user has a session.
+   On a laptop or desktop they log into, that's fine. On an always-on machine
+   they rarely log into, offer `loginctl enable-linger "$USER"` (explain it
+   first). Check with `systemctl --user list-timers ai-nuggets.timer`.
+4. Offer a test: `~/nuggets/run-daily.sh --force` runs now, ignoring the time
+   of day (it still won't make a second episode for today). Check
+   `~/nuggets/logs/<date>.log` afterwards.
 
 ## Change or remove
 
-- New time or shows: re-run `nuggets.py schedule ...` and re-install.
-- Remove on Linux: `crontab -l | grep -v run-daily.sh | crontab -`.
-- Remove on macOS:
-  `launchctl unload ~/Library/LaunchAgents/org.ai-nuggets.daily.plist && rm ~/Library/LaunchAgents/org.ai-nuggets.daily.plist`.
+- New time or shows: re-run `nuggets.py schedule ...` and re-run the printed
+  install command (it replaces the old entry).
+- Remove: run the removal command `schedule` printed. For reference:
+  - systemd: `systemctl --user disable --now ai-nuggets.timer`, then delete
+    `~/.config/systemd/user/ai-nuggets.service` and `ai-nuggets.timer`.
+  - macOS: `launchctl unload ~/Library/LaunchAgents/org.ai-nuggets.daily.plist`,
+    then delete that file.
+  - cron: `crontab -l | grep -v run-daily.sh | crontab -`.
 
 ## Alternative: cloud scheduled tasks
 

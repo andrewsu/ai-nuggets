@@ -787,23 +787,106 @@ def cmd_upload_test(a):
 RUNNER = """\
 #!/bin/bash
 # Daily AI Nuggets run. Written by `nuggets.py schedule`; safe to edit.
+#
+# The scheduler may start this script many times (at the scheduled time, at
+# boot, at login, after wake). It makes at most one attempt per show per day,
+# and only once the scheduled time has passed, so a computer that was off at
+# that time gets exactly one catch-up run when it comes back.
+#   --force   ignore the time-of-day and once-per-day checks
 set -u
 export AI_NUGGETS_HOME={home}
 export PATH="{path}"
+SCHEDULE_TIME="{hhmm}"   # HHMM, local time
+SHOWS="{shows}"
+CLAUDE="{claude}"
 cd "$AI_NUGGETS_HOME" || exit 1
+mkdir -p logs/state
+log="logs/$(date +%F).log"
+today=$(date +%F)
+force=0; [ "${{1:-}}" = "--force" ] && force=1
+
+if [ "$force" = 0 ] && [ "$(date +%H%M)" -lt "$SCHEDULE_TIME" ]; then
+  exit 0   # too early today; a later trigger will run it
+fi
+
+# Collect the shows still due today before doing anything slow.
+due=""
+for show in $SHOWS; do
+  [ -d "shows/$show" ] || continue
+  if [ "$force" = 0 ]; then
+    [ "$(cat "logs/state/$show.attempted" 2>/dev/null)" = "$today" ] && continue
+  fi
+  # Never make a second episode for a day that already has one.
+  grep -q "\\"basename\\": \\"$today-" "shows/$show/episodes.json" 2>/dev/null && continue
+  due="$due $show"
+done
+[ -z "$due" ] && exit 0
+
+# One run at a time (a catch-up and a manual run could overlap).
+lock="logs/state/run.lock"
+if ! mkdir "$lock" 2>/dev/null; then
+  if [ -n "$(find "$lock" -maxdepth 0 -mmin +360 2>/dev/null)" ]; then
+    rmdir "$lock" 2>/dev/null; mkdir "$lock" 2>/dev/null || exit 0
+  else
+    echo "$(date) another run is in progress; exiting" >> "$log"; exit 0
+  fi
+fi
+trap 'rmdir "$lock" 2>/dev/null' EXIT
+
 set -a; [ -f .env ] && . ./.env; set +a
 # An empty CLAUDE_CODE_OAUTH_TOKEN would override the normal login.
 [ -z "${{CLAUDE_CODE_OAUTH_TOKEN:-}}" ] && unset CLAUDE_CODE_OAUTH_TOKEN
-mkdir -p logs
-log="logs/$(date +%F).log"
-for show in {shows}; do
+
+# After boot or wake the network may take a minute to come up.
+for i in $(seq 1 30); do
+  curl -s -o /dev/null --max-time 10 https://api.anthropic.com && break
+  [ "$i" = 30 ] && {{ echo "$(date) no network after 5 minutes; will retry at the next trigger" >> "$log"; exit 1; }}
+  sleep 10
+done
+
+run_limit=""
+command -v timeout >/dev/null && run_limit="timeout 7200"
+for show in $due; do
+  echo "$today" > "logs/state/$show.attempted"
   echo "=== $show start $(date) ===" >> "$log"
-  {claude} -p "Use the ai-nuggets make-episode skill to produce today's episode of the show '$show'. \\
-This is an unattended scheduled run: do not ask questions; make reasonable choices and finish." \\
+  $run_limit "$CLAUDE" -p "Use the ai-nuggets make-episode skill to produce today's episode of the show '$show'. \\
+This is an unattended scheduled run: do not ask questions; make reasonable choices and finish. \\
+If an episode for today already exists, stop without making another." \\
     >> "$log" 2>&1
   echo "=== $show done (exit $?) $(date) ===" >> "$log"
 done
 """
+
+SYSTEMD_SERVICE = """\
+[Unit]
+Description=AI Nuggets daily podcast episodes
+
+[Service]
+Type=oneshot
+ExecStart={runner}
+"""
+
+SYSTEMD_TIMER = """\
+[Unit]
+Description=AI Nuggets daily podcast episodes
+
+[Timer]
+OnCalendar=*-*-* {hh:02d}:{mm:02d}:00
+# Run once at the next boot or wake if the scheduled time was missed.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+"""
+
+LAUNCHD_LABEL = "org.ai-nuggets.daily"
+
+
+def _systemd_user_available():
+    if not shutil.which("systemctl") or not Path("/run/systemd/system").exists():
+        return False
+    r = subprocess.run(["systemctl", "--user", "is-system-running"], capture_output=True, text=True)
+    return r.stdout.strip() not in ("", "offline") or r.returncode == 0
 
 
 def cmd_schedule(a):
@@ -819,35 +902,71 @@ def cmd_schedule(a):
     h = home()
     runner = h / "run-daily.sh"
     runner.write_text(RUNNER.format(home=h, path=os.environ.get("PATH", "/usr/bin:/bin"),
-                                    shows=" ".join(shows), claude=claude))
+                                    hhmm=f"{hour:02d}{minute:02d}", shows=" ".join(shows), claude=claude))
     runner.chmod(0o755)
     print(f"Wrote {runner}")
-    if platform.system() == "Darwin":
-        label = "org.ai-nuggets.daily"
-        plist = h / f"{label}.plist"
+    sched_dir = h / "scheduler"
+    sched_dir.mkdir(exist_ok=True)
+
+    scheduler = a.scheduler
+    if scheduler == "auto":
+        if platform.system() == "Darwin":
+            scheduler = "launchd"
+        elif _systemd_user_available():
+            scheduler = "systemd"
+        else:
+            scheduler = "cron"
+    print(f"Scheduler: {scheduler}")
+
+    if scheduler == "launchd":
+        plist = sched_dir / f"{LAUNCHD_LABEL}.plist"
         plist.write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>Label</key><string>{label}</string>
+  <key>Label</key><string>{LAUNCHD_LABEL}</string>
   <key>ProgramArguments</key><array><string>{runner}</string></array>
   <key>StartCalendarInterval</key><dict>
     <key>Hour</key><integer>{hour}</integer><key>Minute</key><integer>{minute}</integer>
   </dict>
+  <key>RunAtLoad</key><true/>
   <key>StandardOutPath</key><string>{h}/logs/launchd.log</string>
   <key>StandardErrorPath</key><string>{h}/logs/launchd.log</string>
 </dict></plist>
 """)
         print(f"Wrote {plist}")
-        print("To install (macOS runs it at the next wake if the Mac was asleep):")
+        print("Runs at the scheduled time; after a missed time it runs once at the next wake or login.")
+        print("To install:")
         print(f"  mkdir -p ~/Library/LaunchAgents && cp '{plist}' ~/Library/LaunchAgents/")
-        print(f"  launchctl unload ~/Library/LaunchAgents/{label}.plist 2>/dev/null; "
-              f"launchctl load ~/Library/LaunchAgents/{label}.plist")
+        print(f"  launchctl unload ~/Library/LaunchAgents/{LAUNCHD_LABEL}.plist 2>/dev/null; "
+              f"launchctl load ~/Library/LaunchAgents/{LAUNCHD_LABEL}.plist")
+        print("To remove:")
+        print(f"  launchctl unload ~/Library/LaunchAgents/{LAUNCHD_LABEL}.plist && "
+              f"rm ~/Library/LaunchAgents/{LAUNCHD_LABEL}.plist")
+    elif scheduler == "systemd":
+        service = sched_dir / "ai-nuggets.service"
+        timer = sched_dir / "ai-nuggets.timer"
+        service.write_text(SYSTEMD_SERVICE.format(runner=runner))
+        timer.write_text(SYSTEMD_TIMER.format(hh=hour, mm=minute))
+        print(f"Wrote {service}\nWrote {timer}")
+        print("Runs at the scheduled time; after a missed time it runs once at the next boot or wake.")
+        print("To install:")
+        print(f"  mkdir -p ~/.config/systemd/user && cp '{service}' '{timer}' ~/.config/systemd/user/")
+        print("  systemctl --user daemon-reload && systemctl --user enable --now ai-nuggets.timer")
+        print("Optional, so it also runs when you are not logged in (always-on machines):")
+        print("  loginctl enable-linger \"$USER\"")
+        print("Check:  systemctl --user list-timers ai-nuggets.timer")
+        print("To remove:")
+        print("  systemctl --user disable --now ai-nuggets.timer && "
+              "rm ~/.config/systemd/user/ai-nuggets.service ~/.config/systemd/user/ai-nuggets.timer")
     else:
-        line = f"{minute} {hour} * * * {runner}"
-        print("To install, add this line to your crontab:")
-        print(f"  {line}")
-        print("One-liner (keeps your existing entries):")
-        print(f"  (crontab -l 2>/dev/null | grep -v 'ai-nuggets\\|{runner}'; echo '{line}') | crontab -")
+        lines = [f"@reboot sleep 120 && {runner}", f"*/30 * * * * {runner}"]
+        print("Cron starts the runner at boot and every 30 minutes; the runner itself makes")
+        print("at most one attempt per show per day, after the scheduled time.")
+        print("To install (keeps your other crontab entries):")
+        body = "\\n".join(lines)
+        print(f"  (crontab -l 2>/dev/null | grep -v '{runner}'; printf '{body}\\n') | crontab -")
+        print("To remove:")
+        print(f"  crontab -l | grep -v '{runner}' | crontab -")
 
 
 def main():
@@ -927,6 +1046,8 @@ def main():
 
     p = sub.add_parser("schedule")
     p.add_argument("--time", required=True, help="local time, 24-hour HH:MM")
+    p.add_argument("--scheduler", choices=["auto", "systemd", "launchd", "cron"], default="auto",
+                   help="default: launchd on macOS, a systemd user timer on Linux, cron otherwise")
     p.add_argument("--shows", nargs="*")
     p.set_defaults(fn=cmd_schedule)
 

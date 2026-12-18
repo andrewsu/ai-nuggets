@@ -18,7 +18,10 @@ Tool: `python3 <scripts>/nuggets.py`. Workspace: `$AI_NUGGETS_HOME`, default
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Log shows "Failed to authenticate" / "OAuth" | Claude login expired | User runs `claude setup-token`, puts the token in `.env` as `CLAUDE_CODE_OAUTH_TOKEN` |
-| Log is empty or the job never ran | Scheduler not installed, or computer was off | Re-run the `schedule` skill; check `crontab -l` or `launchctl list | grep ai-nuggets` |
+| Log is empty or the job never ran | Scheduler not installed or not enabled | Check `systemctl --user list-timers ai-nuggets.timer` (Linux), `launchctl list \| grep ai-nuggets` (macOS) or `crontab -l`; re-run the `schedule` skill |
+| Ran on Linux only while logged in | systemd user timers need a session | `loginctl enable-linger "$USER"` |
+| Log says "no network after 5 minutes" | Network was down at boot or wake | Nothing; the next trigger retries. Force a run with `~/nuggets/run-daily.sh --force` |
+| No run today, `logs/state/<show>.attempted` has today's date | Today's one attempt already happened (and failed) | Read that day's log, fix the cause, then `~/nuggets/run-daily.sh --force` |
 | Run ended with a skip note | Nothing fresh cleared the bar (normal) | Nothing; if it happens often, widen sources/keywords with the `new-show` skill |
 | "permission" / tool denied in log | Unattended run needed a tool not in `.claude/settings.json` | Add the narrowest rule that covers it, with the user's OK |
 | TTS key rejected | Wrong or revoked key, or no credit left | User updates `.env`; check the provider's billing page |

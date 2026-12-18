@@ -41,7 +41,7 @@ you through everything below.
 | Text-to-speech | An API key from Mistral (default), ElevenLabs or OpenAI, or a local OpenAI-compatible speech server | per character; a daily 5-minute episode often fits a free or entry tier |
 | Hosting | A Cloudflare account with R2 enabled; Claude creates the bucket and turns on public access | R2 free tier (10 GB, no download fees) |
 | Writing | Your Claude plan | research-heavy runs use a fair amount of usage |
-| Schedule | cron (Linux) or launchd (macOS); optional long-lived login via `claude setup-token` | free |
+| Schedule | systemd timer (Linux), launchd (macOS) or cron; a missed time is caught up once; optional long-lived login via `claude setup-token` | free |
 
 ## Skills
 
@@ -65,6 +65,7 @@ Everything you own lives in `~/nuggets` (set `AI_NUGGETS_HOME` to move it):
 ├── .env                   # API keys (private; you edit it, never the chat)
 ├── .claude/settings.json  # what unattended runs are allowed to do
 ├── run-daily.sh           # written by the schedule skill
+├── scheduler/             # systemd / launchd files to install
 ├── logs/
 └── shows/<slug>/
     ├── PROMPT.md          # the show's brief: audience, topics, sources, format
