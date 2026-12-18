@@ -7,3 +7,4 @@ worker/.wrangler/
 docs/superpowers/specs/
 podcasts/*/episodes/*.mp3
 /tmp_*
+dist/
