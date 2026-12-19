@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Derek Su — Environmental Science, GIS &amp; Running</title>
+  <meta name="description" content="Portfolio of Derek Su, a Canyon Crest Academy student using GIS to study San Diego's environmental challenges, and a distance runner.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="brand" href="#top">Derek Su</a>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">GIS Projects</a></li>
+      <li><a href="#advocacy">Advocacy</a></li>
+      <li><a href="#running">Running</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO / ABOUT ============ -->
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="eyebrow">Environmental science · GIS · Distance running</p>
+      <h1>Mapping San Diego's environmental challenges, one dataset at a time.</h1>
+      <p class="lede">
+        I'm Derek Su, a student at
+        <a href="https://cc.sduhsd.net/" target="_blank" rel="noopener">Canyon Crest Academy</a>
+        in San Diego and a prospective environmental science major. I use GIS to analyze
+        spatial relationships behind local environmental problems and global climate change,
+        from sewage in the Tijuana River to wildlife on the San Diego River.
+      </p>
+      <p>
+        I work with <a href="https://www.nontoxicsd.org/our-team" target="_blank" rel="noopener">Non-Toxic San Diego</a>,
+        a youth advocacy group that raises awareness of local environmental issues, and I've
+        built research projects with data from the San Diego River Park Foundation. Going
+        forward, I want to use GIS to help local organizations fight environmental damage
+        and climate change. When I'm not mapping, I'm running.
+      </p>
+      <div class="cta">
+        <a class="btn" href="#research">See my research</a>
+        <a class="btn btn-ghost" href="#running">Running resume</a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <img src="assets/img/about.jpg" alt="Derek Su outdoors, wearing a cycling helmet" width="600" height="800">
+    </figure>
+  </section>
+
+  <section class="stats wrap" aria-label="At a glance">
+    <div><strong>30+</strong><span>public ArcGIS StoryMaps</span></div>
+    <div><strong>12 yrs</strong><span>of wildlife-camera data analyzed</span></div>
+    <div><strong>1</strong><span>documentary on the Tijuana River sewage crisis</span></div>
+    <div><strong>XC</strong><span>distance runner</span></div>
+  </section>
+
+  <!-- ============ FEATURED RESEARCH ============ -->
+  <section id="research" class="section">
+    <div class="wrap">
+      <h2>Featured research</h2>
+
+      <article class="feature">
+        <a class="feature-img" href="https://storymaps.arcgis.com/stories/e4a6b55142974632a57db84555ad1fee" target="_blank" rel="noopener">
+          <img src="assets/img/e4a6b551.jpg" alt="Mule deer captured by a wildlife camera on a San Diego River Park Foundation preserve" loading="lazy">
+        </a>
+        <div class="feature-body">
+          <p class="meta">UCSB Summer Research Academies · Summer 2026</p>
+          <h3>Effects of Annual Precipitation on East San Diego County Animal Sightings</h3>
+          <p>
+            Using San Diego River Park Foundation wildlife-camera data from 2014 to 2026 across eight
+            preserves, plus Lake Cuyamaca rainfall records, I asked how annual precipitation affects
+            animal populations, both overall and by species.
+          </p>
+          <ul class="findings">
+            <li><strong>Rain shows up two years later.</strong> Same-year rainfall showed no clear link to sightings, but rainfall from two years earlier correlated strongly with detections per camera (r = 0.81, p = 0.003), and even more with bird detections (r = 0.88).</li>
+            <li><strong>Habitat type didn't change the effect.</strong> Negative binomial mixed models found no difference in rainfall response between preserves rich in riparian bottomland and those dominated by scrub/chaparral.</li>
+            <li><strong>Honest limits.</strong> A leave-one-year-out check showed the association leans heavily on 2025, so I report it as suggestive rather than settled.</li>
+          </ul>
+          <p class="tags"><span>QGIS</span><span>SANDAG vegetation layers</span><span>Pearson correlation</span><span>Mixed-effects models</span><span>Camera-trap data</span></p>
+          <a class="link" href="https://storymaps.arcgis.com/stories/e4a6b55142974632a57db84555ad1fee" target="_blank" rel="noopener">Read the full StoryMap →</a>
+        </div>
+      </article>
+
+      <article class="feature feature-alt">
+        <a class="feature-img" href="https://storymaps.arcgis.com/stories/4e3adfa5741940f3a9a506418c14ab41" target="_blank" rel="noopener">
+          <img src="assets/img/4e3adfa5.jpg" alt="The San Diego River lined with green vegetation" loading="lazy">
+        </a>
+        <div class="feature-body">
+          <p class="meta">With San Diego River Park Foundation data · 2025</p>
+          <h3>The San Diego River: Encampments &amp; Trash, July → November 2025</h3>
+          <p>
+            A StoryMap on the history, ecology and challenges of the 52-mile San Diego River. Its core is a
+            map I built from San Diego River Park Foundation field data, which tracks how homeless encampments
+            and trash along the river changed between July and November 2025.
+          </p>
+          <ul class="findings">
+            <li>Generated a tessellated grid within 5 miles of the river and summarized estimated trash bags (≈35 lb each) per cell for each survey period.</li>
+            <li>Joined the two periods to map where trash increased or decreased, alongside a heat map of encampment sites.</li>
+            <li>Overlaid land use, land ownership, vegetation and water-risk layers to put the changes in context.</li>
+          </ul>
+          <p class="tags"><span>ArcGIS Online</span><span>Generate Tessellations</span><span>Summarize Within</span><span>Buffers &amp; overlays</span><span>Heat maps</span></p>
+          <a class="link" href="https://storymaps.arcgis.com/stories/4e3adfa5741940f3a9a506418c14ab41" target="_blank" rel="noopener">Read the full StoryMap →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ ADVOCACY ============ -->
+  <section id="advocacy" class="section section-tint">
+    <div class="wrap">
+      <h2>Advocacy with Non-Toxic San Diego</h2>
+      <p class="section-lede">
+        Non-Toxic San Diego is a youth advocacy group that raises awareness of local environmental issues.
+        We made a <a href="https://www.youtube.com/watch?v=KVQllf9jSW8" target="_blank" rel="noopener">documentary</a>
+        on the environmental and public-health consequences of the Tijuana River sewage crisis, and we publish
+        collaborative StoryMap series where each member takes one angle of an issue.
+      </p>
+
+      <div class="cards">
+        <a class="card" href="https://storymaps.arcgis.com/stories/eeaf22d113c9403990f026352b22cb8a" target="_blank" rel="noopener">
+          <img src="assets/img/eeaf22d1.jpg" alt="" loading="lazy">
+          <div class="card-body">
+            <p class="meta">Nov 2026</p>
+            <h3>Medellín's Heat Success Story</h3>
+            <p>How Colombia's Green Corridors cooled a city by more than 3.6°F, and why San Diego hasn't followed.</p>
+          </div>
+        </a>
+        <a class="card" href="https://storymaps.arcgis.com/stories/7ba5e55350874b399027ff2a1479eb9c" target="_blank" rel="noopener">
+          <img src="assets/img/6ff6f978.jpg" alt="" loading="lazy">
+          <div class="card-body">
+            <p class="meta">Summer 2026 · Series</p>
+            <h3>The Sixth Mass Extinction</h3>
+            <p>Team series. My part: <em>Solutions to the Sixth Mass Extinction</em>, on how the California condor recovered from 22 birds.</p>
+          </div>
+        </a>
+        <a class="card" href="https://storymaps.arcgis.com/stories/bda9c272edb34b80bcd320f64f544b22" target="_blank" rel="noopener">
+          <img src="assets/img/8b401ff3.jpg" alt="" loading="lazy">
+          <div class="card-body">
+            <p class="meta">May 2026 · Series</p>
+            <h3>The Salton Sea</h3>
+            <p>Team series. My part: <em>California's Million-Dollar Dustbowl</em>, which weighs habitat ponds, fresh water and air-quality fixes.</p>
+          </div>
+        </a>
+        <a class="card" href="https://storymaps.arcgis.com/stories/21bd6243cdbd4e51b3afc366ac601afa" target="_blank" rel="noopener">
+          <img src="assets/img/21bd6243.jpg" alt="" loading="lazy">
+          <div class="card-body">
+            <p class="meta">Mar 2026 · Newsletter</p>
+            <h3>History of Erosion in San Diego</h3>
+            <p>How storms, tides and urbanization erode San Diego's bluffs, and how that differs from sea level rise.</p>
+          </div>
+        </a>
+        <a class="card" href="https://storymaps.arcgis.com/stories/81e9617987484bd9a9a84585a1ddca7b" target="_blank" rel="noopener">
+          <img src="assets/img/81e96179.jpg" alt="" loading="lazy">
+          <div class="card-body">
+            <p class="meta">Jan 2026 · Newsletter</p>
+            <h3>Sea Level Rise</h3>
+            <p>A newsletter series on the history, effects and causes of sea level rise, with a reader-response survey.</p>
+          </div>
+        </a>
+        <a class="card" href="https://storymaps.arcgis.com/stories/7fba5157ec3b40e9852678b2214129ed" target="_blank" rel="noopener">
+          <img src="assets/img/7fba5157.jpg" alt="" loading="lazy">
+          <div class="card-body">
+            <p class="meta">Jan 2026</p>
+            <h3>Sea Level Rise Legislation</h3>
+            <p>An overview and critique of California's SB 1 and SB 272 adaptation-planning laws.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MORE GIS PROJECTS ============ -->
+  <section id="projects" class="section">
+    <div class="wrap">
+      <h2>More GIS projects</h2>
+      <p class="section-lede">A selection from my <a href="https://www.arcgis.com/home/user.html?user=DerekSu_IvyMax" target="_blank" rel="noopener">ArcGIS Online portfolio</a>, newest first.</p>
+
+      <div class="cards cards-sm">
+        <a class="card" href="https://storymaps.arcgis.com/stories/71de2d039ed843d4a9759888f8a3fc79" target="_blank" rel="noopener">
+          <img src="assets/img/71de2d03.jpg" alt="" loading="lazy">
+          <div class="card-body"><p class="meta">Nov 2025</p><h3>Solutions to Particulate Matter Pollution</h3><p>Public transit, limits on wood burning, trees and technology against PM2.5.</p></div>
+        </a>
+        <a class="card" href="https://storymaps.arcgis.com/stories/6c300cecb09449938b5848fab3a9f0d1" target="_blank" rel="noopener">
+          <img src="assets/img/6c300cec.jpg" alt="" loading="lazy">
+          <div class="card-body"><p class="meta">Oct 2025</p><h3>History of Urban Sprawl</h3><p>How suburbs spread after WWII and what sprawl costs ecosystems.</p></div>
+        </a>
+        <a class="card" href="https://storymaps.arcgis.com/stories/31421082ee8145bcb165eff96f660fc4" target="_blank" rel="noopener">
+          <img src="assets/img/31421082.jpg" alt="" loading="lazy">
+          <div class="card-body"><p class="meta">Summer 2025 · CTY</p><h3>CTY Sewage Pollution Project</h3><p>Where wastewater goes, and the Tijuana River crisis's toll on ecosystems and health.</p></div>
+        </a>
+        <a class="card" href="https://storymaps.arcgis.com/stories/9c883dcb3739487ea1329ad56f0f1bdc" target="_blank" rel="noopener">
+          <img src="assets/img/9c883dcb.jpg" alt="" loading="lazy">
+          <div class="card-body"><p class="meta">Jun 2025</p><h3>Environmental Impacts of Light Pollution</h3><p>How artificial light disorients nocturnal, migratory and insect species.</p></div>
+        </a>
+        <a class="card" href="https://storymaps.arcgis.com/stories/27afea68281543b2a64982ca949c7d7a" target="_blank" rel="noopener">
+          <img src="assets/img/27afea68.jpg" alt="" loading="lazy">
+          <div class="card-body"><p class="meta">Jun 2025</p><h3>Norfolk Flood Risk Assessment</h3><p>A property recommendation report based on flood-risk mapping.</p></div>
+        </a>
+        <a class="card" href="https://storymaps.arcgis.com/stories/764c32ab848e41ceb958e428f123ac61" target="_blank" rel="noopener">
+          <img src="assets/img/764c32ab.jpg" alt="" loading="lazy">
+          <div class="card-body"><p class="meta">May 2025</p><h3>EPA TRI &amp; NPDES Sites in the US</h3><p>A national map of toxic-release and water-discharge permit sites.</p></div>
+        </a>
+        <a class="card" href="https://storymaps.arcgis.com/stories/7b7ba18650694e7996419ed7f0c9ff32" target="_blank" rel="noopener">
+          <img src="assets/img/7b7ba186.jpg" alt="" loading="lazy">
+          <div class="card-body"><p class="meta">May 2025 · Esri course</p><h3>Yellowstone Lake</h3><p>Made for Esri's "Telling Stories with GIS Maps" course.</p></div>
+        </a>
+        <a class="card" href="https://storymaps.arcgis.com/stories/3fe7951ea068412abb43ed4a8819ef54" target="_blank" rel="noopener">
+          <img src="assets/img/3fe7951e.jpg" alt="" loading="lazy">
+          <div class="card-body"><p class="meta">Apr 2025</p><h3>The Jaguar in Arizona</h3><p>An endangered big cat, with a map of its critical habitat.</p></div>
+        </a>
+        <a class="card" href="https://storymaps.arcgis.com/stories/3c0683d410cf47f9b683ff2d9fa5e332" target="_blank" rel="noopener">
+          <img src="assets/img/3c0683d4.jpg" alt="" loading="lazy">
+          <div class="card-body"><p class="meta">Apr 2025</p><h3>The Endangered Sunda Pangolin</h3><p>Ecology, trafficking routes and threats to the pangolin.</p></div>
+        </a>
+      </div>
+
+      <div class="skills">
+        <h3>Tools &amp; methods</h3>
+        <ul>
+          <li>ArcGIS Online &amp; Map Viewer analysis</li>
+          <li>ArcGIS StoryMaps</li>
+          <li>Survey123 forms</li>
+          <li>QGIS</li>
+          <li>Buffers, overlays, joins, tessellations</li>
+          <li>Hot spot analysis</li>
+          <li>Correlation &amp; mixed-effects models</li>
+          <li>Science communication</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RUNNING RESUME ============
+       TODO: fill in from Athletic.net (https://www.athletic.net/athlete/29369257/cross-country/all).
+       Every value in this section is a placeholder until then. -->
+  <section id="running" class="section section-dark">
+    <div class="wrap">
+      <h2>Running resume</h2>
+      <p class="section-lede">
+        Full results on <a href="https://www.athletic.net/athlete/29369257/cross-country/all" target="_blank" rel="noopener">Athletic.net</a>.
+      </p>
+
+      <div class="run-grid">
+        <div class="run-card">
+          <h3>Personal records</h3>
+          <table>
+            <thead><tr><th>Event</th><th>Time</th><th>Meet</th><th>Date</th></tr></thead>
+            <tbody>
+              <tr><td>5K (XC)</td><td class="num">—</td><td>—</td><td>—</td></tr>
+              <tr><td>3 Mile (XC)</td><td class="num">—</td><td>—</td><td>—</td></tr>
+              <tr><td>1600m</td><td class="num">—</td><td>—</td><td>—</td></tr>
+              <tr><td>3200m</td><td class="num">—</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="run-card">
+          <h3>Seasons</h3>
+          <ol class="timeline">
+            <li><span class="when">Season</span><span>Team · races · season best</span></li>
+            <li><span class="when">Season</span><span>Team · races · season best</span></li>
+          </ol>
+        </div>
+
+        <div class="run-card">
+          <h3>Highlights</h3>
+          <ul class="plain">
+            <li>Highlights and season bests go here.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="section">
+    <div class="wrap contact">
+      <h2>Get in touch</h2>
+      <p>Have a question about one of my projects, or a local organization that could use GIS support? Reach out. I'll make time for you.</p>
+      <p class="contact-links">
+        <a class="btn" href="mailto:the.derek.su@gmail.com">the.derek.su@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.arcgis.com/home/user.html?user=DerekSu_IvyMax" target="_blank" rel="noopener">ArcGIS profile</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">© 2026 Derek Su · Project images from my ArcGIS StoryMaps</div>
+</footer>
+
+</body>
+</html>
